@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>José Sánchez | Data Scientist &amp; Data Analyst Portfolio</title>
+
+  <!-- Theme default (Dark Mode active; light mode ready in preferences.js) -->
+  <script>
+    document.documentElement.dataset.theme = "dark";
+  </script>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="José Sánchez, Data Scientist and Data Analyst. MSc Data Science student at the University of Debrecen focused on data analysis, machine learning models, data mining, and statistics." />
+  <meta name="author" content="José Sánchez" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#060708" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="José Sánchez | Data Scientist &amp; Data Analyst Portfolio" />
+  <meta property="og:description" content="Portfolio of José Sánchez, Data Scientist and Data Analyst focused on data analysis, machine learning models, data mining, and dashboards." />
+  <meta property="og:site_name" content="José Sánchez Portfolio" />
+  <meta property="og:image" content="assets/images/logo-dark-bg.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/favicon.png" />
+
+  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & GSAP -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased selection:bg-teal-400/25 selection:text-white">
+  <!-- Matte Black / Clean Light Grid + Floating Dots -->
+  <div class="bg-grid-layer" aria-hidden="true"></div>
+  <canvas id="data-wave-bg" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header & Navigation (Logo strictly in top-left corner) -->
+  <header class="fixed top-0 left-0 right-0 z-50 nav-surface">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <a href="#hero" class="flex items-center gap-3 group shrink-0" aria-label="José Sánchez Home">
+          <img
+            id="brand-logo-img"
+            src="assets/images/logo-white.png"
+            alt="José Sánchez Logo"
+            class="w-9 h-9 object-contain transition-transform duration-200 group-hover:scale-105"
+          />
+          <span class="font-mono text-sm font-semibold text-white tracking-widest uppercase hidden sm:inline">José Sánchez</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary navigation">
+          <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
+          <a href="#skills" class="nav-link" data-i18n="navSkills">Skills</a>
+          <a href="#projects" class="nav-link" data-i18n="navProjects">Projects</a>
+          <a href="#experience" class="nav-link" data-i18n="navExperience">Experience</a>
+          <a href="#education" class="nav-link" data-i18n="navEducation">Education</a>
+          <a href="#certifications" class="nav-link" data-i18n="navCertifications">Certifications</a>
+          <a href="#contact" class="nav-contact-cta ml-2 px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-black hover:bg-teal-300 transition-colors" data-i18n="navContact">Contact</a>
+        </nav>
+
+        <!-- Controls (Language & Theme currently hidden; ready in js/preferences.js) -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="lang-switch hidden" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang-btn="es" aria-pressed="false">ES</button>
+          </div>
+
+          <button type="button" class="theme-toggle-btn hidden" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
+            <svg class="w-4 h-4 icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <svg class="w-4 h-4 icon-moon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+          </button>
+
+          <button id="mobile-menu-btn" class="hamburger lg:hidden" aria-label="Toggle mobile menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay & Drawer -->
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay"></div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <div class="flex flex-col h-full">
+      <div class="flex items-center justify-between p-6 border-b border-white/10">
+        <span class="font-mono text-sm font-semibold text-white uppercase tracking-widest" data-i18n="navMenuTitle">Navigation</span>
+        <button id="mobile-menu-close" class="text-zinc-400 hover:text-white transition-colors" aria-label="Close menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="flex-1 py-2">
+        <a href="#about" class="mobile-nav-link" data-i18n="navAbout">About</a>
+        <a href="#skills" class="mobile-nav-link" data-i18n="navSkills">Skills</a>
+        <a href="#projects" class="mobile-nav-link" data-i18n="navProjects">Projects</a>
+        <a href="#experience" class="mobile-nav-link" data-i18n="navExperience">Experience</a>
+        <a href="#education" class="mobile-nav-link" data-i18n="navEducation">Education</a>
+        <a href="#certifications" class="mobile-nav-link" data-i18n="navCertifications">Certifications</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="relative z-10">
+    <!-- 1. Hero Section (Editorial Split Layout) -->
+    <section id="hero" class="min-h-screen flex items-center pt-24 pb-16 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Main Column -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono text-zinc-300 mb-7">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="heroOpen">Open to Opportunities</span>
+            <span class="text-zinc-600">|</span>
+            <span class="text-teal-300" data-i18n="heroMode">Remote</span>
+          </div>
+
+          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.05]">
+            José Sánchez
+          </h1>
+
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold mt-4 text-teal-300 font-mono min-h-[1.4em]">
+            <span id="typing-text"></span><span id="typing-cursor">|</span>
+          </h2>
+
+          <p class="mt-6 max-w-xl text-base sm:text-lg text-zinc-400 leading-relaxed" data-i18n="heroTagline">
+            Turning raw data into clear insights, machine learning models, and practical solutions for better decisions.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="mt-9 flex flex-wrap items-center gap-3.5">
+            <a href="#projects" class="btn-primary py-3 px-7 inline-flex items-center gap-2 text-sm sm:text-base">
+              <span data-i18n="heroViewProjects">View Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+            <a id="hero-cv-btn" href="#contact" class="btn-secondary py-3 px-7 text-sm sm:text-base" data-i18n="heroDownloadCv">
+              Download CV
+            </a>
+          </div>
+
+          <!-- Direct Contact Row -->
+          <div class="mt-9 pt-7 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-zinc-400">
+            <a href="mailto:josesf2400@gmail.com" class="inline-flex items-center gap-2 hover:text-white transition-colors">
+              <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <span>josesf2400@gmail.com</span>
+            </a>
+            <a id="hero-linkedin-link" href="https://www.linkedin.com/in/josesf24/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-white transition-colors">
+              <svg class="w-4 h-4 text-teal-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+            <a id="hero-github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-white transition-colors">
+              <svg class="w-4 h-4 text-teal-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.207 11.387.6.11.793-.26.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.565 21.795 24 17.295 24 12 24 5.37 18.627 0 12 0z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Quick Profile Snapshot Card -->
+        <div class="lg:col-span-5">
+          <div class="obsidian-panel p-6 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <span class="font-mono text-xs uppercase tracking-widest text-zinc-400" data-i18n="snapshotTitle">Profile Snapshot</span>
+              <span class="font-mono text-xs text-teal-300" data-i18n="snapshotActive">Active 2026</span>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start justify-between gap-4">
+                <span class="text-zinc-500 font-mono text-xs uppercase tracking-wider pt-0.5" data-i18n="snapshotLocationLabel">Location</span>
+                <span class="text-zinc-200 font-medium text-right" data-i18n="snapshotLocationValue">Debrecen, Hungary</span>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <span class="text-zinc-500 font-mono text-xs uppercase tracking-wider pt-0.5" data-i18n="snapshotWorkLabel">Work Mode</span>
+                <span class="text-teal-300 font-medium text-right" data-i18n="snapshotWorkValue">Remote</span>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <span class="text-zinc-500 font-mono text-xs uppercase tracking-wider pt-0.5" data-i18n="snapshotRolesLabel">Current Roles</span>
+                <span class="text-zinc-200 font-medium text-right" data-i18n="snapshotRolesValue">Mercor Intelligence &amp; Trident Trust</span>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <span class="text-zinc-500 font-mono text-xs uppercase tracking-wider pt-0.5" data-i18n="snapshotEduLabel">Education</span>
+                <span class="text-zinc-200 font-medium text-right" data-i18n="snapshotEduValue">MSc Data Science, University of Debrecen</span>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <span class="text-zinc-500 font-mono text-xs uppercase tracking-wider pt-0.5" data-i18n="snapshotStackLabel">Core Stack</span>
+                <span class="text-zinc-200 font-medium text-right" data-i18n="snapshotStackValue">Python, SQL, Power BI, SSRS, Models</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section id="about" class="py-24 sm:py-28 section-divider">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div class="lg:col-span-4">
+          <span class="section-eyebrow" data-i18n="aboutEyebrow">01 / About</span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="aboutTitle">About Me</h2>
+          <p class="mt-4 text-sm text-zinc-500 leading-relaxed" data-i18n="aboutAside">
+            Data analysis in business paired with data science training at the master's level.
+          </p>
+        </div>
+        <div class="lg:col-span-8">
+          <div id="about-content" class="space-y-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills Section -->
+    <section id="skills" class="py-24 sm:py-28 section-divider">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <span class="section-eyebrow" data-i18n="skillsEyebrow">02 / Capabilities</span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="skillsTitle">Technical Skills</h2>
+          <p class="mt-3 text-base sm:text-lg text-zinc-400" data-i18n="skillsSubtitle">
+            Tools and methods I use for data analysis, machine learning models, data mining, and visualization.
+          </p>
+        </div>
+        <div id="skills-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 4. Projects Section -->
+    <section id="projects" class="py-24 sm:py-28 section-divider">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl">
+          <span class="section-eyebrow" data-i18n="projectsEyebrow">03 / Portfolio</span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="projectsTitle">Featured Projects</h2>
+          <p class="mt-3 text-base sm:text-lg text-zinc-300 leading-relaxed" data-i18n-html="projectsIntroHtml">
+            Each project opens in a new tab as a clear article with three reading levels at the top so anyone can follow along. Choose <span class="text-white font-semibold">No Tech Needed</span> if you do not work in technology, <span class="text-white font-semibold">General Tech</span> if you have basic tech knowledge, or <span class="text-white font-semibold">Data Scientists</span> for models, statistics, and code.
+          </p>
+        </div>
+
+        <div id="filter-container" class="mt-7 flex flex-wrap items-center gap-2.5"></div>
+
+        <div id="project-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 5. Experience Section -->
+    <section id="experience" class="py-24 sm:py-28 section-divider">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="section-eyebrow" data-i18n="experienceEyebrow">04 / Career</span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="experienceTitle">Work Experience</h2>
+        </div>
+        <div id="experience-timeline" class="space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- 6. Education Section -->
+    <section id="education" class="py-24 sm:py-28 section-divider">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="section-eyebrow" data-i18n="educationEyebrow">05 / Background</span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="educationTitle">Education</h2>
+        </div>
+        <div id="education-timeline" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 7. Certifications Section -->
+    <section id="certifications" class="py-24 sm:py-28 section-divider">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="section-eyebrow" data-i18n="certsEyebrow">06 / Learning</span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="certsTitle">Certifications</h2>
+          <p class="mt-3 text-base sm:text-lg text-zinc-400" data-i18n="certsSubtitle">
+            Courses and certificates in data science, data analysis, and cloud tools.
+          </p>
+        </div>
+        <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 8. Closing Contact CTA -->
+    <section id="contact" class="py-20 sm:py-24 section-divider">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="obsidian-card px-7 py-10 sm:px-12 sm:py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <span class="section-eyebrow" data-i18n="contactEyebrow">07 / Contact</span>
+            <h2 class="mt-4 text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="contactTitle">Looking for a Data Scientist or Data Analyst? Let's talk.</h2>
+            <p class="mt-3 text-zinc-400" data-i18n="contactSubtitle">Open to remote full-time jobs, contract work, and data projects.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="mailto:josesf2400@gmail.com" class="btn-primary inline-flex items-center justify-center gap-2 py-3 px-6 text-sm sm:text-base">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              <span data-i18n="contactEmailBtn">Email me</span>
+            </a>
+            <a id="contact-linkedin-link" href="https://www.linkedin.com/in/josesf24/" target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center justify-center gap-2 py-3 px-6 text-sm sm:text-base">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-8 relative z-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-500">
+      <p>&copy; <span data-i18n="footerRights">2026 José Sánchez. All Rights Reserved.</span></p>
+      <p class="font-mono text-xs text-zinc-600" data-i18n="footerTag">Data Science &amp; Data Analysis Portfolio</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+  </button>
+
+  <!-- Project Story Modal -->
+  <div id="story-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="story-modal-box bg-[#0c0e11] border border-white/15 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="p-6 sm:p-8">
+        <div class="flex justify-between items-center mb-5">
+          <h3 id="story-modal-title" class="text-xl sm:text-2xl font-bold text-white">Project Story</h3>
+          <button id="close-story-modal" class="text-zinc-400 hover:text-white transition-colors" aria-label="Close modal">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="story-modal-content" class="text-zinc-300 space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Data, Preferences & Behavior -->
+  <script src="js/data.js"></script>
+  <script src="js/preferences.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

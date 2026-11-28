@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Article | José Sánchez</title>
+
+  <!-- Theme default (Dark Mode active; light mode ready in preferences.js) -->
+  <script>
+    document.documentElement.dataset.theme = "dark";
+  </script>
+
+  <meta name="description" content="Project article with three reading levels by José Sánchez, Data Scientist and Data Analyst." />
+  <meta name="author" content="José Sánchez" />
+  <meta name="theme-color" content="#060708" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/favicon.png" />
+
+  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased selection:bg-teal-400/25 selection:text-white">
+  <!-- Matte Black / Clean Light Grid + Floating Dots -->
+  <div class="bg-grid-layer" aria-hidden="true"></div>
+  <canvas id="data-wave-bg" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Header (Logo strictly top-left) -->
+  <header class="fixed top-0 left-0 right-0 z-50 nav-surface">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <a href="index.html" class="flex items-center gap-3 group shrink-0" aria-label="Back to José Sánchez Portfolio">
+          <img
+            id="brand-logo-img"
+            src="assets/images/logo-white.png"
+            alt="José Sánchez Logo"
+            class="w-9 h-9 object-contain transition-transform duration-200 group-hover:scale-105"
+          />
+          <span class="font-mono text-sm font-semibold text-white tracking-widest uppercase hidden sm:inline">José Sánchez</span>
+        </a>
+
+        <div class="flex items-center gap-2.5">
+          <div class="lang-switch hidden" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang-btn="es" aria-pressed="false">ES</button>
+          </div>
+
+          <button type="button" class="theme-toggle-btn hidden" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
+            <svg class="w-4 h-4 icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <svg class="w-4 h-4 icon-moon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+          </button>
+
+          <a href="index.html#projects" class="btn-secondary px-3.5 py-1.5 text-xs sm:text-sm inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            <span data-i18n="projectBackBtn">All Projects</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-24 pb-20">
+    <!-- Project Title Header -->
+    <section class="max-w-4xl mx-auto px-5 sm:px-8 pt-6 pb-8">
+      <div class="flex flex-wrap items-center gap-2.5 mb-5" id="project-badges"></div>
+
+      <h1 id="project-title" class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        Loading project...
+      </h1>
+
+      <p id="project-subtitle" class="mt-4 text-base sm:text-lg text-zinc-200 max-w-3xl leading-relaxed"></p>
+
+      <div id="project-links" class="mt-6 flex flex-wrap items-center gap-3"></div>
+    </section>
+
+    <!-- Sticky 3-Level Understanding Switcher -->
+    <section class="sticky top-16 z-40 sticky-level-bar backdrop-blur-md">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 py-4">
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs uppercase tracking-widest text-teal-300" data-i18n="projectReadingLevelLabel">Choose Your Reading Level</span>
+            <span id="level-read-time" class="font-mono text-xs text-zinc-300"></span>
+          </div>
+
+          <div
+            id="level-switcher"
+            class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"
+            role="tablist"
+            aria-label="Levels of understanding"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-level="level1"
+              class="level-tab active text-left px-4 py-3 rounded-xl border transition-all"
+            >
+              <span class="block font-mono text-[11px] uppercase tracking-wider level-tab-num" data-i18n="level1Num">Level 1</span>
+              <span class="block text-sm font-bold mt-0.5" data-i18n="level1Title">No Tech Needed</span>
+              <span class="block text-xs mt-0.5 level-tab-desc" data-i18n="level1Desc">For anyone, plain English</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-level="level2"
+              class="level-tab text-left px-4 py-3 rounded-xl border transition-all"
+            >
+              <span class="block font-mono text-[11px] uppercase tracking-wider level-tab-num" data-i18n="level2Num">Level 2</span>
+              <span class="block text-sm font-bold mt-0.5" data-i18n="level2Title">General Tech</span>
+              <span class="block text-xs mt-0.5 level-tab-desc" data-i18n="level2Desc">Basic tech knowledge</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-level="level3"
+              class="level-tab text-left px-4 py-3 rounded-xl border transition-all"
+            >
+              <span class="block font-mono text-[11px] uppercase tracking-wider level-tab-num" data-i18n="level3Num">Level 3</span>
+              <span class="block text-sm font-bold mt-0.5" data-i18n="level3Title">Data Scientists</span>
+              <span class="block text-xs mt-0.5 level-tab-desc" data-i18n="level3Desc">Models, math, and code</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Readable Editorial Blog Space -->
+    <section class="max-w-4xl mx-auto px-5 sm:px-8 pt-10">
+      <article class="article-sheet p-7 sm:p-11 md:p-12 shadow-2xl">
+        <div id="level-note" class="pb-7 mb-8 border-b border-white/10"></div>
+        <div id="article-content" class="article-body"></div>
+      </article>
+    </section>
+
+    <!-- Other Projects -->
+    <section class="max-w-4xl mx-auto px-5 sm:px-8 mt-14 pt-10 section-divider">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="section-eyebrow" data-i18n="projectMoreEyebrow">More Projects</span>
+          <h2 class="mt-2 text-2xl font-bold text-white" data-i18n="projectMoreTitle">Other Project Slots</h2>
+        </div>
+        <a href="index.html#contact" class="btn-primary px-5 py-2.5 text-sm inline-flex items-center gap-2 self-start">
+          <span data-i18n="projectContactBtn">Contact José</span>
+        </a>
+      </div>
+      <div id="other-projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-8 relative z-10">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-400">
+      <p>&copy; <span data-i18n="footerRights">2026 José Sánchez. All Rights Reserved.</span></p>
+      <p class="font-mono text-xs text-zinc-400" data-i18n="projectFooterTag">Project Article View</p>
+    </div>
+  </footer>
+
+  <!-- Data, Preferences & Project Page Logic -->
+  <script src="js/data.js"></script>
+  <script src="js/preferences.js"></script>
+  <script src="js/project.js"></script>
+</body>
+</html>
