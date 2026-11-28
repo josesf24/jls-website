@@ -140,7 +140,9 @@ html[data-theme="light"] .nav-link:hover {
 
 /* Language & Theme Controls */
 .lang-switch.hidden,
-.theme-toggle-btn.hidden {
+.theme-toggle-btn.hidden,
+.nav-link.hidden,
+.mobile-nav-link.hidden {
   display: none !important;
 }
 

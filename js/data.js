@@ -61,7 +61,7 @@ window.PORTFOLIO_DATA = {
         "Courses and certificates in data science, data analysis, and cloud tools.",
       certBadgeLabel: "Badge",
       certViewLink: "View Credential",
-      contactEyebrow: "07 / Contact",
+      contactEyebrow: "06 / Contact",
       contactTitle:
         "Looking for a Data Scientist or Data Analyst? Let's talk.",
       contactSubtitle:
@@ -642,7 +642,7 @@ window.PORTFOLIO_DATA = {
         "Cursos y certificaciones en ciencia de datos, análisis de datos y herramientas en la nube.",
       certBadgeLabel: "Insignia",
       certViewLink: "Ver credencial",
-      contactEyebrow: "07 / Contacto",
+      contactEyebrow: "06 / Contacto",
       contactTitle:
         "¿Buscas un Científico de Datos o Analista de Datos? Hablemos.",
       contactSubtitle:
