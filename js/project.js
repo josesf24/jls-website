@@ -1,5 +1,7 @@
 let currentProjectId = null;
 let currentLevel = "level1";
+let activeLiveCharts = [];
+let cachedPanamaForecast = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   if (!window.PORTFOLIO_DATA || !window.PortfolioPrefs) return;
@@ -122,8 +124,10 @@ function renderArticle(project, levelKey) {
   if (!contentEl) return;
 
   const blocks = levelData.blocks || [];
+  destroyLiveCharts();
+
   contentEl.innerHTML = blocks
-    .map((block) => {
+    .map((block, blockIdx) => {
       if (block.type === "heading") {
         return `<h2>${block.text}</h2>`;
       }
@@ -132,6 +136,17 @@ function renderArticle(project, levelKey) {
       }
       if (block.type === "bullets") {
         return `<ul>${(block.items || []).map((item) => `<li>${item}</li>`).join("")}</ul>`;
+      }
+      if (block.type === "liveWidget") {
+        return `
+          <div
+            class="my-8 rounded-2xl border border-slate-200 bg-white text-slate-900 p-5 sm:p-7 shadow-xl"
+            data-live-widget="${block.widgetId || ""}"
+            data-widget-index="${blockIdx}"
+          >
+            <div class="text-sm font-mono text-slate-500">Loading live forecast data...</div>
+          </div>
+        `;
       }
       if (block.type === "figure") {
         if (block.imagePath) {
@@ -174,6 +189,332 @@ function renderArticle(project, levelKey) {
       return "";
     })
     .join("");
+
+  mountLiveWidgets(contentEl);
+}
+
+function destroyLiveCharts() {
+  activeLiveCharts.forEach((chart) => {
+    try {
+      chart.destroy();
+    } catch (_) {}
+  });
+  activeLiveCharts = [];
+}
+
+function mountLiveWidgets(container) {
+  const widgets = container.querySelectorAll("[data-live-widget='panama-canal-live']");
+  if (!widgets.length) return;
+  const lang = window.PortfolioPrefs ? window.PortfolioPrefs.getLang() : "en";
+  widgets.forEach((el) => renderPanamaCanalLiveWidget(el, lang));
+}
+
+async function fetchPanamaForecastData() {
+  if (cachedPanamaForecast) return cachedPanamaForecast;
+  const res = await fetch("assets/data/panama-canal-forecast.json", { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  cachedPanamaForecast = await res.json();
+  return cachedPanamaForecast;
+}
+
+async function renderPanamaCanalLiveWidget(container, lang) {
+  const isEs = lang === "es";
+  const t = isEs
+    ? {
+        eyebrow: "PIPELINE AUTOMATIZADO EN VIVO · GITHUB ACTIONS",
+        title: "Pronóstico del Canal de Panamá (14 Días) y Monitor de Estrés",
+        latestData: "Último dato PortWatch",
+        updated: "Actualizado",
+        kpiLatest: "Último día observado",
+        kpi7d: "Promedio 7 días",
+        kpiForecast: "Pronóstico 14 días",
+        kpiRain: "Lluvia Gatún (30d)",
+        kpiStatus: "Estado del Canal",
+        shipsUnit: "barcos/día",
+        rangePrefix: "Banda 80%",
+        stressIdx: "Índice de estrés",
+        rainToggle: "Mostrar lluvia diaria en Gatún (mm)",
+        actualLabel: "Tránsitos diarios (real)",
+        rollLabel: "Tendencia 7 días",
+        fcLabel: "Pronóstico ML (14d)",
+        p90Label: "Banda superior 80% (P90)",
+        p10Label: "Banda inferior 80% (P10)",
+        rainLabel: "Lluvia Lago Gatún (mm)",
+        footerPrefix: "CV Walk-Forward MAE",
+        coverage: "Cobertura banda 80%",
+        sources: "Fuentes: IMF PortWatch y Open-Meteo",
+        statusMap: {
+          Normal: "Normal",
+          "Elevated Stress": "Estrés Elevado",
+          "Bottleneck Alert": "Alerta de Cuello de Botella",
+        },
+        errMsg:
+          "Abre el portafolio con un servidor local (python3 -m http.server 8000) o en GitHub Pages para cargar el pronóstico JSON en vivo.",
+      }
+    : {
+        eyebrow: "LIVE AUTOMATED PIPELINE · GITHUB ACTIONS",
+        title: "Panama Canal 14-Day Forecast & Bottleneck Monitor",
+        latestData: "Latest PortWatch data",
+        updated: "Refreshed",
+        kpiLatest: "Latest Daily Transits",
+        kpi7d: "7-Day Rolling Avg",
+        kpiForecast: "14-Day ML Forecast",
+        kpiRain: "Gatun Rain (30d)",
+        kpiStatus: "Canal Status",
+        shipsUnit: "ships/day",
+        rangePrefix: "80% band",
+        stressIdx: "Stress index",
+        rainToggle: "Show Gatun daily rainfall (mm)",
+        actualLabel: "Actual Daily Transits",
+        rollLabel: "7-Day Rolling Trend",
+        fcLabel: "ML 14-Day Forecast",
+        p90Label: "80% Upper Band (P90)",
+        p10Label: "80% Lower Band (P10)",
+        rainLabel: "Gatun Lake Rain (mm)",
+        footerPrefix: "Walk-Forward CV MAE",
+        coverage: "80% PI Coverage",
+        sources: "Sources: IMF PortWatch & Open-Meteo",
+        statusMap: {
+          Normal: "Normal",
+          "Elevated Stress": "Elevated Stress",
+          "Bottleneck Alert": "Bottleneck Alert",
+        },
+        errMsg:
+          "Serve the portfolio over HTTP (python3 -m http.server 8000) or GitHub Pages to load the live forecast JSON.",
+      };
+
+  try {
+    const data = await fetchPanamaForecastData();
+    const k = data.kpis;
+    const m = data.model_summary;
+    const statusText = t.statusMap[k.stress_status] || k.stress_status;
+    const statusClasses =
+      k.stress_status === "Bottleneck Alert"
+        ? "bg-rose-50 text-rose-700 border-rose-300"
+        : k.stress_status === "Elevated Stress"
+        ? "bg-amber-50 text-amber-800 border-amber-300"
+        : "bg-emerald-50 text-emerald-700 border-emerald-300";
+
+    const canvasId = `panama-live-chart-${Math.random().toString(36).slice(2, 8)}`;
+    const toggleId = `panama-rain-toggle-${Math.random().toString(36).slice(2, 8)}`;
+
+    container.innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-teal-700 font-semibold">${t.eyebrow}</span>
+          </div>
+          <h3 class="mt-1.5 text-lg sm:text-xl font-bold text-slate-900">${t.title}</h3>
+        </div>
+        <div class="font-mono text-[11px] text-slate-500 sm:text-right">
+          <div>${t.latestData}: <span class="text-slate-800 font-semibold">${data.latest_observed_date}</span></div>
+          <div>${t.updated}: <span class="text-slate-800 font-semibold">${data.updated_at_utc}</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 my-5">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpiLatest}</div>
+          <div class="mt-1.5 text-xl font-extrabold text-slate-900">${k.latest_daily_ships}</div>
+          <div class="text-[11px] text-slate-500">${t.shipsUnit}</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpi7d}</div>
+          <div class="mt-1.5 text-xl font-extrabold text-teal-700">${k.rolling_7d_avg_ships}</div>
+          <div class="text-[11px] text-slate-500">${t.shipsUnit}</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpiForecast}</div>
+          <div class="mt-1.5 text-xl font-extrabold text-sky-700">${k.forecast_14d_avg_ships}</div>
+          <div class="text-[11px] text-slate-500">${t.rangePrefix}: ${k.forecast_14d_low}–${k.forecast_14d_high}</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpiRain}</div>
+          <div class="mt-1.5 text-xl font-extrabold text-slate-900">${k.gatun_rain_30d_mm} <span class="text-xs font-normal text-slate-500">mm</span></div>
+          <div class="text-[11px] text-slate-500">270d bal: ${k.gatun_water_bal_270d_mm > 0 ? "+" : ""}${Math.round(k.gatun_water_bal_270d_mm)} mm</div>
+        </div>
+        <div class="col-span-2 lg:col-span-1 rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex flex-col justify-between">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpiStatus}</div>
+          <div class="mt-1.5">
+            <span class="inline-block font-mono text-xs font-semibold px-2.5 py-1 rounded-full border ${statusClasses}">${statusText}</span>
+          </div>
+          <div class="mt-1 text-[11px] text-slate-500">${t.stressIdx}: ${k.stress_index}/100</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end mb-2">
+        <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+          <input id="${toggleId}" type="checkbox" checked class="accent-teal-600 rounded cursor-pointer" />
+          <span>${t.rainToggle}</span>
+        </label>
+      </div>
+
+      <div class="relative w-full h-80 sm:h-96 bg-white rounded-lg">
+        <canvas id="${canvasId}"></canvas>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500">
+        <span>${t.footerPrefix}: <strong class="text-slate-900">${m.oof_daily_mae}</strong> ${t.shipsUnit} · ${t.coverage}: <strong class="text-teal-700">${m.pi80_empirical_coverage_pct}%</strong></span>
+        <span>${t.sources}</span>
+      </div>
+    `;
+
+    if (typeof window.Chart === "undefined") return;
+
+    const actuals = data.recent_actuals || [];
+    const forecast = data.forecast_14d || [];
+    const labels = actuals.map((r) => r.date).concat(forecast.map((r) => r.date));
+    const nAct = actuals.length;
+
+    const actualSeries = actuals.map((r) => r.ships).concat(forecast.map(() => null));
+    const rollSeries = actuals.map((r) => r.rolling_7d).concat(forecast.map(() => null));
+
+    const lastActVal = nAct > 0 ? actuals[nAct - 1].rolling_7d : null;
+    const fcSeries = actuals
+      .map((_, i) => (i === nAct - 1 ? lastActVal : null))
+      .concat(forecast.map((r) => r.predicted_ships));
+    const p90Series = actuals
+      .map((_, i) => (i === nAct - 1 ? lastActVal : null))
+      .concat(forecast.map((r) => r.p90_high));
+    const p10Series = actuals
+      .map((_, i) => (i === nAct - 1 ? lastActVal : null))
+      .concat(forecast.map((r) => r.p10_low));
+    const rainSeries = actuals
+      .map((r) => r.rain_mm)
+      .concat(forecast.map((r) => r.forecast_rain_mm));
+
+    const ctx = document.getElementById(canvasId).getContext("2d");
+    const chart = new window.Chart(ctx, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: t.p90Label,
+            data: p90Series,
+            borderColor: "rgba(2, 132, 199, 0.30)",
+            backgroundColor: "rgba(2, 132, 199, 0.14)",
+            borderWidth: 1,
+            pointRadius: 0,
+            fill: "+1",
+            tension: 0.25,
+            yAxisID: "y",
+          },
+          {
+            label: t.p10Label,
+            data: p10Series,
+            borderColor: "rgba(2, 132, 199, 0.30)",
+            backgroundColor: "transparent",
+            borderWidth: 1,
+            pointRadius: 0,
+            fill: false,
+            tension: 0.25,
+            yAxisID: "y",
+          },
+          {
+            label: t.actualLabel,
+            data: actualSeries,
+            borderColor: "rgba(100, 116, 139, 0.45)",
+            backgroundColor: "rgba(100, 116, 139, 0.45)",
+            borderWidth: 1.2,
+            pointRadius: 1.6,
+            tension: 0.15,
+            yAxisID: "y",
+          },
+          {
+            label: t.rollLabel,
+            data: rollSeries,
+            borderColor: "#0d9488",
+            borderWidth: 2.5,
+            pointRadius: 0,
+            tension: 0.3,
+            yAxisID: "y",
+          },
+          {
+            label: t.fcLabel,
+            data: fcSeries,
+            borderColor: "#0284c7",
+            borderWidth: 2.6,
+            borderDash: [6, 4],
+            pointRadius: 2.8,
+            pointBackgroundColor: "#0284c7",
+            tension: 0.25,
+            yAxisID: "y",
+          },
+          {
+            type: "bar",
+            label: t.rainLabel,
+            data: rainSeries,
+            backgroundColor: "rgba(2, 132, 199, 0.18)",
+            borderColor: "rgba(2, 132, 199, 0.35)",
+            borderWidth: 0.6,
+            yAxisID: "yRain",
+            hidden: false,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: {
+            labels: {
+              color: "#334155",
+              boxWidth: 12,
+              font: { size: 11.5, family: "Plus Jakarta Sans, sans-serif" },
+              filter: (item) => item.text !== t.p10Label,
+            },
+          },
+          tooltip: {
+            backgroundColor: "#0f172a",
+            borderColor: "rgba(13, 148, 136, 0.4)",
+            borderWidth: 1,
+            titleColor: "#ffffff",
+            bodyColor: "#e2e8f0",
+          },
+        },
+        scales: {
+          x: {
+            ticks: { color: "#475569", maxTicksLimit: 10, font: { size: 10.5 } },
+            grid: { color: "#f1f5f9" },
+          },
+          y: {
+            position: "left",
+            title: { display: true, text: t.shipsUnit, color: "#334155", font: { size: 11, weight: "bold" } },
+            ticks: { color: "#475569", font: { size: 10.5 } },
+            grid: { color: "#e2e8f0" },
+            suggestedMin: 18,
+            suggestedMax: 38,
+          },
+          yRain: {
+            position: "right",
+            display: true,
+            title: { display: true, text: "mm", color: "#0284c7", font: { size: 10.5, weight: "bold" } },
+            ticks: { color: "#0284c7", font: { size: 10.5 } },
+            grid: { drawOnChartArea: false },
+            beginAtZero: true,
+            suggestedMax: 60,
+          },
+        },
+      },
+    });
+
+    activeLiveCharts.push(chart);
+
+    const toggleEl = document.getElementById(toggleId);
+    if (toggleEl) {
+      toggleEl.addEventListener("change", () => {
+        const rainDataset = chart.data.datasets[5];
+        rainDataset.hidden = !toggleEl.checked;
+        chart.options.scales.yRain.display = toggleEl.checked;
+        chart.update();
+      });
+    }
+  } catch (err) {
+    container.innerHTML = `<p class="text-sm text-amber-300 m-0">${t.errMsg}</p>`;
+  }
 }
 
 function escapeHtml(text) {

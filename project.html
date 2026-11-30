@@ -37,7 +37,7 @@
 
   <!-- Top Header (Logo strictly top-left) -->
   <header class="fixed top-0 left-0 right-0 z-50 nav-surface">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
         <a href="index.html" class="flex items-center gap-3 group shrink-0" aria-label="Back to José Sánchez Portfolio">
           <img
@@ -77,21 +77,21 @@
 
   <main class="relative z-10 pt-24 pb-20">
     <!-- Project Title Header -->
-    <section class="max-w-4xl mx-auto px-5 sm:px-8 pt-6 pb-8">
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-8">
       <div class="flex flex-wrap items-center gap-2.5 mb-5" id="project-badges"></div>
 
       <h1 id="project-title" class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
         Loading project...
       </h1>
 
-      <p id="project-subtitle" class="mt-4 text-base sm:text-lg text-zinc-200 max-w-3xl leading-relaxed"></p>
+      <p id="project-subtitle" class="mt-4 text-base sm:text-lg text-zinc-200 max-w-4xl leading-relaxed"></p>
 
       <div id="project-links" class="mt-6 flex flex-wrap items-center gap-3"></div>
     </section>
 
     <!-- Sticky 3-Level Understanding Switcher -->
     <section class="sticky top-16 z-40 sticky-level-bar backdrop-blur-md">
-      <div class="max-w-4xl mx-auto px-5 sm:px-8 py-4">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4">
         <div class="flex flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-mono text-xs uppercase tracking-widest text-teal-300" data-i18n="projectReadingLevelLabel">Choose Your Reading Level</span>
@@ -145,15 +145,15 @@
     </section>
 
     <!-- Readable Editorial Blog Space -->
-    <section class="max-w-4xl mx-auto px-5 sm:px-8 pt-10">
-      <article class="article-sheet p-7 sm:p-11 md:p-12 shadow-2xl">
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-10">
+      <article class="article-sheet p-6 sm:p-10 md:p-12 shadow-2xl">
         <div id="level-note" class="pb-7 mb-8 border-b border-white/10"></div>
         <div id="article-content" class="article-body"></div>
       </article>
     </section>
 
     <!-- Other Projects -->
-    <section class="max-w-4xl mx-auto px-5 sm:px-8 mt-14 pt-10 section-divider">
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 mt-14 pt-10 section-divider">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <span class="section-eyebrow" data-i18n="projectMoreEyebrow">More Projects</span>
@@ -168,11 +168,14 @@
   </main>
 
   <footer class="border-t border-white/10 py-8 relative z-10">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-400">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-400">
       <p>&copy; <span data-i18n="footerRights">2026 José Sánchez. All Rights Reserved.</span></p>
       <p class="font-mono text-xs text-zinc-400" data-i18n="projectFooterTag">Project Article View</p>
     </div>
   </footer>
+
+  <!-- Chart.js for Live Interactive Data Science Widgets -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
   <!-- Data, Preferences & Project Page Logic -->
   <script src="js/data.js"></script>
