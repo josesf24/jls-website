@@ -536,6 +536,18 @@ html[data-theme="light"] .article-body h2 {
   margin-bottom: 1.25rem;
 }
 
+.article-body .light-card p {
+  color: #334155;
+}
+
+.article-body .light-card .light-card-caption {
+  color: #475569;
+}
+
+.article-body .light-card .light-card-warn {
+  color: #b45309;
+}
+
 html[data-theme="light"] .article-body p {
   color: #334155;
 }

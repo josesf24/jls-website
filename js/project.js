@@ -2,6 +2,7 @@ let currentProjectId = null;
 let currentLevel = "level1";
 let activeLiveCharts = [];
 let cachedPanamaForecast = null;
+let mountedTopWidgetKey = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   if (!window.PORTFOLIO_DATA || !window.PortfolioPrefs) return;
@@ -53,9 +54,39 @@ function renderProjectLocale(lang) {
   if (!project) return;
 
   renderProjectHeader(project, data.ui);
+  renderTopLiveWidget(project, lang);
   setActiveTab(currentLevel);
   renderArticle(project, currentLevel);
   renderOtherProjects(data.projects, project.id);
+}
+
+function renderTopLiveWidget(project, lang) {
+  const sectionEl = document.getElementById("project-live-section");
+  const containerEl = document.getElementById("project-live-container");
+  if (!sectionEl || !containerEl) return;
+
+  if (!project.liveWidgetId) {
+    sectionEl.classList.add("hidden");
+    containerEl.innerHTML = "";
+    mountedTopWidgetKey = null;
+    return;
+  }
+
+  sectionEl.classList.remove("hidden");
+  const nextKey = `${project.id}:${project.liveWidgetId}:${lang}`;
+  if (mountedTopWidgetKey === nextKey) return;
+  mountedTopWidgetKey = nextKey;
+
+  destroyLiveCharts();
+  containerEl.innerHTML = `
+    <div
+      class="light-card rounded-2xl border border-slate-200 bg-white text-slate-900 p-5 sm:p-7 shadow-xl"
+      data-live-widget="${project.liveWidgetId}"
+    >
+      <div class="text-sm font-mono text-slate-600">Loading live forecast data...</div>
+    </div>
+  `;
+  mountLiveWidgets(containerEl);
 }
 
 function renderProjectHeader(project, ui) {
@@ -124,7 +155,6 @@ function renderArticle(project, levelKey) {
   if (!contentEl) return;
 
   const blocks = levelData.blocks || [];
-  destroyLiveCharts();
 
   contentEl.innerHTML = blocks
     .map((block, blockIdx) => {
@@ -137,14 +167,85 @@ function renderArticle(project, levelKey) {
       if (block.type === "bullets") {
         return `<ul>${(block.items || []).map((item) => `<li>${item}</li>`).join("")}</ul>`;
       }
+      if (block.type === "callout") {
+        return `
+          <div class="my-6 rounded-xl border-l-4 border-teal-400 bg-teal-400/10 px-5 py-4">
+            ${block.title ? `<div class="font-mono text-xs uppercase tracking-wider font-bold text-teal-300 mb-1.5">${block.title}</div>` : ""}
+            <p class="m-0 text-zinc-100 leading-relaxed">${block.text || ""}</p>
+          </div>
+        `;
+      }
+      if (block.type === "pipelineDiagram") {
+        const steps = block.steps || [];
+        const stepCards = steps
+          .map((s, idx) => {
+            const borderCol = s.accent === "amber" ? "#f59e0b" : s.accent === "blue" ? "#38bdf8" : "#2dd4bf";
+            const labelCol = s.accent === "amber" ? "#fbbf24" : s.accent === "blue" ? "#38bdf8" : "#2dd4bf";
+            const arrow =
+              idx < steps.length - 1
+                ? `<div class="hidden lg:flex items-center justify-center text-teal-600 shrink-0 px-1" aria-hidden="true">
+                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                     </svg>
+                   </div>`
+                : "";
+            return `
+              <div class="flex-1 min-w-[155px] rounded-xl p-4 text-center flex flex-col justify-between" style="background:#0f172a; border:1.5px solid ${borderCol};">
+                <div class="font-mono text-[10px] font-bold uppercase tracking-widest" style="color:${labelCol};">${s.station}</div>
+                <div class="mt-1.5 text-sm font-bold text-white leading-snug">${s.title}</div>
+                <div class="mt-1.5 text-xs text-slate-300 leading-relaxed">${s.desc}</div>
+                ${s.tech ? `<div class="mt-2.5 pt-2 border-t border-white/10 font-mono text-[10px] text-slate-400">${s.tech}</div>` : ""}
+              </div>
+              ${arrow}
+            `;
+          })
+          .join("");
+        return `
+          <div class="light-card my-7 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-lg">
+            ${block.title ? `<div class="text-sm sm:text-base font-bold text-slate-900 mb-4">${block.title}</div>` : ""}
+            <div class="flex flex-col lg:flex-row items-stretch gap-3 lg:gap-1.5">${stepCards}</div>
+            ${block.caption ? `<p class="light-card-caption mt-3.5 mb-0 text-xs leading-relaxed">${block.caption}</p>` : ""}
+          </div>
+        `;
+      }
+      if (block.type === "table") {
+        const headers = block.headers || [];
+        const rows = block.rows || [];
+        const highlightRows = new Set(block.highlightRows || []);
+        return `
+          <div class="light-card my-7 rounded-xl border border-slate-200 bg-white overflow-x-auto shadow-md">
+            ${block.title ? `<div class="px-4 py-3 border-b border-slate-200 bg-slate-50 text-sm font-bold text-slate-900">${block.title}</div>` : ""}
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-[#0f172a] text-white">
+                  ${headers.map((h) => `<th class="px-4 py-2.5 font-mono text-xs uppercase tracking-wider font-semibold">${h}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${rows
+                  .map((row, rIdx) => {
+                    const isHl = highlightRows.has(rIdx);
+                    const rowCls = isHl
+                      ? "bg-teal-50 text-slate-900 font-semibold border-b border-teal-200"
+                      : rIdx % 2 === 1
+                      ? "bg-slate-50/70 text-slate-800 border-b border-slate-200"
+                      : "bg-white text-slate-800 border-b border-slate-200";
+                    return `<tr class="${rowCls}">${row.map((cell) => `<td class="px-4 py-2.5 align-top leading-snug">${cell}</td>`).join("")}</tr>`;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
       if (block.type === "liveWidget") {
         return `
           <div
-            class="my-8 rounded-2xl border border-slate-200 bg-white text-slate-900 p-5 sm:p-7 shadow-xl"
+            class="light-card my-8 rounded-2xl border border-slate-200 bg-white text-slate-900 p-5 sm:p-7 shadow-xl"
             data-live-widget="${block.widgetId || ""}"
             data-widget-index="${blockIdx}"
           >
-            <div class="text-sm font-mono text-slate-500">Loading live forecast data...</div>
+            <div class="text-sm font-mono text-slate-600">Loading live forecast data...</div>
           </div>
         `;
       }
@@ -211,10 +312,20 @@ function mountLiveWidgets(container) {
 
 async function fetchPanamaForecastData() {
   if (cachedPanamaForecast) return cachedPanamaForecast;
-  const res = await fetch("assets/data/panama-canal-forecast.json", { cache: "no-store" });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  cachedPanamaForecast = await res.json();
-  return cachedPanamaForecast;
+  try {
+    const res = await fetch("assets/data/panama-canal-forecast.json", { cache: "no-store" });
+    if (res.ok) {
+      cachedPanamaForecast = await res.json();
+      return cachedPanamaForecast;
+    }
+  } catch (_) {
+    // Fallback for local file:// preview when browser blocks fetch()
+  }
+  if (window.PANAMA_FORECAST_DATA) {
+    cachedPanamaForecast = window.PANAMA_FORECAST_DATA;
+    return cachedPanamaForecast;
+  }
+  throw new Error("Forecast data unavailable");
 }
 
 async function renderPanamaCanalLiveWidget(container, lang) {
@@ -237,7 +348,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         actualLabel: "Tránsitos diarios (real)",
         rollLabel: "Tendencia 7 días",
         fcLabel: "Pronóstico ML (14d)",
-        p90Label: "Banda superior 80% (P90)",
+        p90Label: "Rango esperado 80% (P10 a P90)",
         p10Label: "Banda inferior 80% (P10)",
         rainLabel: "Lluvia Lago Gatún (mm)",
         footerPrefix: "CV Walk-Forward MAE",
@@ -268,7 +379,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         actualLabel: "Actual Daily Transits",
         rollLabel: "7-Day Rolling Trend",
         fcLabel: "ML 14-Day Forecast",
-        p90Label: "80% Upper Band (P90)",
+        p90Label: "80% Expected Range (P10 to P90)",
         p10Label: "80% Lower Band (P10)",
         rainLabel: "Gatun Lake Rain (mm)",
         footerPrefix: "Walk-Forward CV MAE",
@@ -326,12 +437,12 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         </div>
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
           <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpiForecast}</div>
-          <div class="mt-1.5 text-xl font-extrabold text-sky-700">${k.forecast_14d_avg_ships}</div>
-          <div class="text-[11px] text-slate-500">${t.rangePrefix}: ${k.forecast_14d_low}–${k.forecast_14d_high}</div>
+          <div class="mt-1.5 text-xl font-extrabold text-orange-600">${k.forecast_14d_avg_ships}</div>
+          <div class="text-[11px] text-slate-500">${t.rangePrefix}: ${k.forecast_14d_low} to ${k.forecast_14d_high}</div>
         </div>
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
           <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpiRain}</div>
-          <div class="mt-1.5 text-xl font-extrabold text-slate-900">${k.gatun_rain_30d_mm} <span class="text-xs font-normal text-slate-500">mm</span></div>
+          <div class="mt-1.5 text-xl font-extrabold text-blue-600">${k.gatun_rain_30d_mm} <span class="text-xs font-normal text-slate-500">mm</span></div>
           <div class="text-[11px] text-slate-500">270d bal: ${k.gatun_water_bal_270d_mm > 0 ? "+" : ""}${Math.round(k.gatun_water_bal_270d_mm)} mm</div>
         </div>
         <div class="col-span-2 lg:col-span-1 rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex flex-col justify-between">
@@ -345,7 +456,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
 
       <div class="flex items-center justify-end mb-2">
         <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
-          <input id="${toggleId}" type="checkbox" checked class="accent-teal-600 rounded cursor-pointer" />
+          <input id="${toggleId}" type="checkbox" checked class="accent-blue-600 rounded cursor-pointer" />
           <span>${t.rainToggle}</span>
         </label>
       </div>
@@ -393,8 +504,8 @@ async function renderPanamaCanalLiveWidget(container, lang) {
           {
             label: t.p90Label,
             data: p90Series,
-            borderColor: "rgba(2, 132, 199, 0.30)",
-            backgroundColor: "rgba(2, 132, 199, 0.14)",
+            borderColor: "rgba(217, 119, 6, 0.45)",
+            backgroundColor: "rgba(245, 158, 11, 0.20)",
             borderWidth: 1,
             pointRadius: 0,
             fill: "+1",
@@ -404,7 +515,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
           {
             label: t.p10Label,
             data: p10Series,
-            borderColor: "rgba(2, 132, 199, 0.30)",
+            borderColor: "rgba(217, 119, 6, 0.45)",
             backgroundColor: "transparent",
             borderWidth: 1,
             pointRadius: 0,
@@ -415,18 +526,19 @@ async function renderPanamaCanalLiveWidget(container, lang) {
           {
             label: t.actualLabel,
             data: actualSeries,
-            borderColor: "rgba(100, 116, 139, 0.45)",
-            backgroundColor: "rgba(100, 116, 139, 0.45)",
+            borderColor: "rgba(100, 116, 139, 0.50)",
+            backgroundColor: "rgba(100, 116, 139, 0.55)",
             borderWidth: 1.2,
-            pointRadius: 1.6,
+            pointRadius: 1.8,
             tension: 0.15,
             yAxisID: "y",
           },
           {
             label: t.rollLabel,
             data: rollSeries,
-            borderColor: "#0d9488",
-            borderWidth: 2.5,
+            borderColor: "#0f766e",
+            backgroundColor: "#0f766e",
+            borderWidth: 2.6,
             pointRadius: 0,
             tension: 0.3,
             yAxisID: "y",
@@ -434,11 +546,12 @@ async function renderPanamaCanalLiveWidget(container, lang) {
           {
             label: t.fcLabel,
             data: fcSeries,
-            borderColor: "#0284c7",
-            borderWidth: 2.6,
+            borderColor: "#ea580c",
+            backgroundColor: "#ea580c",
+            borderWidth: 2.8,
             borderDash: [6, 4],
-            pointRadius: 2.8,
-            pointBackgroundColor: "#0284c7",
+            pointRadius: 3,
+            pointBackgroundColor: "#ea580c",
             tension: 0.25,
             yAxisID: "y",
           },
@@ -446,9 +559,9 @@ async function renderPanamaCanalLiveWidget(container, lang) {
             type: "bar",
             label: t.rainLabel,
             data: rainSeries,
-            backgroundColor: "rgba(2, 132, 199, 0.18)",
-            borderColor: "rgba(2, 132, 199, 0.35)",
-            borderWidth: 0.6,
+            backgroundColor: "rgba(37, 99, 235, 0.28)",
+            borderColor: "#2563eb",
+            borderWidth: 1,
             yAxisID: "yRain",
             hidden: false,
           },
@@ -491,8 +604,8 @@ async function renderPanamaCanalLiveWidget(container, lang) {
           yRain: {
             position: "right",
             display: true,
-            title: { display: true, text: "mm", color: "#0284c7", font: { size: 10.5, weight: "bold" } },
-            ticks: { color: "#0284c7", font: { size: 10.5 } },
+            title: { display: true, text: "mm", color: "#2563eb", font: { size: 10.5, weight: "bold" } },
+            ticks: { color: "#2563eb", font: { size: 10.5 } },
             grid: { drawOnChartArea: false },
             beginAtZero: true,
             suggestedMax: 60,
@@ -513,7 +626,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
       });
     }
   } catch (err) {
-    container.innerHTML = `<p class="text-sm text-amber-300 m-0">${t.errMsg}</p>`;
+    container.innerHTML = `<p class="light-card-warn text-sm font-medium m-0">${t.errMsg}</p>`;
   }
 }
 

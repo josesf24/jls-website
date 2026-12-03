@@ -6,7 +6,7 @@
 (function () {
   const FEATURES = {
     enableThemeToggle: false,
-    enableLanguageToggle: false,
+    enableLanguageToggle: true,
   };
 
   const THEME_KEY = "portfolio_theme";

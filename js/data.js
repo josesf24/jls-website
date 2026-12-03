@@ -169,7 +169,8 @@ window.PORTFOLIO_DATA = {
         title: "Panama Canal Transit & Bottleneck Forecaster",
         summary:
           "Live automated ML pipeline forecasting 14-day Panama Canal ship traffic and detecting drought-driven bottlenecks using satellite AIS data (IMF PortWatch) and Gatun Lake rainfall (Open-Meteo).",
-        image: "assets/images/projects/panama-canal/l1_01_drought_story.png",
+        image: "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
+        liveWidgetId: "panama-canal-live",
         githubUrl:
           "https://github.com/josesf24/jls-website/tree/main/projects/panama-canal-forecaster",
         tags: [
@@ -182,154 +183,358 @@ window.PORTFOLIO_DATA = {
         levels: {
           level1: {
             audience: "Level 1: No Tech Needed",
-            readTime: "3 min read",
+            readTime: "4 min read",
             intro:
-              "Plain English, zero jargon. How rainfall over one freshwater lake in Panama affects global shipping — and how this live monitor spots traffic slowdowns early.",
+              "Everything you need to understand this project from start to finish in simple, clear English. No technical background is required.",
             blocks: [
               {
                 type: "heading",
-                text: "The problem (in 2 sentences)",
+                text: "1. The Problem and Live Overview",
               },
               {
                 type: "paragraph",
-                text: "Every ship crossing the Panama Canal relies on massive amounts of fresh water from Gatun Lake to raise and lower the locks. When rainfall stays low for several months in a row, the lake drops and the Canal has to restrict daily ship traffic — causing slower deliveries and higher shipping costs worldwide.",
+                text: "Imagine you want to know how many ships will cross the Panama Canal in the next two weeks, and whether low rainfall is starting to slow down traffic. Instead of studying an old static file, I built an automatic live system that updates itself twice a week and shows the latest outlook right on this page.",
               },
               {
-                type: "heading",
-                text: "What this project does",
+                type: "callout",
+                title: "The Panama Canal in One Sentence",
+                text: "Unlike the Suez Canal at sea level, the Panama Canal works like a freshwater staircase. Every ship that crosses uses about 200 million liters of fresh water from Gatun Lake to raise and lower the locks. When rainfall stays low for several months, as happened in 2023 and 2024, the lake drops and the Canal must reduce how many ships can cross each day.",
               },
               {
-                type: "paragraph",
-                text: "It is a live, automated monitor for the Panama Canal that refreshes twice a week on its own and does three simple things:",
-              },
-              {
-                type: "bullets",
-                items: [
-                  "Tracks live ships and rain: pulls daily ship counts from public satellite data and daily rainfall over Gatun Lake.",
-                  "Forecasts the next 14 days: estimates how many ships will cross each day, showing a realistic low-to-high range (for example, 24 to 32 ships/day) instead of guessing one rigid number.",
-                  "Turns on a traffic-light alert: classifies the Canal as Normal, Elevated Stress, or Bottleneck Alert whenever crossings drop unusually low.",
+                type: "pipelineDiagram",
+                title: "Full Overview: The 5 Stations of Our Automated System",
+                steps: [
+                  {
+                    station: "Station 1",
+                    title: "Live Data Feeds",
+                    desc: "Satellite ship counts (IMF PortWatch) and Gatun Lake rain (Open-Meteo)",
+                    tech: "fetch_data.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Station 2",
+                    title: "Cleaning & Signals",
+                    desc: "Removes sensor errors and prepares 30 past-only clues",
+                    tech: "clean + features.py",
+                    accent: "blue",
+                  },
+                  {
+                    station: "Station 3",
+                    title: "Forecast & Alerts",
+                    desc: "14-day ship forecast, 80% expected range, and stress score",
+                    tech: "train_evaluate.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Station 4",
+                    title: "Auto Schedule",
+                    desc: "Runs on its own every Wed and Sun for $0/month",
+                    tech: "GitHub Actions",
+                    accent: "amber",
+                  },
+                  {
+                    station: "Station 5",
+                    title: "Live Web Chart",
+                    desc: "Reads the fresh data file and draws today's chart",
+                    tech: "Chart.js + data.js",
+                    accent: "teal",
+                  },
                 ],
-              },
-              { type: "liveWidget", widgetId: "panama-canal-live" },
-              {
-                type: "heading",
-                text: "Finding 1: Low rainfall takes months to hit the Canal",
-              },
-              {
-                type: "paragraph",
-                text: "One dry week does not disrupt the Canal because Gatun Lake stores water over many months. What hurts is a long stretch of dry weather: in 2023, total rainfall fell roughly 23% below normal, and months later (January 2024) daily traffic dropped from around 32 ships a day down to 19.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_01_drought_story.png",
                 caption:
-                  "Figure 1: Smooth 30-day average of daily Panama Canal crossings (2019–2026), showing the sharp 2023–2024 drought drop and recovery.",
+                  "Each station passes its result to the next one automatically, so the live chart at the top of this page stays fresh with zero manual work.",
               },
               {
                 type: "heading",
-                text: "Finding 2: Not every ship type felt the drought equally",
+                text: "2. Data Collection and Project Structure",
               },
               {
                 type: "paragraph",
-                text: "When transit slots became scarce in early 2024, container ships carrying everyday store goods (clothing, electronics, retail products) paid extra for reserved slots and barely slowed down (-11%). Meanwhile, ships carrying grain, coal, and fertilizer took the biggest hit (-72%) and had to reroute on much longer voyages.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
-                caption:
-                  "Figure 2: How much each ship type dropped during the Jan–Apr 2024 drought peak compared to a normal year (2022).",
+                text: "All the numbers in this project come from two free public data sources: satellite ship counts from the International Monetary Fund (IMF PortWatch) and daily weather over Gatun Lake (Open-Meteo). Everything is organized in one GitHub folder so anyone can inspect the scripts and repeat the exact same steps. You can explore the full code using the GitHub button at the top of this page.",
               },
               {
                 type: "heading",
-                text: "Finding 3: Real-world satellite data comes messy",
+                text: "3. Data Cleaning and Quality Checks",
               },
               {
                 type: "paragraph",
-                text: "Before building any forecast, checking the raw satellite feed revealed 9 impossible glitch days — including one day claiming 126 ships crossed, even though the Canal physically maxes out around 43 ships per day. Catching and cleaning those sensor errors first was essential for reliable predictions.",
+                text: "Real live data is never perfect. Before making any forecasts, we checked almost eight years of daily records (2,883 days) and found 9 impossible satellite error days showing between 65 and 126 ships in a single day. Because the Canal's locks can only handle around 43 ships per day, catching and fixing those 9 errors first was necessary to get trustworthy results.",
               },
               {
                 type: "figure",
                 imagePath:
                   "assets/images/projects/panama-canal/l1_03_data_glitches.png",
                 caption:
-                  "Figure 3: Raw daily satellite counts vs. the Canal's realistic physical limit — 9 extreme glitch spikes stood out immediately during auditing.",
+                  "Figure 1: Raw daily satellite counts compared to the Canal's physical limit. Nine impossible error spikes (red dots) stood out right away and were cleaned before modeling.",
               },
               {
                 type: "heading",
-                text: "How well does it work?",
+                text: "4. Key Patterns Found in the Data",
               },
               {
-                type: "bullets",
-                items: [
-                  "Tested on real years (2022–2026): predictions stay within an average margin of about ±2 ships per day.",
-                  "Honest uncertainty ranges: real daily traffic lands inside the predicted low-to-high range 8 out of 10 times — matching the 80% target.",
-                  "Automatic crisis detection: the traffic-light detector flagged 96% of the 2023–2024 drought bottleneck on its own, without anyone marking the drought dates in advance.",
-                ],
+                type: "paragraph",
+                text: "Exploring eight years of daily traffic showed two clear real-world lessons. First, dry weather takes months to affect the Canal because Gatun Lake holds a large amount of water. In 2023, rainfall dropped about 23% below normal, and months later daily traffic fell over 40%, from around 32 ships per day down to 19 in January 2024.",
               },
               {
                 type: "figure",
                 imagePath:
-                  "assets/images/projects/panama-canal/l1_04_forecast_accuracy.png",
+                  "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
                 caption:
-                  "Figure 4: Real weekly Canal traffic vs. our model's predictions (using only past data) and its 80% expected range through the 2024 drought and recovery.",
+                  "Figure 2: Daily Panama Canal ship crossings (top) compared with 9-month net rainfall over Gatun Lake (bottom). Low rainfall in 2023 led directly to the early 2024 traffic drop.",
+              },
+              {
+                type: "paragraph",
+                text: "Second, not every ship type felt the drought in the same way. When crossing slots became limited in early 2024, container ships carrying store products paid extra for priority reservations and barely slowed down (-11.0%). Meanwhile, ships carrying grain, coal, and fertilizer lost 72.0% of their daily crossings and had to take much longer sea routes.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02b_vessel_counts.png",
+                caption:
+                  "Figure 3: Average daily crossings by ship type before the drought (2022), during the drought peak (Jan to Apr 2024), and during recovery (2025 to 2026).",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
+                caption:
+                  "Figure 4: Priority Slot Effect showing the percentage drop for each ship type during Jan to Apr 2024 compared to a normal year (2022).",
+              },
+              {
+                type: "heading",
+                text: "5. Forecasting Models and Bottleneck Alerts",
+              },
+              {
+                type: "paragraph",
+                text: "To predict the next 14 days, the system learns from past patterns such as recent ship counts, calendar seasons, and months of rain over Gatun Lake. Tested on real years from 2022 to 2026, predictions stay within an average margin of about 2.3 ships per day, and real traffic falls inside the predicted low-to-high range 8 out of 10 days.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/03_model_backtest.png",
+                caption:
+                  "Figure 5: A close look at Oct 2023 to Apr 2024 showing how closely the model's predictions and 80% range followed real daily crossings during the drought.",
+              },
+              {
+                type: "paragraph",
+                text: "Alongside the forecast, an automatic alert monitor checks whether traffic and water reserves look unusual compared to healthy years. Without anyone entering the drought dates manually, it flagged almost 96% of the 2023 to 2024 crisis as a Bottleneck Alert.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/04_bottleneck_detector.png",
+                caption:
+                  "Figure 6: The automatic Canal Stress Score (0 to 100) from 2019 to 2026, clearly highlighting the 2023 to 2024 drought crisis in red.",
+              },
+              {
+                type: "heading",
+                text: "6. Automatic Updates on the Web",
+              },
+              {
+                type: "paragraph",
+                text: "To avoid manual spreadsheet updates, we set up a free cloud schedule in GitHub that runs every Wednesday and Sunday. Each run downloads the newest ship and rain numbers, recalculates the 14-day forecast, and refreshes the live chart at the top of this page automatically.",
+              },
+              {
+                type: "heading",
+                text: "7. Summary of the Steps Completed",
+              },
+              {
+                type: "bullets",
+                items: [
+                  "Connected two free public live feeds (satellite ship tracking and Gatun Lake weather) covering 2019 to 2026.",
+                  "Audited 2,883 days of records and cleaned 9 impossible satellite error spikes before modeling.",
+                  "Showed how 9-month rainfall drives Canal traffic and how priority slots protected container ships (-11%) while grain and dry bulk fell 72%.",
+                  "Built a 14-day forecast model (±2.3 ships/day average error, 80% range hit rate) and an automatic stress monitor (96% crisis detection).",
+                  "Automated the full workflow on GitHub so the live chart updates twice a week at zero hosting cost. All Python scripts are open in the GitHub repository.",
+                ],
               },
             ],
           },
           level2: {
             audience: "Level 2: General Tech",
-            readTime: "5 min read",
+            readTime: "6 min read",
             intro:
-              "Written for readers with general tech and data familiarity. Covers the free live APIs, data cleaning discoveries, 5-step automated architecture, and key analytical findings.",
+              "The exact same 7 steps with more technical context on APIs, folder architecture, data cleaning checks, modeling workflow, and GitHub Actions automation. All source code is available on GitHub.",
             blocks: [
-              { type: "liveWidget", widgetId: "panama-canal-live" },
               {
                 type: "heading",
-                text: "Live data sources and automated 5-step architecture",
+                text: "1. The Problem and Live Overview",
               },
               {
                 type: "paragraph",
-                text: "Instead of using a static Kaggle file, this project pulls live data from two free, zero-API-key REST endpoints: IMF PortWatch (satellite AIS ship counts and deadweight cargo capacity for Panama Canal chokepoint2, covering 2,883+ daily records from January 2019 onward) and Open-Meteo (historical daily rainfall, temperature, and evapotranspiration over Gatun Lake at 9.15°N, 79.92°W plus a 14-day live weather forecast).",
+                text: "Because every Panama Canal crossing depends on fresh water from Gatun Lake, dry seasons directly limit daily ship volume. This project runs an automated Python pipeline that downloads live satellite ship counts and watershed weather, checks data quality, forecasts 14 days ahead with an 80% range, scores Canal stress from 0 to 100, and sends the updated results directly to this web page.",
               },
               {
-                type: "bullets",
-                items: [
-                  "1. Ingest (Python + requests): Paginated ArcGIS REST queries fetch the full PortWatch history while Open-Meteo supplies aligned historical and 14-day forecast weather.",
-                  "2. Clean & Audit (Pandas): Enforces a continuous daily calendar, verifies accounting totals, and removes satellite sensor artifacts.",
-                  "3. Forecast & Detect Stress (Scikit-learn): Trains a time-series ensemble for 14-day predictions with 80% uncertainty bands, plus an anomaly detector scoring Canal stress from 0 to 100.",
-                  "4. Schedule Automatically (GitHub Actions): A scheduled workflow re-runs the entire pipeline twice weekly (after PortWatch's Tuesday release) and commits a fresh JSON file.",
-                  "5. Live Frontend (Chart.js): This portfolio page reads assets/data/panama-canal-forecast.json directly—keeping charts live at $0 hosting cost.",
+                type: "callout",
+                title: "Why This Architecture Works Well",
+                text: "The Python pipeline lives inside the same GitHub Pages repository as this website. That removes paid backend servers and cross-origin errors: GitHub Actions runs Python on a schedule, writes one small JSON file and updated charts into the assets folder, and the browser reads them directly.",
+              },
+              {
+                type: "pipelineDiagram",
+                title: "System Architecture: 5 Automated Stages",
+                steps: [
+                  {
+                    station: "Stage 1",
+                    title: "REST API Ingestion",
+                    desc: "Paginated ArcGIS REST (PortWatch) + Open-Meteo archive and 14d forecast",
+                    tech: "src/fetch_data.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Stage 2",
+                    title: "Audit & Features",
+                    desc: "Calendar checks, AIS error filter, and 30 past-only input features",
+                    tech: "clean + features.py",
+                    accent: "blue",
+                  },
+                  {
+                    station: "Stage 3",
+                    title: "ML & Stress Score",
+                    desc: "Ridge + HistGBM forecast, calibrated 80% band, and anomaly detector",
+                    tech: "train_evaluate.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Stage 4",
+                    title: "Scheduled CI Job",
+                    desc: "Runs every Wed & Sun at 07:00 UTC and commits fresh files",
+                    tech: "GitHub Actions",
+                    accent: "amber",
+                  },
+                  {
+                    station: "Stage 5",
+                    title: "Static Frontend",
+                    desc: "Chart.js reads panama-canal-forecast.json for live KPIs and plots",
+                    tech: "project.js + data.js",
+                    accent: "teal",
+                  },
+                ],
+                caption:
+                  "Every stage is modular and runs in one command via src/run_pipeline.py, feeding the live chart at the top of this page.",
+              },
+              {
+                type: "heading",
+                text: "2. Data Collection and Project Structure",
+              },
+              {
+                type: "paragraph",
+                text: "Both APIs are public REST endpoints that need no API keys. In src/fetch_data.py (available on GitHub), IMF PortWatch limits how many rows return per request, so the script uses pagination in blocks of 2,000 rows until all 2,883 daily records from January 2019 onward are saved. Open-Meteo is queried for Gatun Lake (9.15N, 79.92W) across both the historical archive and the live 14-day weather forecast.",
+              },
+              {
+                type: "table",
+                title: "GitHub Repository File Structure (projects/panama-canal-forecaster/)",
+                headers: ["File or Folder", "Role in the Pipeline"],
+                rows: [
+                  ["<code>.github/workflows/update-panama-canal.yml</code>", "GitHub Actions schedule running twice a week (Wed and Sun at 07:00 UTC)."],
+                  ["<code>src/fetch_data.py</code>", "Paginated downloads from IMF PortWatch (chokepoint2) and Open-Meteo weather APIs."],
+                  ["<code>src/clean_data.py</code>", "Merges dates, verifies ship totals, flags 9 AIS glitches, and computes daily water balance."],
+                  ["<code>src/features.py</code>", "Builds 30 time-series and weather features using only past values."],
+                  ["<code>src/train_evaluate.py</code>", "Runs walk-forward backtests, 80% uncertainty bands, stress detection, and 14-day forecasts."],
+                  ["<code>src/generate_outputs.py</code> &amp; <code>run_pipeline.py</code>", "Creates all 6 white-background charts and exports assets/data/panama-canal-forecast.json."],
                 ],
               },
               {
                 type: "heading",
-                text: "Real-world data quality catches during cleaning",
+                text: "3. Data Cleaning and Quality Checks",
               },
               {
                 type: "paragraph",
-                text: "Auditing real API data uncovered two classic production issues that would have corrupted a naive model if left unchecked:",
+                text: "Instead of trusting live API responses blindly, src/clean_data.py runs automated validation rules and writes a JSON quality report on every run:",
               },
               {
                 type: "bullets",
                 items: [
-                  "AIS satellite spike artifacts: 9 out of 2,883 days (eight consecutive days in Jan–Feb 2020 plus July 13, 2026) reported 65 to 126 ships/day—physically impossible given Canal lock throughput (real maximum: 43 ships/day). Flagging and interpolating these glitches lowered dataset std from 5.32 to 4.15.",
-                  "Vessel capacity quirk: All accounting identities passed 100% (n_cargo + n_tanker = n_total on every row), while 332 active Ro-Ro (vehicle carrier) days recorded 0 metric tons of deadweight capacity because car carriers are measured by vehicle units rather than cargo weight.",
+                  "AIS satellite error filter: 9 out of 2,883 days (8 days in Jan to Feb 2020 plus July 13, 2026) reported 65 to 126 ships/day, above the Canal's physical lock limit (real max: 43 ships/day). Flagging them and smoothing a clean column reduced daily standard deviation from 5.32 to 4.15 while keeping the raw numbers for auditing.",
+                  "Accounting and completeness checks: 0 missing calendar days and 0 mismatches where cargo ships plus tankers equal total ships across all 2,883 rows.",
+                  "Car carrier (Ro-Ro) capacity note: 332 active days with Ro-Ro ships record 0 cargo tons because car carriers are usually counted by number of vehicles rather than weight.",
                 ],
               },
               {
                 type: "figure",
                 imagePath:
-                  "assets/images/projects/panama-canal/01_transits_and_drought.png",
+                  "assets/images/projects/panama-canal/l1_03_data_glitches.png",
                 caption:
-                  "Figure 1: Cleaned daily Panama Canal transits aligned with Gatun Lake's 270-day net water balance (precipitation minus evapotranspiration).",
+                  "Figure 1: Automated quality check flagging the 9 physically impossible AIS satellite error spikes (over 48 ships/day) before feature creation.",
+              },
+              {
+                type: "heading",
+                text: "4. Key Patterns Found in the Data",
+              },
+              {
+                type: "paragraph",
+                text: "Aligning cleaned ship counts with daily net water balance (rainfall minus evaporation) shows that long water deficits drive major slowdowns months later. In 2023, total rain fell about 23% below normal, pushing daily traffic from around 32 ships/day down to 19.4 ships/day in January 2024.",
               },
               {
                 type: "figure",
                 imagePath:
-                  "assets/images/projects/panama-canal/02_vessel_mix_shift.png",
+                  "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
                 caption:
-                  "Figure 2: Vessel-mix resilience analysis showing how auctioned priority slots protected container traffic (-11.0%) while dry bulk (-72.0%) and general cargo (-54.7%) absorbed the drought restrictions.",
+                  "Figure 2: Cleaned 30-day average ship crossings (top) compared with Gatun Lake's 9-month net water balance (bottom).",
+              },
+              {
+                type: "paragraph",
+                text: "Segmenting the data by ship class also shows how auctioned priority slots shaped the crisis: container ships held steady from 7.8 to 6.9 ships/day (-11.0%), while grain and dry bulk ships dropped from 7.3 to 2.0 ships/day (-72.0%) and general cargo fell 54.7%.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02b_vessel_counts.png",
+                caption:
+                  "Figure 3: Average daily ship counts by vessel class across pre-drought (2022), drought peak (Jan to Apr 2024), and recovery (2025 to 2026).",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
+                caption:
+                  "Figure 4: Percentage drop per ship class during the Jan to Apr 2024 drought peak compared to 2022.",
+              },
+              {
+                type: "heading",
+                text: "5. Forecasting Models and Bottleneck Alerts",
+              },
+              {
+                type: "paragraph",
+                text: "Using Scikit-learn in src/train_evaluate.py (open on GitHub), the pipeline builds 30 past-only signals (recent traffic lags, rolling averages, calendar patterns, and multi-month rainfall) and combines a linear model (Ridge) with a tree model (HistGradientBoosting). Tested chronologically from 2022 to 2026, it achieves 2.25 ships/day average error (19.8% better than a naive yesterday baseline), with an 80% uncertainty range that hits 80.1% of real days.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/03_model_backtest.png",
+                caption:
+                  "Figure 5: Walk-forward test zoomed into Oct 2023 to Apr 2024, showing actual daily crossings, the 7-day trend forecast, and the calibrated 80% band.",
+              },
+              {
+                type: "paragraph",
+                text: "In parallel, an unsupervised anomaly detector (Isolation Forest plus a traffic Z-score) compares recent ships, cargo tons, dry bulk volume, and 9-month water balance against healthy 2019 to 2022 years to generate a 0 to 100 Stress Score. It automatically flagged 95.8% of the 2023 to 2024 drought crisis.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/04_bottleneck_detector.png",
+                caption:
+                  "Figure 6: Canal Stress Score timeline (2019 to 2026) highlighting Elevated Stress (35+) and Bottleneck Alert (60+) periods.",
+              },
+              {
+                type: "heading",
+                text: "6. Automatic Updates on the Web",
+              },
+              {
+                type: "paragraph",
+                text: "We configured a GitHub Actions workflow (.github/workflows/update-panama-canal.yml on GitHub) to run every Wednesday and Sunday at 07:00 UTC, right after PortWatch publishes its Tuesday update. On each run, it installs the Python packages, executes src/run_pipeline.py, and commits the refreshed panama-canal-forecast.json file and charts back to GitHub Pages so js/project.js can render the live Chart.js dashboard at the top of this page.",
+              },
+              {
+                type: "heading",
+                text: "7. Summary of the Steps Completed",
+              },
+              {
+                type: "bullets",
+                items: [
+                  "Built modular Python ingestion (src/fetch_data.py) with API pagination for IMF PortWatch and Open-Meteo.",
+                  "Automated data validation (src/clean_data.py) catching 9 AIS sensor spikes and verifying 100% accounting consistency across 2,883 days.",
+                  "Turned exploratory patterns (9-month water lag and vessel priority shifts) into clean white-background charts and 30 past-only features.",
+                  "Trained and backtested a 14-day forecasting ensemble (2.25 MAE, 80.1% calibrated range coverage) plus a 0 to 100 bottleneck detector.",
+                  "Connected GitHub Actions to GitHub Pages and Chart.js for zero-cost automatic updates. Inspect all source scripts in the GitHub repository.",
+                ],
               },
             ],
           },
@@ -337,90 +542,216 @@ window.PORTFOLIO_DATA = {
             audience: "Level 3: Data Scientists",
             readTime: "7 min read",
             intro:
-              "Written for data scientists and ML reviewers. Covers hydrological feature engineering, why raw tree models failed under regime shift, residual-anchored modeling, Conformalized Quantile Regression (CQR), and Isolation Forest bottleneck detection.",
+              "The same 7-step flow zoomed into the data science decisions: hydrological lag analysis, 30 leakage-free features, 5-fold walk-forward CV across 7 models, residual anchoring, Split-CQR calibration, and Isolation Forest detection. Full Python scripts are linked on GitHub.",
             blocks: [
-              { type: "liveWidget", widgetId: "panama-canal-live" },
               {
                 type: "heading",
-                text: "Hydrological & leakage-free feature engineering",
+                text: "1. The Problem and Live Overview",
               },
               {
                 type: "paragraph",
-                text: "Exploratory lag analysis confirmed that short-term rainfall has almost no immediate effect on daily transits (30-day rain correlation r = +0.025), because Gatun Lake integrates water over months. Extending the window to 270-day net water balance (precipitation minus FAO reference evapotranspiration ET0) raised correlation to r = +0.307. All 30 features enforce strict temporal causality (shifts >= 1 day): multi-horizon traffic lags (1, 2, 3, 7, 14, 28), rolling means/volatility (7, 14, 30, 60), exponentially weighted means, momentum spreads (7d vs 30d, 14d vs 60d), cyclical day-of-week/day-of-year encodings, a Tuesday operational dip indicator, and rolling 30–270d watershed balances.",
+                text: "This project frames Panama Canal monitoring as two linked tasks: recursive 14-day daily transit forecasting with calibrated 80% prediction intervals, and unsupervised operational stress scoring (0 to 100). The full production workflow runs twice weekly via GitHub Actions and feeds the live Chart.js dashboard at the top of this page.",
+              },
+              {
+                type: "callout",
+                title: "Key Modeling Challenge",
+                text: "During the 2023 to 2024 El Nino drought, daily transits dropped to 15 to 19 ships/day, well below every value seen in 2019 to 2022 training data. Solving tree extrapolation under unseen lows and calibrating prediction intervals under distribution shift were the two core technical tasks.",
+              },
+              {
+                type: "pipelineDiagram",
+                title: "End-to-End Modeling & Deployment Pipeline",
+                steps: [
+                  {
+                    station: "Step 1",
+                    title: "Ingest",
+                    desc: "2,883 PortWatch days + Open-Meteo archive & 14d forecast",
+                    tech: "fetch_data.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Step 2",
+                    title: "Clean & Engineer",
+                    desc: "Filter 9 AIS artifacts; build 30 strict shift>=1 features",
+                    tech: "clean + features.py",
+                    accent: "blue",
+                  },
+                  {
+                    station: "Step 3",
+                    title: "Validate & Calibrate",
+                    desc: "5-fold walk-forward CV, residual trees, Split-CQR & IsoForest",
+                    tech: "train_evaluate.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Step 4",
+                    title: "Automate",
+                    desc: "Wed & Sun GitHub Actions CI run committing artifacts",
+                    tech: "update-panama-canal.yml",
+                    accent: "amber",
+                  },
+                  {
+                    station: "Step 5",
+                    title: "Serve",
+                    desc: "Static JSON + Chart.js live visualization on GitHub Pages",
+                    tech: "project.js",
+                    accent: "teal",
+                  },
+                ],
+                caption:
+                  "All modeling, validation, and export scripts can be inspected directly in the GitHub repository via the top button.",
               },
               {
                 type: "heading",
-                text: "Walk-forward CV and solving tree extrapolation under drought",
+                text: "2. Data Collection and Project Structure",
               },
               {
                 type: "paragraph",
-                text: "Every model was evaluated with 5-fold expanding-window walk-forward CV spanning 2022–2026 (1,778 out-of-sample days, excluding the 9 AIS glitch days). An important diagnostic emerged on the 2023–2024 drought folds: standard tree models (HistGradientBoosting MAE 2.56, Random Forest MAE 2.46) underperformed simple Ridge regression (MAE 2.25) because decision trees cannot extrapolate below historical y_train leaf floors when daily transits collapsed to 15–20 ships/day.",
+                text: "We pull 2,883 continuous daily records (January 1, 2019 to present) from the IMF PortWatch ArcGIS FeatureServer (portid='chokepoint2') containing vessel counts and DWT cargo capacity across five ship classes, joined with Open-Meteo daily precipitation, temperature, and FAO reference evapotranspiration (ET0) over Gatun Lake (9.15N, 79.92W). See src/fetch_data.py on GitHub for the exact pagination and alignment logic.",
+              },
+              {
+                type: "heading",
+                text: "3. Data Cleaning and Quality Checks",
               },
               {
                 type: "paragraph",
-                text: "Wrapping tree models in a ResidualAnchorRegressor—predicting the detrended residual (y - roll_mean_14) and adding the anchor back—solved regime-shift extrapolation immediately: HistGradientBoosting MAE dropped from 2.555 to 2.300, Random Forest dropped from 2.464 to 2.269, and the production Ridge + Residual HistGBM ensemble achieved 2.252 daily MAE (2.837 RMSE, 7.71% MAPE, 0.909 weekly-avg MAE)—a 19.8% MAE reduction over the Naive (t-1) baseline (2.809 MAE) while beating both 7-day (2.297) and 30-day (2.344) moving averages.",
+                text: "In src/clean_data.py (on GitHub), auditing raw daily counts exposed 9 AIS satellite reprocessing spikes reporting 65 to 126 ships/day (8 consecutive days in Jan to Feb 2020 plus July 13, 2026), far above physical lock limits (real max: 43 ships/day). We flag these rows via is_ais_artifact, linearly interpolate n_total_clean strictly to keep rolling lag features continuous, and exclude all 9 artifact rows from training labels and out-of-sample CV scoring. Accounting identities (n_cargo + n_tanker == n_total) hold with 0 errors across 2,883 rows, and 332 active Ro-Ro days with 0 recorded DWT are documented transparently.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_03_data_glitches.png",
+                caption:
+                  "Figure 1: Raw PortWatch daily transits showing the 9 flagged AIS artifact spikes (>48 ships/day) excluded from CV scoring.",
+              },
+              {
+                type: "heading",
+                text: "4. Key Patterns Found in the Data",
+              },
+              {
+                type: "paragraph",
+                text: "Exploratory lag analysis showed why short-term weather fails as a direct predictor: 30-day rainfall has almost zero correlation with 14-day average transits (r = +0.025). Expanding to a 270-day net water balance (precipitation minus ET0) raises correlation more than 12 times to r = +0.307, capturing Gatun Lake's slow multi-month storage effect.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
+                caption:
+                  "Figure 2: Daily cleaned transits (top) vs. 270-day cumulative net water balance (bottom), showing how the 2023 deficit preceded the Jan 2024 trough (19.4 ships/day).",
+              },
+              {
+                type: "paragraph",
+                text: "Vessel-mix analysis during Jan to Apr 2024 vs. 2022 also showed strong asymmetry: container ships dropped only 11.0% (7.8 to 6.9/day) due to paid booking slots, whereas dry bulk fell 72.0% (7.3 to 2.0/day) and general cargo fell 54.7%. Because dry bulk contracts first under water limits, 14-day dry bulk volume became a high-signal input for our unsupervised stress detector.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02b_vessel_counts.png",
+                caption:
+                  "Figure 3: Mean daily transits per vessel class across pre-drought (2022), drought peak (Jan to Apr 2024), and recovery (2025 to 2026).",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
+                caption:
+                  "Figure 4: Relative contraction by vessel class during Jan to Apr 2024 vs. 2022 baseline.",
+              },
+              {
+                type: "heading",
+                text: "5. Forecasting Models and Bottleneck Alerts",
+              },
+              {
+                type: "paragraph",
+                text: "In src/features.py (available on GitHub), we engineered 30 features with strict temporal safety (every traffic lag and rolling statistic uses shift >= 1 to guarantee zero data leakage):",
+              },
+              {
+                type: "table",
+                title: "Engineered Feature Families (src/features.py, 30 Features)",
+                headers: ["Feature Group", "Engineered Columns", "Purpose"],
+                rows: [
+                  [
+                    "<strong>1. Calendar & Seasonality (6)</strong>",
+                    "<code>dow_sin</code>, <code>dow_cos</code>, <code>doy_sin</code>, <code>doy_cos</code>, <code>is_dry_season</code>, <code>is_tuesday</code>",
+                    "Weekly and annual cycles, Panama dry season (Jan to Apr), and the recurring Tuesday dip (~30.3 vs 31.1 ships/day).",
+                  ],
+                  [
+                    "<strong>2. Past Traffic Lags (6)</strong>",
+                    "<code>lag_1</code>, <code>lag_2</code>, <code>lag_3</code>, <code>lag_7</code>, <code>lag_14</code>, <code>lag_28</code>",
+                    "Short and medium past crossing counts, strictly shifted by at least 1 day.",
+                  ],
+                  [
+                    "<strong>3. Rolling Trends & Momentum (9)</strong>",
+                    "<code>roll_mean_7/14/30/60</code>, <code>roll_std_14</code>, <code>ewm_mean_7/21</code>, <code>momentum_7_vs_30</code>, <code>momentum_14_vs_60</code>",
+                    "Recent daily operating level, local volatility, and short-vs-medium trend direction.",
+                  ],
+                  [
+                    "<strong>4. Gatun Lake Hydrology (9)</strong>",
+                    "<code>rain_30/90/180/270d</code>, <code>water_bal_90/180/270d</code>, <code>temp_mean_30d</code>, <code>dry_days_30d</code>",
+                    "Multi-month cumulative rain, net water balance (rain minus ET0), heat pressure, and dry-day streaks.",
+                  ],
+                ],
+              },
+              {
+                type: "paragraph",
+                text: "We evaluated 7 models using 5-fold expanding-window walk-forward CV from 2022 to 2026 (1,778 out-of-sample days, no random shuffling). Standard tree models initially fell behind Ridge Regression (HistGBM MAE 2.555, Random Forest MAE 2.464 vs. Ridge 2.247) because trees cannot predict below the lowest target values seen during training when 2024 traffic dropped to 15 to 19 ships/day. Wrapping tree models in ResidualAnchorRegressor (predicting y minus roll_mean_14 and adding roll_mean_14 back, implemented in src/train_evaluate.py on GitHub) solved that extrapolation limit immediately, cutting HistGBM MAE to 2.300 and Random Forest to 2.269:",
+              },
+              {
+                type: "table",
+                title: "5-Fold Walk-Forward CV Results (2022 to 2026, 1,778 Out-of-Sample Days)",
+                headers: ["Model", "Daily MAE", "Daily RMSE", "Daily MAPE", "Weekly Avg MAE", "MAE vs. Naive"],
+                highlightRows: [3, 6],
+                rows: [
+                  ["Baseline: Naive (t-1)", "2.809", "3.607", "9.49%", "0.441", "Baseline"],
+                  ["Baseline: 30-Day Moving Avg", "2.344", "2.957", "8.03%", "1.255", "-16.6%"],
+                  ["Baseline: 7-Day Moving Avg", "2.297", "2.899", "7.79%", "0.884", "-18.2%"],
+                  ["Ridge Regression", "2.247", "2.833", "7.69%", "0.850", "-20.0%"],
+                  ["Random Forest (Residual)", "2.269", "2.867", "7.78%", "1.035", "-19.2%"],
+                  ["HistGradientBoosting (Residual)", "2.300", "2.905", "7.87%", "1.045", "-18.1%"],
+                  ["Ensemble: Ridge + Residual HistGBM", "2.252", "2.837", "7.71%", "0.909", "-19.8%"],
+                ],
+              },
+              {
+                type: "paragraph",
+                text: "For uncertainty intervals, raw P10 and P90 quantile trees covered only 64.9% of out-of-sample days during the drought shift. Applying Split-Conformalized Quantile Regression (Split-CQR, calibrating error margins on the final 20% of each chronological training fold in src/train_evaluate.py) lifted empirical out-of-sample coverage to 80.1% with an average width of 7.27 ships/day.",
               },
               {
                 type: "figure",
                 imagePath:
                   "assets/images/projects/panama-canal/03_model_backtest.png",
                 caption:
-                  "Figure 1: Out-of-sample walk-forward backtest (2023–2026) with calibrated 80% CQR intervals (left) and 5-fold CV MAE benchmark across all baselines and ML models (right).",
-              },
-              {
-                type: "heading",
-                text: "Conformalized Quantile Regression (CQR) & Bottleneck Detection",
+                  "Figure 5: Zoomed 7-month walk-forward backtest (Oct 2023 to Apr 2024) showing the residual-anchored ensemble and calibrated 80% CQR band tracking the historic drop.",
               },
               {
                 type: "paragraph",
-                text: "Raw quantile tree models initially under-covered at 64.9% for a nominal 80% band due to distribution shift. Applying split-Conformalized Quantile Regression (calibrating non-conformity scores on the trailing chronological 20% of each training fold) lifted empirical out-of-sample coverage across 2022–2026 to 80.1% with an average interval width of 7.27 ships/day.",
-              },
-              {
-                type: "paragraph",
-                text: "For stress monitoring, an unsupervised Isolation Forest fit on healthy 2019–2022 operations (14d transits, DWT capacity, dry-bulk volume, and 270d water balance) is blended with a pre-drought traffic Z-score into a 0–100 Canal Stress Index. Without supervised labels, it flagged 95.8% of days during the Nov 2023 – May 2024 drought crisis as Bottleneck Alert.",
+                text: "For bottleneck detection, an unsupervised Isolation Forest trained solely on healthy 2019 to 2022 operations (14d transits, DWT capacity, dry bulk volume, and 270d water balance) is combined with a pre-drought traffic Z-score into a 0 to 100 Canal Stress Score. With zero manual crisis labels, it flagged 95.8% of days during Nov 2023 to May 2024 as Bottleneck Alert.",
               },
               {
                 type: "figure",
                 imagePath:
-                  "assets/images/projects/panama-canal/04_anomalies_and_drivers.png",
+                  "assets/images/projects/panama-canal/04_bottleneck_detector.png",
                 caption:
-                  "Figure 2: Canal Stress Index and Bottleneck Alert regimes across 2019–2026 (left) alongside incremental holdout permutation feature importance above the 14-day rolling anchor (right).",
-              },
-              {
-                type: "code",
-                title: "Residual-Anchored Forecasting & Split-CQR Calibration (Python)",
-                language: "Python",
-                code: `class ResidualAnchorRegressor(BaseEstimator, RegressorMixin):
-    """Predicts (y - roll_mean_14) so tree models extrapolate cleanly under drought shifts."""
-    def __init__(self, base_estimator, anchor_col="roll_mean_14"):
-        self.base_estimator = base_estimator
-        self.anchor_col = anchor_col
-
-    def fit(self, X, y):
-        self.estimator_ = clone(self.base_estimator)
-        self.estimator_.fit(X, np.asarray(y, float) - X[self.anchor_col].to_numpy(float))
-        return self
-
-    def predict(self, X):
-        return X[self.anchor_col].to_numpy(float) + self.estimator_.predict(X)
-
-
-def calibrate_conformal_margin(y_cal, q_low_cal, q_high_cal, alpha=0.20):
-    """Split-conformalized quantile regression margin for exact (1 - alpha) coverage."""
-    scores = np.maximum(q_low_cal - y_cal, y_cal - q_high_cal)
-    q_level = min(np.ceil((1.0 - alpha) * (len(scores) + 1)) / len(scores), 1.0)
-    return float(np.quantile(scores, q_level))`,
+                  "Figure 6: Full-width Isolation Forest + Z-Score Canal Stress Score (2019 to 2026) with Elevated Stress (35) and Bottleneck Alert (60) thresholds.",
               },
               {
                 type: "heading",
-                text: "Honest limitations and next iterations",
+                text: "6. Automatic Updates on the Web",
+              },
+              {
+                type: "paragraph",
+                text: "We automated the full production cycle through src/run_pipeline.py and GitHub Actions (.github/workflows/update-panama-canal.yml on GitHub). Every Wednesday and Sunday, the workflow refits the final Ridge + Residual HistGBM ensemble and CQR calibration on the complete clean history, generates a 14-day recursive forecast using live Open-Meteo weather predictions, and commits the updated JSON and PNG files to GitHub Pages. For a future version, we also identified three clear improvements: adding direct ACP Gatun Lake elevation data (ft PLD), adjusting for PortWatch's weekly Tuesday reporting lag (about 5 to 6 days), and including global container freight indices to capture non-weather shocks like Red Sea diversions.",
+              },
+              {
+                type: "heading",
+                text: "7. Summary of the Steps Completed",
               },
               {
                 type: "bullets",
                 items: [
-                  "Weekly reporting lag: IMF PortWatch refreshes on Tuesdays (~5–6 day lag), so the first days of each 14-day recursive forecast bridge the reporting gap before projecting forward.",
-                  "Hydrology proxy vs. direct reservoir level: Gatun precipitation minus ET0 captures watershed inflow well, but integrating official ACP Gatun Lake elevation (ft PLD) and draft restriction advisories would sharpen multi-month drought turning points.",
-                  "Demand shocks outside weather: Global maritime trade shifts (such as Red Sea / Suez rerouting or tariff surges) affect vessel arrivals independently of Panamanian rainfall; adding global container freight indices is a natural v2 upgrade.",
+                  "Ingested and aligned 2,883 daily PortWatch records with Open-Meteo Gatun hydrology, removing 9 AIS glitch spikes from CV scoring.",
+                  "Engineered 30 strict shift>=1 features capturing lag structure, Tuesday dips, momentum, and 270-day net water balance (r = +0.307).",
+                  "Validated 7 models across 5 expanding walk-forward folds (2022 to 2026), solving tree drought extrapolation with ResidualAnchorRegressor (2.252 ensemble MAE, -19.8% vs. Naive).",
+                  "Calibrated 80% uncertainty bands with Split-CQR (64.9% to 80.1% coverage) and detected 95.8% of the 2023 to 2024 crisis via Isolation Forest + Z-Score.",
+                  "Automated live 14-day inference and chart exports via GitHub Actions. All implementation scripts are available in the GitHub repository.",
                 ],
               },
             ],
@@ -892,7 +1223,8 @@ def calibrate_conformal_margin(y_cal, q_low_cal, q_high_cal, alpha=0.20):
         title: "Pronosticador de Tránsitos y Cuellos de Botella del Canal de Panamá",
         summary:
           "Pipeline automatizado de Machine Learning que pronostica el tráfico marítimo del Canal de Panamá a 14 días y detecta cuellos de botella por sequía usando datos satelitales AIS (IMF PortWatch) y lluvias del Lago Gatún (Open-Meteo).",
-        image: "assets/images/projects/panama-canal/01_transits_and_drought.png",
+        image: "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
+        liveWidgetId: "panama-canal-live",
         githubUrl:
           "https://github.com/josesf24/jls-website/tree/main/projects/panama-canal-forecaster",
         tags: [
@@ -905,112 +1237,358 @@ def calibrate_conformal_margin(y_cal, q_low_cal, q_high_cal, alpha=0.20):
         levels: {
           level1: {
             audience: "Nivel 1: Sin nivel técnico",
-            readTime: "3 min de lectura",
+            readTime: "4 min de lectura",
             intro:
-              "Escrito para cualquier persona sin experiencia técnica. Por qué la lluvia sobre un solo lago en Panamá impacta el comercio mundial y cómo los datos satelitales ayudan a anticipar congestiones.",
+              "Todo lo que necesitas saber sobre este proyecto de principio a fin, en español claro y sin conocimientos técnicos previos.",
             blocks: [
-              { type: "liveWidget", widgetId: "panama-canal-live" },
               {
                 type: "heading",
-                text: "Por qué un lago en Panamá importa al mundo entero",
+                text: "1. El problema y vista en vivo",
               },
               {
                 type: "paragraph",
-                text: "A diferencia del Canal de Suez, que está al nivel del mar, el Canal de Panamá funciona como una escalera de agua dulce. Cada barco que cruza necesita alrededor de 200 millones de litros de agua del Lago Gatún para llenar sus esclusas. Cuando llueve menos de lo normal durante varios meses —como ocurrió con la sequía de El Niño en 2023–2024—, el Canal se ve obligado a reducir cuántos barcos pueden pasar cada día.",
+                text: "Imagina que quieres saber cuántos barcos cruzarán el Canal de Panamá en las próximas dos semanas y si la falta de lluvia está empezando a frenar el tráfico. En lugar de estudiar un archivo viejo que nunca cambia, construí un sistema automático en vivo que se actualiza solo dos veces por semana y muestra el panorama más reciente aquí mismo.",
+              },
+              {
+                type: "callout",
+                title: "El Canal de Panamá en una frase",
+                text: "A diferencia del Canal de Suez (al nivel del mar), el Canal de Panamá funciona como una escalera de agua dulce. Cada barco que cruza usa unos 200 millones de litros de agua del Lago Gatún para subir y bajar las esclusas. Cuando llueve poco durante varios meses seguidos, como pasó en 2023 y 2024, el lago baja y el Canal tiene que reducir cuántos barcos pasan cada día.",
+              },
+              {
+                type: "pipelineDiagram",
+                title: "Panorama completo: las 5 estaciones del sistema automático",
+                steps: [
+                  {
+                    station: "Estación 1",
+                    title: "Datos en Vivo",
+                    desc: "Conteo de barcos por satélite (IMF PortWatch) y lluvia en Gatún (Open-Meteo)",
+                    tech: "fetch_data.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Estación 2",
+                    title: "Limpieza y Pistas",
+                    desc: "Corrige errores satelitales y prepara 30 pistas solo del pasado",
+                    tech: "clean + features.py",
+                    accent: "blue",
+                  },
+                  {
+                    station: "Estación 3",
+                    title: "Pronóstico y Alertas",
+                    desc: "Pronóstico a 14 días, rango del 80% y puntaje de estrés",
+                    tech: "train_evaluate.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Estación 4",
+                    title: "Horario Automático",
+                    desc: "Corre solo miércoles y domingos a $0 al mes",
+                    tech: "GitHub Actions",
+                    accent: "amber",
+                  },
+                  {
+                    station: "Estación 5",
+                    title: "Gráfico Web en Vivo",
+                    desc: "Lee los datos frescos y dibuja el gráfico interactivo de hoy",
+                    tech: "Chart.js + data.js",
+                    accent: "teal",
+                  },
+                ],
+                caption:
+                  "Cada estación pasa su resultado a la siguiente de forma automática, manteniendo actualizado el gráfico en vivo al inicio de esta página sin trabajo manual.",
+              },
+              {
+                type: "heading",
+                text: "2. Recolección de datos y estructura del proyecto",
               },
               {
                 type: "paragraph",
-                text: "Construí un sistema en vivo que combina conteos diarios de barcos desde satélites con las lluvias sobre el Lago Gatún. Dos veces por semana se actualiza automáticamente, estima el tráfico de los próximos 14 días y muestra una alerta temprana si el Canal entra en estrés operativo.",
+                text: "Todos los números vienen de dos fuentes públicas y gratuitas: conteo de barcos por satélite del Fondo Monetario Internacional (IMF PortWatch) y clima diario sobre el Lago Gatún (Open-Meteo). Todo el trabajo está ordenado en una sola carpeta en GitHub para que cualquiera pueda revisar los archivos. Puedes ver el código completo con el botón de GitHub arriba de esta página.",
+              },
+              {
+                type: "heading",
+                text: "3. Limpieza y control de calidad de los datos",
+              },
+              {
+                type: "paragraph",
+                text: "Los datos reales en vivo nunca llegan perfectos. Antes de hacer pronósticos, revisamos casi ocho años de registros diarios (2,883 días) y encontramos 9 días con errores satelitales imposibles que marcaban entre 65 y 126 barcos en un solo día. Como las esclusas del Canal solo pueden atender hasta unos 43 barcos diarios, detectar y limpiar esos 9 fallos primero fue fundamental.",
               },
               {
                 type: "figure",
                 imagePath:
-                  "assets/images/projects/panama-canal/01_transits_and_drought.png",
+                  "assets/images/projects/panama-canal/l1_03_data_glitches.png",
                 caption:
-                  "Figura 1: Casi ocho años de tránsitos diarios del Canal de Panamá (arriba) frente al balance hídrico de 9 meses del Lago Gatún (abajo). Tras la sequía de 2023, el tráfico cayó más de 40 % hasta 19.4 barcos/día en enero de 2024.",
+                  "Figura 1 (gráfico en inglés: barcos reportados por día vs. límite físico del Canal): los puntos verdes muestran días normales (15 a 43 barcos), la línea naranja marca el límite físico y los 9 puntos rojos señalan los errores satelitales imposibles limpiados antes de modelar.",
               },
               {
                 type: "heading",
-                text: "El hallazgo clave: no todos los barcos sufrieron igual",
+                text: "4. Patrones clave encontrados en los datos",
               },
               {
                 type: "paragraph",
-                text: "Al analizar los cinco tipos de buques comerciales surgió una historia muy clara sobre el comercio global. Cuando los cupos escasearon a inicios de 2024, los portacontenedores que transportan productos de consumo casi no se detuvieron porque las navieras pagaron cupos prioritarios. En cambio, los barcos graneleros (dry bulk), que llevan granos, carbón y fertilizantes, absorbieron casi todo el impacto y tuvieron que desviarse por rutas mucho más largas.",
+                text: "Al revisar ocho años de historia surgieron dos aprendizajes claros. Primero, la falta de lluvia tarda meses en golpear al Canal porque el Lago Gatún guarda mucha agua. En 2023 llovió cerca de 23% menos de lo normal y meses después el tráfico cayó más de 40%, pasando de unos 32 barcos por día a solo 19 en enero de 2024.",
               },
               {
                 type: "figure",
                 imagePath:
-                  "assets/images/projects/panama-canal/02_vessel_mix_shift.png",
+                  "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
                 caption:
-                  "Figura 2: En el pico de sequía (ene–abr 2024 frente a 2022), los buques graneleros cayeron 72.0 % mientras los portacontenedores bajaron solo 11.0 %.",
+                  "Figura 2 (tráfico diario arriba vs. lluvia neta de 9 meses en el Lago Gatún abajo): la línea verde muestra el promedio de barcos por día, la zona rosada señala la sequía 2023 a 2024 y la curva azul inferior muestra cómo la caída de lluvias precedió el mínimo de 19.4 barcos diarios.",
+              },
+              {
+                type: "paragraph",
+                text: "Segundo, no todos los tipos de barcos sintieron la sequía igual. Cuando faltaron cupos a inicios de 2024, los barcos de contenedores (productos comerciales) pagaron cupos prioritarios y casi no bajaron (-11.0%). En cambio, los barcos graneleros de granos, carbón y fertilizantes perdieron 72.0% de sus cruces diarios y tuvieron que tomar rutas mucho más largas.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02b_vessel_counts.png",
+                caption:
+                  "Figura 3 (promedio diario por tipo de barco): barras grises antes de la sequía (2022), rojas en el pico de sequía (ene a abr 2024) y verdes en la recuperación (2025 a 2026) para tanqueros, contenedores, graneleros (Dry Bulk), carga general y portavehículos.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
+                caption:
+                  "Figura 4 (efecto de cupos prioritarios, cambio porcentual ene a abr 2024 vs. 2022): graneleros (-72.0%) y carga general (-54.7%) sufrieron la mayor caída, mientras los contenedores bajaron solo 11.0%.",
               },
               {
                 type: "heading",
-                text: "Cómo ayuda a tomar mejores decisiones",
+                text: "5. Modelos de pronóstico y alertas de cuello de botella",
+              },
+              {
+                type: "paragraph",
+                text: "Para estimar los próximos 14 días, el sistema aprende de patrones del pasado como el ritmo reciente de barcos, la época del año y meses de lluvia en Gatún. Probado en años reales de 2022 a 2026, acierta con un margen promedio de unos 2.3 barcos al día y su rango probable acierta 8 de cada 10 días.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/03_model_backtest.png",
+                caption:
+                  "Figura 5 (zoom al pronóstico entre oct 2023 y abr 2024): puntos grises con barcos reales diarios, línea negra con tendencia real de 7 días, línea verde punteada con el pronóstico del modelo y franja celeste con el rango esperado del 80%.",
+              },
+              {
+                type: "paragraph",
+                text: "Junto al pronóstico, un monitor automático revisa si el tráfico y el agua se ven inusuales frente a años normales. Sin que nadie marcara las fechas de la sequía, detectó casi el 96% de la crisis de 2023 a 2024 como Alerta de Cuello de Botella.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/04_bottleneck_detector.png",
+                caption:
+                  "Figura 6 (detector automático de estrés del Canal, puntaje de 0 a 100 entre 2019 y 2026): línea punteada naranja indica Estrés Elevado (35), línea roja indica Alerta de Cuello de Botella (60) y el área roja muestra la crisis 2023 a 2024.",
+              },
+              {
+                type: "heading",
+                text: "6. Actualización automática en la web",
+              },
+              {
+                type: "paragraph",
+                text: "Para evitar hojas manuales, configuramos un calendario gratuito en GitHub que corre todo el sistema cada miércoles y domingo. En cada corrida descarga los nuevos datos de barcos y lluvias, recalcula el pronóstico de 14 días y refresca automáticamente el gráfico interactivo al inicio de esta página.",
+              },
+              {
+                type: "heading",
+                text: "7. Resumen de los pasos efectuados",
               },
               {
                 type: "bullets",
                 items: [
-                  "Visibilidad en vivo sin hojas manuales: cualquier persona puede revisar el estado actual del Canal (Normal, Estrés Elevado o Alerta de Cuello de Botella) y la proyección a 14 días en segundos.",
-                  "Mejor planificación logística: anticipar caídas de tráfico —y saber qué tipo de carga se ve afectada primero— permite a importadores y navieras ajustar rutas e inventarios con tiempo.",
-                  "Rangos realistas en lugar de falsa precisión: el gráfico muestra una banda del 80 % (escenario bajo y alto) para evaluar tanto el valor esperado como el margen de riesgo.",
+                  "Conectamos dos fuentes públicas gratuitas en vivo (satélites de barcos y clima del Lago Gatún) de 2019 a 2026.",
+                  "Revisamos 2,883 días de datos y limpiamos 9 errores satelitales imposibles antes de entrenar modelos.",
+                  "Comprobamos cómo la lluvia de 9 meses mueve el tráfico y cómo los cupos prioritarios protegieron a los contenedores (-11%) mientras los graneleros cayeron 72%.",
+                  "Construimos un pronóstico a 14 días (error promedio de 2.3 barcos/día y 80% de acierto en su rango) y un semáforo de alertas que detectó 96% de la crisis.",
+                  "Automatizamos todo el flujo en GitHub para actualizar la web dos veces por semana a costo cero. Todo el código en Python está abierto en el repositorio de GitHub.",
                 ],
               },
             ],
           },
           level2: {
             audience: "Nivel 2: Conocimiento general",
-            readTime: "5 min de lectura",
+            readTime: "6 min de lectura",
             intro:
-              "Escrito para lectores con nociones generales de tecnología y datos. Cubre las APIs gratuitas en vivo, hallazgos de limpieza de datos, la arquitectura automatizada en 5 pasos y los patrones principales.",
+              "Los mismos 7 pasos con mayor contexto técnico sobre APIs, estructura de carpetas, auditoría de datos, flujo de modelado y automatización con GitHub Actions. Todo el código fuente está disponible en GitHub.",
             blocks: [
-              { type: "liveWidget", widgetId: "panama-canal-live" },
               {
                 type: "heading",
-                text: "Fuentes de datos en vivo y arquitectura automatizada",
+                text: "1. El problema y vista en vivo",
               },
               {
                 type: "paragraph",
-                text: "En lugar de usar un archivo estático de Kaggle, este proyecto consulta dos APIs REST públicas sin clave: IMF PortWatch (tránsitos diarios y capacidad en toneladas DWT detectados por satélite AIS para el Canal de Panamá, chokepoint2, con más de 2,883 registros desde enero de 2019) y Open-Meteo (lluvia histórica, temperatura y evapotranspiración sobre el Lago Gatún en 9.15°N, 79.92°W más pronóstico a 14 días).",
+                text: "Como cada tránsito del Canal de Panamá depende del agua dulce del Lago Gatún, las sequías prolongadas reducen directamente el volumen diario de barcos. Este proyecto automatiza un pipeline en Python que descarga conteos satelitales y clima, valida la calidad de los datos, pronostica 14 días con banda del 80%, calcula un puntaje de estrés de 0 a 100 y publica los resultados en esta página.",
               },
               {
-                type: "bullets",
-                items: [
-                  "1. Ingesta (Python + requests): Consultas paginadas al servicio ArcGIS REST de PortWatch combinadas con clima histórico y pronosticado de Open-Meteo.",
-                  "2. Limpieza y auditoría (Pandas): Garantiza un calendario diario continuo, valida sumas contables y corrige errores de sensores satelitales.",
-                  "3. Pronóstico y detección de estrés (Scikit-learn): Entrena un ensamble de series de tiempo a 14 días con bandas del 80 % y un detector de anomalías con índice de estrés de 0 a 100.",
-                  "4. Automatización (GitHub Actions): Un flujo programado ejecuta todo el pipeline dos veces por semana y guarda automáticamente el archivo JSON actualizado.",
-                  "5. Visualización en vivo (Chart.js): Esta página lee directamente assets/data/panama-canal-forecast.json sin necesidad de servidores pagos.",
+                type: "callout",
+                title: "Por qué funciona bien esta arquitectura",
+                text: "El pipeline en Python vive dentro del mismo repositorio de GitHub Pages del portafolio. Así evitamos servidores pagos y errores de permisos: GitHub Actions corre Python en horario programado, guarda un archivo JSON liviano y las gráficas en assets/, y el navegador los lee directamente.",
+              },
+              {
+                type: "pipelineDiagram",
+                title: "Arquitectura del sistema: 5 etapas automatizadas",
+                steps: [
+                  {
+                    station: "Etapa 1",
+                    title: "Ingesta API REST",
+                    desc: "ArcGIS REST paginado (PortWatch) + archivo y pronóstico Open-Meteo",
+                    tech: "src/fetch_data.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Etapa 2",
+                    title: "Auditoría y Variables",
+                    desc: "Calendario continuo, filtro AIS y 30 variables solo del pasado",
+                    tech: "clean + features.py",
+                    accent: "blue",
+                  },
+                  {
+                    station: "Etapa 3",
+                    title: "ML y Estrés",
+                    desc: "Ensamble Ridge + HistGBM, banda calibrada 80% y detector",
+                    tech: "train_evaluate.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Etapa 4",
+                    title: "Robot CI en la Nube",
+                    desc: "Corre miércoles y domingos a las 07:00 UTC y guarda cambios",
+                    tech: "GitHub Actions",
+                    accent: "amber",
+                  },
+                  {
+                    station: "Etapa 5",
+                    title: "Web Estática",
+                    desc: "Chart.js lee panama-canal-forecast.json y muestra KPIs vivos",
+                    tech: "project.js + data.js",
+                    accent: "teal",
+                  },
+                ],
+                caption:
+                  "Cada etapa es modular y corre con un solo comando mediante src/run_pipeline.py, alimentando el gráfico en vivo al inicio de esta página.",
+              },
+              {
+                type: "heading",
+                text: "2. Recolección de datos y estructura del proyecto",
+              },
+              {
+                type: "paragraph",
+                text: "Ambas APIs son públicas y no requieren clave. En src/fetch_data.py (disponible en GitHub), IMF PortWatch limita las filas por consulta, así que el script usa paginación en bloques de 2,000 filas hasta descargar los 2,883 días completos desde enero de 2019. Open-Meteo se consulta para el Lago Gatún (9.15N, 79.92W) combinando el archivo histórico y el pronóstico de 14 días.",
+              },
+              {
+                type: "table",
+                title: "Estructura de archivos en GitHub (projects/panama-canal-forecaster/)",
+                headers: ["Archivo o carpeta", "Función dentro del pipeline"],
+                rows: [
+                  ["<code>.github/workflows/update-panama-canal.yml</code>", "Flujo de GitHub Actions programado miércoles y domingos a las 07:00 UTC."],
+                  ["<code>src/fetch_data.py</code>", "Descarga paginada desde IMF PortWatch (chokepoint2) y clima desde Open-Meteo."],
+                  ["<code>src/clean_data.py</code>", "Une fechas, verifica sumas de barcos, marca 9 fallos AIS y calcula balance hídrico diario."],
+                  ["<code>src/features.py</code>", "Genera 30 variables de series de tiempo y clima usando solo datos pasados."],
+                  ["<code>src/train_evaluate.py</code>", "Ejecuta validación walk-forward, bandas del 80%, detección de estrés y pronóstico de 14 días."],
+                  ["<code>src/generate_outputs.py</code> y <code>run_pipeline.py</code>", "Crea los 6 gráficos con fondo blanco y exporta assets/data/panama-canal-forecast.json."],
                 ],
               },
               {
                 type: "heading",
-                text: "Hallazgos reales de calidad de datos",
+                text: "3. Limpieza y control de calidad de los datos",
               },
               {
                 type: "paragraph",
-                text: "Auditar datos reales de APIs permitió detectar dos problemas clásicos de producción que habrían distorsionado un modelo ingenuo:",
+                text: "En vez de confiar ciegamente en las APIs, src/clean_data.py ejecuta reglas automáticas de auditoría y guarda un reporte JSON en cada corrida:",
               },
               {
                 type: "bullets",
                 items: [
-                  "Picos satelitales AIS irreales: 9 de 2,883 días (ocho días seguidos en ene–feb 2020 más el 13 de julio de 2026) reportaron entre 65 y 126 barcos/día, algo físicamente imposible para las esclusas (máximo real: 43 barcos/día). Marcarlos e interpolarlos redujo la desviación estándar de 5.32 a 4.15.",
-                  "Particularidad de capacidad Ro-Ro: Todas las sumas contables cuadraron al 100 % (n_cargo + n_tanker = n_total), mientras 332 días con barcos Ro-Ro (transporte de vehículos) registraron 0 toneladas DWT porque su capacidad suele medirse por cantidad de autos y no por peso.",
+                  "Filtro de fallos satelitales AIS: 9 de 2,883 días (8 días en ene a feb 2020 y el 13 de julio de 2026) marcaron entre 65 y 126 barcos/día, por encima del límite físico del Canal (máximo real: 43 barcos/día). Marcarlos y suavizar una columna limpia redujo la desviación estándar de 5.32 a 4.15 sin perder los datos crudos.",
+                  "Sumas y calendario completos: 0 días faltantes y 0 errores donde barcos de carga más tanqueros igualan el total de barcos en las 2,883 filas.",
+                  "Nota sobre barcos portavehículos (Ro-Ro): 332 días activos con barcos Ro-Ro registran 0 toneladas DWT porque suelen medirse por número de autos y no por peso.",
                 ],
               },
               {
                 type: "figure",
                 imagePath:
-                  "assets/images/projects/panama-canal/01_transits_and_drought.png",
+                  "assets/images/projects/panama-canal/l1_03_data_glitches.png",
                 caption:
-                  "Figura 1: Tránsitos diarios limpios del Canal de Panamá alineados con el balance hídrico acumulado a 270 días del Lago Gatún (lluvia menos evapotranspiración).",
+                  "Figura 1 (barcos reportados por día vs. límite físico): auditoría automática marcando los 9 picos satelitales imposibles (puntos rojos por encima de 48 barcos/día).",
+              },
+              {
+                type: "heading",
+                text: "4. Patrones clave encontrados en los datos",
+              },
+              {
+                type: "paragraph",
+                text: "Al cruzar los tránsitos limpios con el balance hídrico diario (lluvia menos evaporación), se ve que los déficits de varios meses provocan caídas fuertes después. En 2023 la lluvia cayó cerca de 23% bajo lo normal y llevó el tráfico de ~32 barcos diarios a 19.4 en enero de 2024.",
               },
               {
                 type: "figure",
                 imagePath:
-                  "assets/images/projects/panama-canal/02_vessel_mix_shift.png",
+                  "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
                 caption:
-                  "Figura 2: Efecto de los cupos prioritarios por tipo de buque: los portacontenedores resistieron (-11.0 %) mientras graneleros (-72.0 %) y carga general (-54.7 %) absorbieron el recorte.",
+                  "Figura 2 (promedio móvil de 30 días de barcos arriba vs. lluvia neta de 9 meses en Gatún abajo): muestra el rezago entre la caída de lluvias en 2023 y el mínimo de barcos en enero de 2024.",
+              },
+              {
+                type: "paragraph",
+                text: "Separando por tipo de barco se observa el impacto de las subastas de cupos prioritarios: los contenedores pasaron de 7.8 a 6.9 barcos/día (-11.0%), mientras los graneleros (Dry Bulk) bajaron de 7.3 a 2.0 barcos/día (-72.0%) y carga general cayó 54.7%.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02b_vessel_counts.png",
+                caption:
+                  "Figura 3 (promedio diario por clase de buque): comparación entre 2022 (gris), pico de sequía ene a abr 2024 (rojo) y recuperación 2025 a 2026 (verde).",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
+                caption:
+                  "Figura 4 (cambio porcentual por clase de buque en ene a abr 2024 vs. 2022): graneleros -72.0%, carga general -54.7%, tanqueros -30.5%, contenedores -11.0% y portavehículos -6.2%.",
+              },
+              {
+                type: "heading",
+                text: "5. Modelos de pronóstico y alertas de cuello de botella",
+              },
+              {
+                type: "paragraph",
+                text: "Con Scikit-learn en src/train_evaluate.py (disponible en GitHub), el pipeline usa 30 señales del pasado (rezagos de tráfico, promedios móviles, calendario y lluvia multimes) y combina Ridge con HistGradientBoosting. Evaluado cronológicamente de 2022 a 2026, logra 2.25 barcos/día de error promedio (19.8% mejor que repetir el día anterior), con una banda del 80% que cubre 80.1% de los días reales.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/03_model_backtest.png",
+                caption:
+                  "Figura 5 (backtest con zoom en oct 2023 a abr 2024): barcos reales diarios (puntos), tendencia real de 7 días (negro), pronóstico del modelo (verde punteado) y banda calibrada del 80% (celeste).",
+              },
+              {
+                type: "paragraph",
+                text: "En paralelo, un detector no supervisado (Isolation Forest más Z-score de tráfico) compara barcos, toneladas DWT, graneleros y balance hídrico de 9 meses contra los años saludables 2019 a 2022 para producir el Puntaje de Estrés de 0 a 100. Detectó automáticamente el 95.8% de la crisis 2023 a 2024.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/04_bottleneck_detector.png",
+                caption:
+                  "Figura 6 (puntaje de estrés 0 a 100 entre 2019 y 2026): umbral de Estrés Elevado en 35 (naranja) y Alerta de Cuello de Botella en 60 (rojo).",
+              },
+              {
+                type: "heading",
+                text: "6. Actualización automática en la web",
+              },
+              {
+                type: "paragraph",
+                text: "Configuramos el flujo .github/workflows/update-panama-canal.yml en GitHub para ejecutar src/run_pipeline.py cada miércoles y domingo a las 07:00 UTC, justo después de la publicación semanal de PortWatch los martes. En cada corrida sube el nuevo panama-canal-forecast.json junto con las gráficas a GitHub Pages para que js/project.js muestre el panel interactivo de Chart.js al inicio de esta página.",
+              },
+              {
+                type: "heading",
+                text: "7. Resumen de los pasos efectuados",
+              },
+              {
+                type: "bullets",
+                items: [
+                  "Desarrollamos la ingesta modular en Python (src/fetch_data.py) con paginación para IMF PortWatch y Open-Meteo.",
+                  "Automatizamos la auditoría de datos (src/clean_data.py), detectando 9 fallos AIS y validando 100% de consistencia en 2,883 días.",
+                  "Transformamos los hallazgos exploratorios (rezago hídrico de 9 meses y cupos prioritarios) en gráficos limpios y 30 variables sin fuga temporal.",
+                  "Entrenamos y probamos un ensamble a 14 días (2.25 MAE y 80.1% de cobertura calibrada) junto con un detector de estrés de 0 a 100.",
+                  "Conectamos GitHub Actions con GitHub Pages y Chart.js para actualizar el sitio sin servidores pagos. Todos los scripts están en el repositorio de GitHub.",
+                ],
               },
             ],
           },
@@ -1018,90 +1596,216 @@ def calibrate_conformal_margin(y_cal, q_low_cal, q_high_cal, alpha=0.20):
             audience: "Nivel 3: Científicos de datos",
             readTime: "7 min de lectura",
             intro:
-              "Escrito para científicos de datos y evaluadores técnicos. Detalla la ingeniería de variables hidrológicas, el problema de extrapolación de árboles en sequía, el modelado residual, Regresión Cuantílica Conformal (CQR) y detección con Isolation Forest.",
+              "Los mismos 7 pasos con foco en decisiones de ciencia de datos: correlación hidrológica, 30 variables sin fuga temporal, validación walk-forward en 7 modelos, modelado residual, Split-CQR e Isolation Forest. Todo el código Python está enlazado en GitHub.",
             blocks: [
-              { type: "liveWidget", widgetId: "panama-canal-live" },
               {
                 type: "heading",
-                text: "Ingeniería de variables hidrológicas sin fuga temporal",
+                text: "1. El problema y vista en vivo",
               },
               {
                 type: "paragraph",
-                text: "El análisis exploratorio confirmó que la lluvia de corto plazo casi no mueve los tránsitos inmediatos (correlación a 30 días r = +0.025), pues el Lago Gatún acumula agua durante meses. Extender la ventana al balance hídrico neto de 270 días (precipitación menos evapotranspiración de referencia ET0) elevó la correlación a r = +0.307. Las 30 variables respetan causalidad estricta (rezagos >= 1 día): rezagos de tráfico (1, 2, 3, 7, 14, 28), medias/volatilidad móviles, promedios exponenciales (EWM), momentum (7d vs 30d, 14d vs 60d), codificaciones cíclicas de calendario, efecto operativo de martes y balances hídricos de 30 a 270 días.",
+                text: "Modelamos el monitoreo del Canal de Panamá como dos tareas conectadas: pronóstico recursivo diario a 14 días con intervalos calibrados del 80% y puntaje no supervisado de estrés operativo (0 a 100). El flujo corre dos veces por semana en GitHub Actions y alimenta el panel vivo de Chart.js.",
+              },
+              {
+                type: "callout",
+                title: "Desafío principal de modelado",
+                text: "Durante la sequía de El Niño 2023 a 2024, los tránsitos cayeron a 15 a 19 barcos/día, por debajo de cualquier mínimo visto al entrenar con 2019 a 2022. Resolver la extrapolación de árboles en mínimos inéditos y calibrar intervalos bajo cambio de régimen fueron los dos retos técnicos centrales.",
+              },
+              {
+                type: "pipelineDiagram",
+                title: "Pipeline completo de modelado y despliegue",
+                steps: [
+                  {
+                    station: "Paso 1",
+                    title: "Ingesta",
+                    desc: "2,883 días PortWatch + archivo y pronóstico 14d Open-Meteo",
+                    tech: "fetch_data.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Paso 2",
+                    title: "Limpieza y Features",
+                    desc: "Filtra 9 fallos AIS y genera 30 variables con shift>=1",
+                    tech: "clean + features.py",
+                    accent: "blue",
+                  },
+                  {
+                    station: "Paso 3",
+                    title: "Validación y Calibración",
+                    desc: "Walk-Forward 5 bloques, árboles residuales, Split-CQR e IsoForest",
+                    tech: "train_evaluate.py",
+                    accent: "teal",
+                  },
+                  {
+                    station: "Paso 4",
+                    title: "Automatización",
+                    desc: "CI en GitHub Actions miércoles y domingos",
+                    tech: "update-panama-canal.yml",
+                    accent: "amber",
+                  },
+                  {
+                    station: "Paso 5",
+                    title: "Publicación",
+                    desc: "JSON estático + visualización Chart.js en GitHub Pages",
+                    tech: "project.js",
+                    accent: "teal",
+                  },
+                ],
+                caption:
+                  "Todos los scripts de entrenamiento, validación y exportación están disponibles en el repositorio de GitHub mediante el botón superior.",
               },
               {
                 type: "heading",
-                text: "Validación Walk-Forward y extrapolación de árboles bajo sequía",
+                text: "2. Recolección de datos y estructura del proyecto",
               },
               {
                 type: "paragraph",
-                text: "Todos los modelos se evaluaron con validación cruzada walk-forward de ventana expansiva en 5 bloques (2022–2026, 1,778 días fuera de muestra, excluyendo los 9 días con artefacto AIS). En los bloques de sequía 2023–2024 apareció un hallazgo metodológico clave: los modelos de árboles estándar (HistGradientBoosting MAE 2.56, Random Forest MAE 2.46) quedaron por detrás de Ridge (MAE 2.25) porque los árboles no pueden extrapolar por debajo de los mínimos históricos de y_train cuando el tráfico cayó a 15–20 barcos/día.",
+                text: "Descargamos 2,883 registros diarios continuos (enero 2019 hasta hoy) desde el ArcGIS FeatureServer de IMF PortWatch (portid='chokepoint2') con conteos y capacidad DWT en cinco clases de barcos, unidos a precipitación diaria, temperatura y evapotranspiración de referencia (ET0) de Open-Meteo sobre el Lago Gatún (9.15N, 79.92W). La lógica exacta de paginación vive en src/fetch_data.py en GitHub.",
+              },
+              {
+                type: "heading",
+                text: "3. Limpieza y control de calidad de los datos",
               },
               {
                 type: "paragraph",
-                text: "Envolver los árboles en un ResidualAnchorRegressor —prediciendo el residuo sin tendencia (y - roll_mean_14) y sumando el ancla de vuelta— resolvió la extrapolación de inmediato: HistGradientBoosting bajó de 2.555 a 2.300 MAE, Random Forest bajó de 2.464 a 2.269, y el ensamble de producción Ridge + HistGBM Residual logró 2.252 MAE diario (2.837 RMSE, 7.71 % MAPE, 0.909 MAE promedio semanal): una mejora del 19.8 % frente al baseline ingenuo (t-1, MAE 2.809), superando además las medias móviles de 7 días (2.297) y 30 días (2.344).",
+                text: "En src/clean_data.py (en GitHub), la auditoría detectó 9 picos de reprocesamiento AIS entre 65 y 126 barcos/día (8 días seguidos en ene a feb 2020 y el 13 de julio de 2026), muy por encima del límite físico de las esclusas (máximo real: 43 barcos/día). Se marcan con is_ais_artifact, se interpola n_total_clean solo para mantener continuidad de rezagos y se excluyen los 9 días de las etiquetas de entrenamiento y evaluación CV. Las sumas contables (n_cargo + n_tanker == n_total) cumplen con 0 errores y los 332 días activos de Ro-Ro con 0 DWT quedan documentados.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_03_data_glitches.png",
+                caption:
+                  "Figura 1 (tránsitos diarios crudos de PortWatch): los 9 puntos rojos señalan los artefactos AIS (>48 barcos/día) excluidos de la evaluación CV.",
+              },
+              {
+                type: "heading",
+                text: "4. Patrones clave encontrados en los datos",
+              },
+              {
+                type: "paragraph",
+                text: "El análisis de rezagos confirmó la lentitud de respuesta del embalse: la lluvia acumulada de 30 días casi no correlaciona con el promedio de 14 días de barcos (r = +0.025), mientras el balance hídrico neto a 270 días (lluvia menos ET0) sube más de 12 veces hasta r = +0.307.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
+                caption:
+                  "Figura 2 (tránsitos diarios limpios arriba vs. balance hídrico neto de 270 días abajo): el déficit de 2023 precedió directamente el mínimo de 19.4 barcos/día en enero de 2024.",
+              },
+              {
+                type: "paragraph",
+                text: "La mezcla por tipo de buque en ene a abr 2024 vs. 2022 mostró fuerte asimetría: contenedores bajaron solo 11.0% (7.8 a 6.9/día) gracias a cupos subastados, mientras graneleros cayeron 72.0% (7.3 a 2.0/día) y carga general 54.7%. Como Dry Bulk se contrae primero ante escasez de agua, su media de 14 días aporta señal clave al detector de estrés.",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02b_vessel_counts.png",
+                caption:
+                  "Figura 3 (promedio diario por clase de buque): 2022 (gris), pico de sequía ene a abr 2024 (rojo) y recuperación 2025 a 2026 (verde).",
+              },
+              {
+                type: "figure",
+                imagePath:
+                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
+                caption:
+                  "Figura 4 (contracción relativa por clase de buque en ene a abr 2024 frente a 2022).",
+              },
+              {
+                type: "heading",
+                text: "5. Modelos de pronóstico y alertas de cuello de botella",
+              },
+              {
+                type: "paragraph",
+                text: "En src/features.py (disponible en GitHub) diseñamos 30 variables con causalidad temporal estricta (todos los rezagos y ventanas móviles usan shift >= 1 para garantizar cero fuga de datos):",
+              },
+              {
+                type: "table",
+                title: "Familias de variables construidas (src/features.py, 30 variables)",
+                headers: ["Grupo de variables", "Columnas exactas", "Señal capturada"],
+                rows: [
+                  [
+                    "<strong>1. Calendario y Estación (6)</strong>",
+                    "<code>dow_sin</code>, <code>dow_cos</code>, <code>doy_sin</code>, <code>doy_cos</code>, <code>is_dry_season</code>, <code>is_tuesday</code>",
+                    "Ciclos semanales y anuales, estación seca (ene a abr) y caída operativa de los martes (~30.3 vs 31.1 barcos/día).",
+                  ],
+                  [
+                    "<strong>2. Rezagos de tráfico (6)</strong>",
+                    "<code>lag_1</code>, <code>lag_2</code>, <code>lag_3</code>, <code>lag_7</code>, <code>lag_14</code>, <code>lag_28</code>",
+                    "Conteos pasados de corto y mediano plazo con rezago mínimo de 1 día.",
+                  ],
+                  [
+                    "<strong>3. Tendencia y Momentum (9)</strong>",
+                    "<code>roll_mean_7/14/30/60</code>, <code>roll_std_14</code>, <code>ewm_mean_7/21</code>, <code>momentum_7_vs_30</code>, <code>momentum_14_vs_60</code>",
+                    "Nivel operativo reciente, volatilidad local y dirección de la tendencia de 1 a 8 semanas.",
+                  ],
+                  [
+                    "<strong>4. Hidrología Gatún (9)</strong>",
+                    "<code>rain_30/90/180/270d</code>, <code>water_bal_90/180/270d</code>, <code>temp_mean_30d</code>, <code>dry_days_30d</code>",
+                    "Lluvia acumulada, balance hídrico neto (lluvia menos ET0), presión de calor y rachas secas.",
+                  ],
+                ],
+              },
+              {
+                type: "paragraph",
+                text: "Evaluamos 7 modelos con validación walk-forward expansiva en 5 bloques anuales de 2022 a 2026 (1,778 días fuera de muestra, sin mezcla aleatoria). Los árboles estándar quedaron atrás de Ridge (HistGBM MAE 2.555 y Random Forest 2.464 vs. Ridge 2.247) porque no pueden extrapolar por debajo de los mínimos de entrenamiento cuando 2024 cayó a 15 a 19 barcos/día. Al envolverlos en ResidualAnchorRegressor (prediciendo y menos roll_mean_14 y sumando el ancla de vuelta, en src/train_evaluate.py en GitHub), HistGBM bajó a 2.300 y Random Forest a 2.269:",
+              },
+              {
+                type: "table",
+                title: "Resultados de los 7 modelos (Walk-Forward CV 2022 a 2026, 1,778 días)",
+                headers: ["Modelo", "MAE Diario", "RMSE Diario", "MAPE", "MAE Semanal", "MAE vs. Naive"],
+                highlightRows: [3, 6],
+                rows: [
+                  ["Baseline: Naive (t-1)", "2.809", "3.607", "9.49%", "0.441", "Base"],
+                  ["Baseline: 30-Day Moving Avg", "2.344", "2.957", "8.03%", "1.255", "-16.6%"],
+                  ["Baseline: 7-Day Moving Avg", "2.297", "2.899", "7.79%", "0.884", "-18.2%"],
+                  ["Ridge Regression", "2.247", "2.833", "7.69%", "0.850", "-20.0%"],
+                  ["Random Forest (Residual)", "2.269", "2.867", "7.78%", "1.035", "-19.2%"],
+                  ["HistGradientBoosting (Residual)", "2.300", "2.905", "7.87%", "1.045", "-18.1%"],
+                  ["Ensemble: Ridge + Residual HistGBM", "2.252", "2.837", "7.71%", "0.909", "-19.8%"],
+                ],
+              },
+              {
+                type: "paragraph",
+                text: "En los intervalos de incertidumbre, los cuantiles crudos P10 y P90 cubrieron inicialmente solo 64.9% durante el cambio de régimen. Aplicar Regresión Cuantílica Conformal (Split-CQR sobre el último 20% cronológico de cada bloque de entrenamiento, en src/train_evaluate.py en GitHub) ajustó la cobertura real a 80.1% con un ancho promedio de 7.27 barcos/día.",
               },
               {
                 type: "figure",
                 imagePath:
                   "assets/images/projects/panama-canal/03_model_backtest.png",
                 caption:
-                  "Figura 1: Backtest walk-forward fuera de muestra (2023–2026) con bandas CQR del 80 % (izquierda) y comparación de MAE diario en 5 bloques frente a todos los baselines (derecha).",
-              },
-              {
-                type: "heading",
-                text: "Regresión Cuantílica Conformal (CQR) y Detección de Anomalías",
+                  "Figura 5 (zoom al backtest walk-forward oct 2023 a abr 2024): barcos reales diarios (puntos), tendencia real (negro), pronóstico residual (verde punteado) y banda Split-CQR del 80% (celeste).",
               },
               {
                 type: "paragraph",
-                text: "Los cuantiles crudos de árboles inicialmente cubrieron solo 64.9 % en una banda nominal del 80 % debido al cambio de régimen. Aplicar Split-Conformalized Quantile Regression (calibrando puntuaciones de no conformidad sobre el último 20 % cronológico de cada bloque de entrenamiento) elevó la cobertura empírica fuera de muestra a 80.1 % con un ancho promedio de 7.27 barcos/día.",
-              },
-              {
-                type: "paragraph",
-                text: "Para monitorear cuellos de botella, un Isolation Forest no supervisado entrenado sobre operación saludable 2019–2022 (tránsitos 14d, capacidad DWT, volumen granelero y balance hídrico 270d) se combina con un Z-score de tráfico en un Índice de Estrés (0–100). Sin etiquetas supervisadas, marcó el 95.8 % de los días de la crisis nov 2023 – may 2024 como Alerta de Cuello de Botella.",
+                text: "Para detectar cuellos de botella, un Isolation Forest entrenado solo con operación saludable 2019 a 2022 (tránsitos 14d, DWT, graneleros y balance hídrico 270d) se combina con un Z-score de tráfico en un Puntaje de Estrés de 0 a 100. Sin etiquetas manuales, marcó 95.8% de nov 2023 a may 2024 como Alerta de Cuello de Botella.",
               },
               {
                 type: "figure",
                 imagePath:
-                  "assets/images/projects/panama-canal/04_anomalies_and_drivers.png",
+                  "assets/images/projects/panama-canal/04_bottleneck_detector.png",
                 caption:
-                  "Figura 2: Índice de Estrés del Canal y regímenes de alerta 2019–2026 (izquierda) junto con importancia incremental por permutación sobre el ancla móvil de 14 días (derecha).",
-              },
-              {
-                type: "code",
-                title: "Modelado Residual y Calibración Conformal CQR (Python)",
-                language: "Python",
-                code: `class ResidualAnchorRegressor(BaseEstimator, RegressorMixin):
-    """Predice (y - roll_mean_14) para que los árboles extrapolen en sequías inéditas."""
-    def __init__(self, base_estimator, anchor_col="roll_mean_14"):
-        self.base_estimator = base_estimator
-        self.anchor_col = anchor_col
-
-    def fit(self, X, y):
-        self.estimator_ = clone(self.base_estimator)
-        self.estimator_.fit(X, np.asarray(y, float) - X[self.anchor_col].to_numpy(float))
-        return self
-
-    def predict(self, X):
-        return X[self.anchor_col].to_numpy(float) + self.estimator_.predict(X)
-
-
-def calibrate_conformal_margin(y_cal, q_low_cal, q_high_cal, alpha=0.20):
-    """Margen Split-CQR para garantizar cobertura empírica cercana a (1 - alpha)."""
-    scores = np.maximum(q_low_cal - y_cal, y_cal - q_high_cal)
-    q_level = min(np.ceil((1.0 - alpha) * (len(scores) + 1)) / len(scores), 1.0)
-    return float(np.quantile(scores, q_level))`,
+                  "Figura 6 (detector Isolation Forest + Z-Score, 2019 a 2026): umbral de Estrés Elevado en 35 (naranja) y Alerta de Cuello de Botella en 60 (rojo), marcando automáticamente el 95.8% de la crisis 2023 a 2024.",
               },
               {
                 type: "heading",
-                text: "Limitaciones honestas y próximos pasos",
+                text: "6. Actualización automática en la web",
+              },
+              {
+                type: "paragraph",
+                text: "Automatizamos todo el ciclo de producción con src/run_pipeline.py y GitHub Actions (.github/workflows/update-panama-canal.yml en GitHub). Cada miércoles y domingo el flujo reentrena el ensamble final y la calibración CQR con todo el historial limpio, genera el pronóstico recursivo a 14 días usando el clima futuro de Open-Meteo y publica el JSON y las gráficas actualizadas en GitHub Pages. Para una segunda versión identificamos tres mejoras concretas: sumar el nivel oficial del Lago Gatún de la ACP (pies PLD), ajustar el rezago semanal de PortWatch (de 5 a 6 días) y añadir índices globales de flete marítimo para choques externos como el Mar Rojo.",
+              },
+              {
+                type: "heading",
+                text: "7. Resumen de los pasos efectuados",
               },
               {
                 type: "bullets",
                 items: [
-                  "Rezago de publicación semanal: IMF PortWatch actualiza los martes (~5–6 días de rezago), por lo que los primeros días del horizonte recursivo cubren esa ventana antes de proyectar hacia adelante.",
-                  "Proxy hidrológico vs. nivel oficial del embalse: El balance lluvia menos ET0 captura muy bien la recarga de la cuenca, pero incorporar elevación oficial del Lago Gatún (pies PLD) y avisos de calado de la ACP mejoraría los puntos de giro multimes.",
-                  "Choques de demanda global: Factores ajenos al clima (desvíos en el Mar Rojo/Suez o cambios arancelarios) alteran llegadas de barcos; sumar índices globales de flete marítimo sería una mejora natural para una v2.",
+                  "Integramos 2,883 días de IMF PortWatch con hidrología de Open-Meteo en Gatún, excluyendo 9 picos AIS de la evaluación CV.",
+                  "Creamos 30 variables estrictas con shift>=1 capturando rezagos, efecto martes, momentum y balance hídrico de 270 días (r = +0.307).",
+                  "Comparamos 7 modelos en 5 bloques walk-forward (2022 a 2026), resolviendo la extrapolación de árboles con ResidualAnchorRegressor (2.252 MAE, -19.8% frente a Naive).",
+                  "Calibramos bandas del 80% con Split-CQR (de 64.9% a 80.1% de cobertura real) y detectamos 95.8% de la crisis 2023 a 2024 con Isolation Forest + Z-Score.",
+                  "Automatizamos la inferencia a 14 días y la publicación en GitHub Actions. Todo el código fuente está disponible en el repositorio de GitHub.",
                 ],
               },
             ],
