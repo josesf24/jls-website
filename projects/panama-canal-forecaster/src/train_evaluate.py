@@ -1,14 +1,18 @@
 """
-Train, backtest, and evaluate Panama Canal transit forecasting models,
-conformalized quantile prediction intervals, bottleneck anomaly detection,
-and live 14-day forecasting.
+Train, backtest, and evaluate Panama Canal transit forecasting models using
+5 classic, interpretable approaches:
+  1. Baseline: 7-Day Moving Avg
+  2. Decision Tree
+  3. Random Forest
+  4. Linear Regression
+  5. Ridge Regression (Production Model)
 
-Key ML design choices:
-- Strict 5-fold expanding-window walk-forward CV (2022–2026, zero leakage).
-- Tree models predict the detrended residual (y - roll_mean_14) and add back
-  roll_mean_14 so they extrapolate cleanly into unprecedented drought regimes
-  (like Jan 2024's 15-ship lows) where raw trees hit leaf-value floors.
-- Conformalized 80% prediction intervals calibrate empirical coverage to ~80%.
+Includes:
+- Strict 5-fold expanding-window walk-forward CV (2022 to 2026, zero leakage).
+- Simple, transparent 80% prediction bands built from the 10th and 90th
+  percentiles of Ridge's historical prediction errors (residuals).
+- Unsupervised Isolation Forest + Traffic Z-Score bottleneck stress monitor.
+- Recursive 14-day live forecast using live Open-Meteo Gatun weather forecasts.
 """
 
 from __future__ import annotations
@@ -20,13 +24,13 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from sklearn.base import BaseEstimator, RegressorMixin, clone
-from sklearn.ensemble import HistGradientBoostingRegressor, IsolationForest, RandomForestRegressor
+from sklearn.ensemble import IsolationForest, RandomForestRegressor
 from sklearn.inspection import permutation_importance
-from sklearn.linear_model import Ridge
+from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.metrics import mean_absolute_error, mean_absolute_percentage_error, root_mean_squared_error
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeRegressor
 
 from features import FEATURE_COLS, add_weather_and_calendar_features, build_feature_table, build_single_step_features
 
@@ -35,27 +39,7 @@ PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 
 TARGET_COL = "n_total_clean"
-ANCHOR_COL = "roll_mean_14"
 FORECAST_HORIZON_DAYS = 14
-
-
-class ResidualAnchorRegressor(BaseEstimator, RegressorMixin):
-    """Wraps any regressor to predict (y - anchor) and reconstruct (anchor + y_hat_resid)."""
-
-    def __init__(self, base_estimator: Any, anchor_col: str = ANCHOR_COL) -> None:
-        self.base_estimator = base_estimator
-        self.anchor_col = anchor_col
-
-    def fit(self, X: pd.DataFrame, y: np.ndarray) -> "ResidualAnchorRegressor":
-        self.estimator_ = clone(self.base_estimator)
-        anchor = X[self.anchor_col].to_numpy(dtype=float)
-        y_resid = np.asarray(y, dtype=float) - anchor
-        self.estimator_.fit(X, y_resid)
-        return self
-
-    def predict(self, X: pd.DataFrame) -> np.ndarray:
-        anchor = X[self.anchor_col].to_numpy(dtype=float)
-        return anchor + self.estimator_.predict(X)
 
 
 def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
@@ -68,64 +52,59 @@ def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
 
 def make_models() -> dict[str, Any]:
     return {
+        "Decision Tree": DecisionTreeRegressor(
+            max_depth=6,
+            min_samples_leaf=20,
+            random_state=42,
+        ),
+        "Random Forest": RandomForestRegressor(
+            n_estimators=200,
+            max_depth=10,
+            min_samples_leaf=10,
+            random_state=42,
+            n_jobs=-1,
+        ),
+        "Linear Regression": Pipeline(
+            [
+                ("scaler", StandardScaler()),
+                ("model", LinearRegression()),
+            ]
+        ),
         "Ridge Regression": Pipeline(
             [
                 ("scaler", StandardScaler()),
                 ("model", Ridge(alpha=60.0, solver="cholesky")),
             ]
         ),
-        "Random Forest (Residual)": ResidualAnchorRegressor(
-            RandomForestRegressor(
-                n_estimators=220,
-                max_depth=8,
-                min_samples_leaf=15,
-                random_state=42,
-                n_jobs=-1,
-            )
-        ),
-        "HistGradientBoosting (Residual)": ResidualAnchorRegressor(
-            HistGradientBoostingRegressor(
-                learning_rate=0.03,
-                max_iter=180,
-                max_depth=4,
-                min_samples_leaf=25,
-                l2_regularization=5.0,
-                random_state=42,
-            )
-        ),
     }
 
 
-def make_quantile_models() -> dict[str, ResidualAnchorRegressor]:
-    common = dict(
-        learning_rate=0.03,
-        max_iter=160,
-        max_depth=4,
-        min_samples_leaf=30,
-        l2_regularization=5.0,
-        random_state=42,
-    )
-    return {
-        "p10": ResidualAnchorRegressor(HistGradientBoostingRegressor(loss="quantile", quantile=0.10, **common)),
-        "p50": ResidualAnchorRegressor(HistGradientBoostingRegressor(loss="quantile", quantile=0.50, **common)),
-        "p90": ResidualAnchorRegressor(HistGradientBoostingRegressor(loss="quantile", quantile=0.90, **common)),
-    }
+def compute_residual_band_offsets(
+    train_df: pd.DataFrame, model_factory: Any
+) -> tuple[float, float]:
+    """
+    Compute empirical 10th and 90th percentile error offsets on the trailing
+    chronological 25% of training data (out-of-sample within training) to build
+    a clean, transparent 80% prediction band around Ridge forecasts.
+    """
+    val_size = max(int(len(train_df) * 0.25), 120)
+    tr_sub = train_df.iloc[:-val_size]
+    val_sub = train_df.iloc[-val_size:]
 
+    m = model_factory()
+    m.fit(tr_sub[FEATURE_COLS], tr_sub[TARGET_COL].to_numpy())
+    val_preds = m.predict(val_sub[FEATURE_COLS])
+    residuals = val_sub[TARGET_COL].to_numpy() - val_preds
 
-def calibrate_conformal_margin(
-    y_cal: np.ndarray, q_low_cal: np.ndarray, q_high_cal: np.ndarray, alpha: float = 0.20
-) -> float:
-    """Split-conformalized quantile regression (CQR) adjustment for exact (1 - alpha) coverage."""
-    scores = np.maximum(q_low_cal - y_cal, y_cal - q_high_cal)
-    n = len(scores)
-    q_level = min(np.ceil((1.0 - alpha) * (n + 1)) / n, 1.0)
-    return float(np.quantile(scores, q_level))
+    low_offset = float(np.quantile(residuals, 0.10))   # typically negative
+    high_offset = float(np.quantile(residuals, 0.90))  # typically positive
+    return low_offset, high_offset
 
 
 def run_walk_forward_backtest(df_feat: pd.DataFrame) -> tuple[dict[str, Any], pd.DataFrame, pd.DataFrame]:
     """
-    5-fold expanding-window walk-forward CV across 2022–2026 (including the
-    2023–2024 El Niño drought), benchmarking baselines vs ML models + CQR coverage.
+    5-fold expanding-window walk-forward CV across 2022 to 2026 (including the
+    2023 to 2024 El Nino drought), comparing the 5 classic models.
     """
     valid = df_feat.dropna(subset=FEATURE_COLS + [TARGET_COL]).copy().reset_index(drop=True)
     valid = valid[~valid["is_ais_artifact"]].copy().reset_index(drop=True)
@@ -136,6 +115,14 @@ def run_walk_forward_backtest(df_feat: pd.DataFrame) -> tuple[dict[str, Any], pd
         ("2024-01-01", "2025-01-01", "2024 (Crisis & Recovery)"),
         ("2025-01-01", "2026-01-01", "2025 (Post-Recovery)"),
         ("2026-01-01", "2027-01-01", "2026 (Current Year)"),
+    ]
+
+    model_names = [
+        "Baseline: 7-Day Moving Avg",
+        "Decision Tree",
+        "Random Forest",
+        "Linear Regression",
+        "Ridge Regression",
     ]
 
     oof_rows: list[pd.DataFrame] = []
@@ -158,9 +145,7 @@ def run_walk_forward_backtest(df_feat: pd.DataFrame) -> tuple[dict[str, Any], pd
                     "date": test_df["date"].values,
                     "fold": label,
                     "actual": y_test,
-                    "Baseline: Naive (t-1)": test_df["lag_1"].to_numpy(),
                     "Baseline: 7-Day Moving Avg": test_df["roll_mean_7"].to_numpy(),
-                    "Baseline: 30-Day Moving Avg": test_df["roll_mean_30"].to_numpy(),
                 }
             )
 
@@ -169,43 +154,19 @@ def run_walk_forward_backtest(df_feat: pd.DataFrame) -> tuple[dict[str, Any], pd
                 model.fit(X_train, y_train)
                 fold_pred_df[name] = model.predict(X_test)
 
-            fold_pred_df["Ensemble: Ridge + HistGBM"] = (
-                0.55 * fold_pred_df["Ridge Regression"] + 0.45 * fold_pred_df["HistGradientBoosting (Residual)"]
+            # Simple, transparent 80% error band from Ridge's past validation residuals
+            low_off, high_off = compute_residual_band_offsets(
+                train_df, lambda: make_models()["Ridge Regression"]
             )
-
-            # Conformalized Quantile Regression (last 20% of train_df as strict chronological calibration set)
-            cal_size = max(int(len(train_df) * 0.20), 90)
-            tr_sub = train_df.iloc[:-cal_size]
-            cal_sub = train_df.iloc[-cal_size:]
-
-            q_models = make_quantile_models()
-            for qm in q_models.values():
-                qm.fit(tr_sub[FEATURE_COLS], tr_sub[TARGET_COL].to_numpy())
-
-            q10_cal = q_models["p10"].predict(cal_sub[FEATURE_COLS])
-            q90_cal = q_models["p90"].predict(cal_sub[FEATURE_COLS])
-            cqr_margin = calibrate_conformal_margin(cal_sub[TARGET_COL].to_numpy(), q10_cal, q90_cal, alpha=0.20)
-
-            q10_test = q_models["p10"].predict(X_test) - cqr_margin
-            q50_test = q_models["p50"].predict(X_test)
-            q90_test = q_models["p90"].predict(X_test) + cqr_margin
-
-            fold_pred_df["q_p10"] = np.minimum(q10_test, q50_test - 0.5)
-            fold_pred_df["q_p50"] = q50_test
-            fold_pred_df["q_p90"] = np.maximum(q90_test, q50_test + 0.5)
+            ridge_pred = fold_pred_df["Ridge Regression"].to_numpy()
+            fold_pred_df["q_p10"] = ridge_pred + low_off
+            fold_pred_df["q_p50"] = ridge_pred
+            fold_pred_df["q_p90"] = ridge_pred + high_off
 
             oof_rows.append(fold_pred_df)
 
             fold_summary: dict[str, Any] = {"fold": label, "n_test": int(len(test_df))}
-            for col in [
-                "Baseline: Naive (t-1)",
-                "Baseline: 7-Day Moving Avg",
-                "Baseline: 30-Day Moving Avg",
-                "Ridge Regression",
-                "Random Forest (Residual)",
-                "HistGradientBoosting (Residual)",
-                "Ensemble: Ridge + HistGBM",
-            ]:
+            for col in model_names:
                 fold_summary[col] = compute_metrics(y_test, fold_pred_df[col].to_numpy())
             coverage = float(
                 np.mean((y_test >= fold_pred_df["q_p10"].to_numpy()) & (y_test <= fold_pred_df["q_p90"].to_numpy()))
@@ -216,15 +177,6 @@ def run_walk_forward_backtest(df_feat: pd.DataFrame) -> tuple[dict[str, Any], pd
 
         oof_df = pd.concat(oof_rows, ignore_index=True)
 
-        model_names = [
-            "Baseline: Naive (t-1)",
-            "Baseline: 7-Day Moving Avg",
-            "Baseline: 30-Day Moving Avg",
-            "Ridge Regression",
-            "Random Forest (Residual)",
-            "HistGradientBoosting (Residual)",
-            "Ensemble: Ridge + HistGBM",
-        ]
         overall_comparison: list[dict[str, Any]] = []
         for name in model_names:
             m = compute_metrics(oof_df["actual"].to_numpy(), oof_df[name].to_numpy())
@@ -250,14 +202,14 @@ def run_walk_forward_backtest(df_feat: pd.DataFrame) -> tuple[dict[str, Any], pd
         )
         avg_pi80_width = round(float(np.mean(oof_df["q_p90"] - oof_df["q_p10"])), 2)
 
-        # Permutation importance on out-of-sample 2024–2026 holdout (includes drought + recovery)
+        # Permutation importance on out-of-sample 2024 to 2026 holdout for Ridge Regression
         split_date = "2024-01-01"
         tr_imp = valid[valid["date"] < split_date]
         te_imp = valid[valid["date"] >= split_date]
-        hgb_imp = make_models()["HistGradientBoosting (Residual)"]
-        hgb_imp.fit(tr_imp[FEATURE_COLS], tr_imp[TARGET_COL].to_numpy())
+        ridge_imp = make_models()["Ridge Regression"]
+        ridge_imp.fit(tr_imp[FEATURE_COLS], tr_imp[TARGET_COL].to_numpy())
         perm = permutation_importance(
-            hgb_imp,
+            ridge_imp,
             te_imp[FEATURE_COLS],
             te_imp[TARGET_COL].to_numpy(),
             n_repeats=20,
@@ -277,12 +229,12 @@ def run_walk_forward_backtest(df_feat: pd.DataFrame) -> tuple[dict[str, Any], pd
         )
 
     summary = {
-        "validation_strategy": "5-fold expanding-window walk-forward CV (2022–2026, leakage-free)",
+        "validation_strategy": "5-fold expanding-window walk-forward CV (2022 to 2026, leakage-free)",
         "total_oof_days": int(len(oof_df)),
         "model_comparison": overall_comparison,
         "fold_breakdown": fold_metrics,
         "quantile_interval_80pct": {
-            "method": "Conformalized Quantile Regression (CQR, residual-anchored HistGBM)",
+            "method": "Empirical 10th and 90th percentile Ridge error bands",
             "empirical_coverage_pct": overall_pi80_coverage,
             "avg_interval_width_ships": avg_pi80_width,
         },
@@ -292,9 +244,9 @@ def run_walk_forward_backtest(df_feat: pd.DataFrame) -> tuple[dict[str, Any], pd
 
 def detect_bottlenecks(df_hist: pd.DataFrame) -> pd.DataFrame:
     """
-    Combine domain-aware rolling traffic z-scores with unsupervised IsolationForest
-    on traffic + dry-bulk squeeze + 270-day Gatun hydrological balance to flag
-    Panama Canal stress regimes: Normal, Elevated Stress, or Bottleneck Alert.
+    Combine pre-drought rolling traffic z-scores with unsupervised IsolationForest
+    on traffic + DWT capacity + dry-bulk + 270-day Gatun water balance to classify
+    Canal status: Normal (<45), Below Average (45 to 69), or Bottleneck Alert (70+).
     """
     out = add_weather_and_calendar_features(df_hist)
     out["transits_14d"] = out["n_total_clean"].rolling(14, min_periods=7).mean()
@@ -349,9 +301,8 @@ def generate_live_forecast(
     horizon_days: int = FORECAST_HORIZON_DAYS,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """
-    Fit final production ensemble (Ridge + Residual HistGBM) and conformalized
-    quantile models on full clean history, then produce recursive 14-day forecasts
-    using live Open-Meteo Gatun weather forecasts.
+    Fit production Ridge Regression on full clean history and produce recursive
+    14-day forecasts with empirical 80% error bands using live Open-Meteo weather.
     """
     df_feat_hist = build_feature_table(df_hist, target_col=TARGET_COL)
     train_valid = df_feat_hist.dropna(subset=FEATURE_COLS + [TARGET_COL]).copy()
@@ -364,22 +315,11 @@ def generate_live_forecast(
         warnings.simplefilter("ignore", RuntimeWarning)
 
         ridge_final = make_models()["Ridge Regression"].fit(X_all, y_all)
-        hgb_final = make_models()["HistGradientBoosting (Residual)"].fit(X_all, y_all)
 
-        # Fit conformalized quantile models using last 200 days as calibration split
-        cal_size = 200
-        q_cal_models = {
-            k: m.fit(train_valid.iloc[:-cal_size][FEATURE_COLS], train_valid.iloc[:-cal_size][TARGET_COL].to_numpy())
-            for k, m in make_quantile_models().items()
-        }
-        cqr_margin = calibrate_conformal_margin(
-            train_valid.iloc[-cal_size:][TARGET_COL].to_numpy(),
-            q_cal_models["p10"].predict(train_valid.iloc[-cal_size:][FEATURE_COLS]),
-            q_cal_models["p90"].predict(train_valid.iloc[-cal_size:][FEATURE_COLS]),
-            alpha=0.20,
-        )
-        # Refit quantile models on full history for sharpest live center, keeping CQR margin
-        q_models = {k: m.fit(X_all, y_all) for k, m in make_quantile_models().items()}
+        # Compute empirical 10th and 90th percentile error offsets from out-of-sample CV residuals
+        oof_residuals = oof_df["actual"].to_numpy() - oof_df["Ridge Regression"].to_numpy()
+        low_off = float(np.quantile(oof_residuals, 0.10))
+        high_off = float(np.quantile(oof_residuals, 0.90))
 
         df_full_wx = add_weather_and_calendar_features(df_full)
         last_obs_date = pd.to_datetime(df_hist["date"]).max()
@@ -393,19 +333,12 @@ def generate_live_forecast(
             feat_dict = build_single_step_features(history_series, row)
             X_step = pd.DataFrame([feat_dict])[FEATURE_COLS]
 
-            p_ridge = float(ridge_final.predict(X_step)[0])
-            p_hgb = float(hgb_final.predict(X_step)[0])
-            p_point = float(np.clip(0.55 * p_ridge + 0.45 * p_hgb, 12.0, 44.0))
+            p_point = float(np.clip(ridge_final.predict(X_step)[0], 12.0, 44.0))
 
-            q10_raw = float(q_models["p10"].predict(X_step)[0]) - cqr_margin
-            q50_raw = float(q_models["p50"].predict(X_step)[0])
-            q90_raw = float(q_models["p90"].predict(X_step)[0]) + cqr_margin
-
-            # Center calibrated band on ensemble point estimate & widen gently with sqrt(horizon)
-            half_low = max(q50_raw - q10_raw, 2.0) * (1.0 + 0.06 * np.sqrt(h - 1))
-            half_high = max(q90_raw - q50_raw, 2.0) * (1.0 + 0.06 * np.sqrt(h - 1))
-            p_low = float(np.clip(p_point - half_low, 10.0, p_point - 1.5))
-            p_high = float(np.clip(p_point + half_high, p_point + 1.5, 46.0))
+            # Gently widen the empirical 80% band as forecast horizon grows (day 1 to day 14)
+            horizon_scale = 1.0 + 0.05 * np.sqrt(h - 1)
+            p_low = float(np.clip(p_point + low_off * horizon_scale, 10.0, p_point - 1.5))
+            p_high = float(np.clip(p_point + high_off * horizon_scale, p_point + 1.5, 46.0))
 
             forecast_records.append(
                 {
@@ -421,18 +354,19 @@ def generate_live_forecast(
             history_series.append(p_point)
 
     forecast_df = pd.DataFrame(forecast_records)
-    ens_metrics = compute_metrics(oof_df["actual"].to_numpy(), oof_df["Ensemble: Ridge + HistGBM"].to_numpy())
+    ridge_metrics = compute_metrics(oof_df["actual"].to_numpy(), oof_df["Ridge Regression"].to_numpy())
     act_7 = pd.Series(oof_df["actual"]).rolling(7).mean().dropna().to_numpy()
-    pred_7 = pd.Series(oof_df["Ensemble: Ridge + HistGBM"]).rolling(7).mean().dropna().to_numpy()
-    ens_7d = compute_metrics(act_7, pred_7)
+    pred_7 = pd.Series(oof_df["Ridge Regression"]).rolling(7).mean().dropna().to_numpy()
+    ridge_7d = compute_metrics(act_7, pred_7)
 
     model_info = {
-        "selected_production_model": "Ensemble: Ridge + Residual HistGBM",
-        "cqr_margin_ships": round(cqr_margin, 2),
-        "blend_oof_daily_mae": ens_metrics["mae"],
-        "blend_oof_daily_rmse": ens_metrics["rmse"],
-        "blend_oof_daily_mape_pct": ens_metrics["mape_pct"],
-        "blend_oof_weekly_avg_mae": ens_7d["mae"],
+        "selected_production_model": "Ridge Regression",
+        "oof_daily_mae": ridge_metrics["mae"],
+        "oof_daily_rmse": ridge_metrics["rmse"],
+        "oof_daily_mape_pct": ridge_metrics["mape_pct"],
+        "oof_weekly_avg_mae": ridge_7d["mae"],
+        "residual_p10_offset": round(low_off, 2),
+        "residual_p90_offset": round(high_off, 2),
         "horizon_days": int(len(forecast_df)),
     }
     return forecast_df, model_info
@@ -445,13 +379,13 @@ def main() -> dict[str, Any]:
 
     df_feat = build_feature_table(df_hist, target_col=TARGET_COL)
 
-    print("Running 5-fold expanding-window walk-forward CV...")
+    print("Running 5-fold expanding-window walk-forward CV (5 classic models)...")
     cv_summary, oof_df, imp_df = run_walk_forward_backtest(df_feat)
 
     print("Running bottleneck / stress anomaly detection...")
     df_stress = detect_bottlenecks(df_hist)
 
-    print("Fitting production models and generating live 14-day forecast...")
+    print("Fitting production Ridge Regression and generating live 14-day forecast...")
     forecast_df, prod_info = generate_live_forecast(df_hist, df_full, oof_df)
     cv_summary["production_model"] = prod_info
 
@@ -477,13 +411,11 @@ def main() -> dict[str, Any]:
     with open(OUTPUTS_DIR / "metrics_summary.json", "w", encoding="utf-8") as f:
         json.dump(cv_summary, f, indent=2)
 
-    print("\n=== WALK-FORWARD CV COMPARISON (2022–2026) ===")
+    print("\n=== WALK-FORWARD CV COMPARISON (2022 to 2026) ===")
     print(pd.DataFrame(cv_summary["model_comparison"]).to_string(index=False))
-    print("\n80% CQR Quantile Interval:", cv_summary["quantile_interval_80pct"])
+    print("\n80% Residual Error Band:", cv_summary["quantile_interval_80pct"])
     print("Anomaly Detector:", cv_summary["anomaly_detection"])
-    print("\n=== TOP 10 FEATURES (PERMUTATION IMPORTANCE) ===")
-    print(imp_df.head(10).to_string(index=False))
-    print("\n=== LIVE 14-DAY FORECAST ===")
+    print("\n=== LIVE 14-DAY FORECAST (RIDGE REGRESSION) ===")
     print(forecast_df.to_string(index=False))
 
     return cv_summary

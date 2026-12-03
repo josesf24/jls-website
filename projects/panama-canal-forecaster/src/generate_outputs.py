@@ -314,7 +314,7 @@ def plot_zoomed_drought_backtest(oof_df: pd.DataFrame, metrics_summary: dict) ->
     df = oof_df.copy()
     df["date"] = pd.to_datetime(df["date"])
     df["act_7"] = df["actual"].rolling(7).mean()
-    df["ens_7"] = df["Ensemble: Ridge + HistGBM"].rolling(7).mean()
+    df["ridge_7"] = df["Ridge Regression"].rolling(7).mean()
 
     sub = df[(df["date"] >= "2023-10-01") & (df["date"] <= "2024-04-30")].copy()
 
@@ -324,7 +324,7 @@ def plot_zoomed_drought_backtest(oof_df: pd.DataFrame, metrics_summary: dict) ->
         sub["q_p90"],
         color=BLUE,
         alpha=0.14,
-        label="80% Expected Daily Range (P10 to P90)",
+        label="80% Expected Daily Range (Ridge Error Band)",
     )
     ax.scatter(
         sub["date"],
@@ -343,23 +343,23 @@ def plot_zoomed_drought_backtest(oof_df: pd.DataFrame, metrics_summary: dict) ->
     )
     ax.plot(
         sub["date"],
-        sub["ens_7"],
+        sub["ridge_7"],
         color=TEAL,
         linewidth=2.4,
         linestyle="--",
-        label="Model Forecast (7-Day Trend, Past Data Only)",
+        label="Ridge Regression Forecast (7-Day Trend, Past Data Only)",
     )
 
     cov_window = float(np.mean((sub["actual"] >= sub["q_p10"]) & (sub["actual"] <= sub["q_p90"])) * 100.0)
-    mae_all = metrics_summary["production_model"]["blend_oof_daily_mae"]
+    mae_all = metrics_summary["production_model"]["oof_daily_mae"]
     cov_all = metrics_summary["quantile_interval_80pct"]["empirical_coverage_pct"]
 
     ax.text(
         0.018,
         0.06,
-        f"Full Test (2022 to 2026): Avg Error {mae_all:.2f} ships/day  |  80% Range Hit Rate: {cov_all:.1f}%  |  Drought Window Hit Rate: {cov_window:.1f}%",
+        f"Full Test (2022 to 2026): Ridge Avg Error {mae_all:.2f} ships/day  |  80% Range Hit Rate: {cov_all:.1f}%  |  Drought Window Hit Rate: {cov_window:.1f}%",
         transform=ax.transAxes,
-        fontsize=9.3,
+        fontsize=9.2,
         fontweight="bold",
         color=TEXT_MAIN,
         bbox=dict(boxstyle="round,pad=0.42", facecolor="#f0fdfa", edgecolor=TEAL, lw=1.2),
@@ -372,18 +372,18 @@ def plot_zoomed_drought_backtest(oof_df: pd.DataFrame, metrics_summary: dict) ->
     ax.legend(loc="upper right", facecolor="#ffffff", edgecolor=SPINE_COL, framealpha=0.96, fontsize=9.2)
 
     fig.suptitle(
-        "Zoomed Forecast Backtest: Tracking the Oct 2023 to Apr 2024 Drought Drop",
+        "Zoomed Forecast Backtest: Ridge Regression Tracking the Oct 2023 to Apr 2024 Drought",
         x=0.06,
         y=0.96,
         ha="left",
         color=TEXT_MAIN,
-        fontsize=13.5,
+        fontsize=13.3,
         fontweight="bold",
     )
     fig.text(
         0.06,
         0.898,
-        "Residual modeling lets the forecast follow a 41% traffic drop smoothly instead of getting stuck at old minimums.",
+        "Linear regularized weights let Ridge Regression follow a 41% traffic drop smoothly instead of getting stuck at old minimums.",
         color=TEXT_MUTED,
         fontsize=9.6,
     )
@@ -464,9 +464,9 @@ def export_web_forecast_json(
     latest = recent.iloc[-1]
 
     comp_map = {row["model"]: row for row in metrics_summary["model_comparison"]}
-    naive_mae = comp_map["Baseline: Naive (t-1)"]["daily_mae"]
-    ens_mae = comp_map["Ensemble: Ridge + HistGBM"]["daily_mae"]
-    mae_improvement_pct = round(((naive_mae - ens_mae) / naive_mae) * 100.0, 1)
+    ma7_mae = comp_map["Baseline: 7-Day Moving Avg"]["daily_mae"]
+    ridge_mae = comp_map["Ridge Regression"]["daily_mae"]
+    mae_improvement_pct = round(((ma7_mae - ridge_mae) / ma7_mae) * 100.0, 1)
 
     payload = {
         "updated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -491,11 +491,11 @@ def export_web_forecast_json(
         "model_summary": {
             "model_name": metrics_summary["production_model"]["selected_production_model"],
             "observed_days_trained": quality_report["observed_days"],
-            "oof_daily_mae": ens_mae,
-            "oof_daily_rmse": comp_map["Ensemble: Ridge + HistGBM"]["daily_rmse"],
-            "oof_daily_mape_pct": comp_map["Ensemble: Ridge + HistGBM"]["daily_mape_pct"],
-            "oof_weekly_avg_mae": comp_map["Ensemble: Ridge + HistGBM"]["weekly_avg_mae"],
-            "vs_naive_mae_improvement_pct": mae_improvement_pct,
+            "oof_daily_mae": ridge_mae,
+            "oof_daily_rmse": comp_map["Ridge Regression"]["daily_rmse"],
+            "oof_daily_mape_pct": comp_map["Ridge Regression"]["daily_mape_pct"],
+            "oof_weekly_avg_mae": comp_map["Ridge Regression"]["weekly_avg_mae"],
+            "vs_7d_ma_mae_improvement_pct": mae_improvement_pct,
             "pi80_empirical_coverage_pct": metrics_summary["quantile_interval_80pct"]["empirical_coverage_pct"],
         },
         "recent_actuals": [

@@ -1,9 +1,9 @@
 {
-  "fetched_at_utc": "2026-11-28T21:41:36.591956+00:00",
-  "portwatch_rows": 2883,
+  "fetched_at_utc": "2026-12-03T21:48:21.678637+00:00",
+  "portwatch_rows": 2890,
   "portwatch_min_date": "2019-01-01",
-  "portwatch_max_date": "2026-11-22",
-  "weather_rows": 2902,
+  "portwatch_max_date": "2026-11-29",
+  "weather_rows": 2907,
   "weather_min_date": "2019-01-01",
-  "weather_max_date": "2026-12-11"
+  "weather_max_date": "2026-12-16"
 }

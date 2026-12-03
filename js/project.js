@@ -343,6 +343,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         kpiStatus: "Estado del Canal",
         shipsUnit: "barcos/día",
         rangePrefix: "Banda 80%",
+        toWord: "a",
         stressIdx: "Índice de estrés",
         rainToggle: "Mostrar lluvia diaria en Gatún (mm)",
         actualLabel: "Tránsitos diarios (real)",
@@ -375,6 +376,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         kpiStatus: "Canal Status",
         shipsUnit: "ships/day",
         rangePrefix: "80% band",
+        toWord: "to",
         stressIdx: "Stress index",
         rainToggle: "Show Gatun daily rainfall (mm)",
         actualLabel: "Actual Daily Transits",
@@ -440,7 +442,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
           <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpiForecast}</div>
           <div class="mt-1.5 text-xl font-extrabold text-orange-600">${k.forecast_14d_avg_ships}</div>
-          <div class="text-[11px] text-slate-500">${t.rangePrefix}: ${k.forecast_14d_low} to ${k.forecast_14d_high}</div>
+          <div class="text-[11px] text-slate-500">${t.rangePrefix}: ${k.forecast_14d_low} ${t.toWord} ${k.forecast_14d_high}</div>
         </div>
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
           <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpiRain}</div>
@@ -468,7 +470,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
       </div>
 
       <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500">
-        <span>${t.footerPrefix}: <strong class="text-slate-900">${m.oof_daily_mae}</strong> ${t.shipsUnit} · ${t.coverage}: <strong class="text-teal-700">${m.pi80_empirical_coverage_pct}%</strong></span>
+        <span>${m.model_name ? `<strong class="text-slate-800">${m.model_name}</strong> · ` : ""}${t.footerPrefix}: <strong class="text-slate-900">${m.oof_daily_mae}</strong> ${t.shipsUnit} · ${t.coverage}: <strong class="text-teal-700">${m.pi80_empirical_coverage_pct}%</strong></span>
         <span>${t.sources}</span>
       </div>
     `;

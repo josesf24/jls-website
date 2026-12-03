@@ -1,6 +1,6 @@
 // Auto-generated live forecast fallback for local file:// previews
 window.PANAMA_FORECAST_DATA = {
-  "updated_at_utc": "2026-12-03 22:00 UTC",
+  "updated_at_utc": "2026-12-03 22:09 UTC",
   "sources": {
     "transits": "IMF PortWatch (chokepoint2, Satellite AIS)",
     "weather": "Open-Meteo Archive & Forecast (Gatun Lake 9.15N, 79.92W)"
@@ -9,9 +9,9 @@ window.PANAMA_FORECAST_DATA = {
   "kpis": {
     "latest_daily_ships": 28,
     "rolling_7d_avg_ships": 27.0,
-    "forecast_14d_avg_ships": 27.2,
-    "forecast_14d_low": 23.2,
-    "forecast_14d_high": 30.9,
+    "forecast_14d_avg_ships": 26.4,
+    "forecast_14d_low": 22.5,
+    "forecast_14d_high": 30.4,
     "latest_capacity_k_dwt": 744.4,
     "gatun_rain_30d_mm": 128.4,
     "gatun_water_bal_270d_mm": 1023.9,
@@ -20,14 +20,14 @@ window.PANAMA_FORECAST_DATA = {
     "traffic_zscore": -2.11
   },
   "model_summary": {
-    "model_name": "Ensemble: Ridge + Residual HistGBM",
+    "model_name": "Ridge Regression",
     "observed_days_trained": 2890,
-    "oof_daily_mae": 2.251,
-    "oof_daily_rmse": 2.836,
-    "oof_daily_mape_pct": 7.71,
-    "oof_weekly_avg_mae": 0.91,
-    "vs_naive_mae_improvement_pct": 19.8,
-    "pi80_empirical_coverage_pct": 80.1
+    "oof_daily_mae": 2.247,
+    "oof_daily_rmse": 2.833,
+    "oof_daily_mape_pct": 7.7,
+    "oof_weekly_avg_mae": 0.848,
+    "vs_7d_ma_mae_improvement_pct": 2.2,
+    "pi80_empirical_coverage_pct": 79.0
   },
   "recent_actuals": [
     {
@@ -935,126 +935,126 @@ window.PANAMA_FORECAST_DATA = {
     {
       "date": "2026-11-30",
       "horizon_day": 1,
-      "predicted_ships": 27.8,
-      "p10_low": 23.9,
-      "p90_high": 30.7,
+      "predicted_ships": 27.5,
+      "p10_low": 24.0,
+      "p90_high": 31.0,
       "forecast_rain_mm": 5.3,
       "forecast_temp_c": 27.2
     },
     {
       "date": "2026-12-01",
       "horizon_day": 2,
-      "predicted_ships": 26.8,
-      "p10_low": 22.9,
-      "p90_high": 30.1,
+      "predicted_ships": 26.5,
+      "p10_low": 22.8,
+      "p90_high": 30.2,
       "forecast_rain_mm": 11.8,
       "forecast_temp_c": 26.0
     },
     {
       "date": "2026-12-02",
       "horizon_day": 3,
-      "predicted_ships": 27.5,
-      "p10_low": 23.5,
-      "p90_high": 31.1,
+      "predicted_ships": 27.1,
+      "p10_low": 23.3,
+      "p90_high": 30.9,
       "forecast_rain_mm": 8.2,
       "forecast_temp_c": 26.1
     },
     {
       "date": "2026-12-03",
       "horizon_day": 4,
-      "predicted_ships": 27.5,
-      "p10_low": 23.9,
-      "p90_high": 31.7,
+      "predicted_ships": 26.9,
+      "p10_low": 23.1,
+      "p90_high": 30.7,
       "forecast_rain_mm": 13.1,
       "forecast_temp_c": 26.5
     },
     {
       "date": "2026-12-04",
       "horizon_day": 5,
-      "predicted_ships": 27.5,
-      "p10_low": 23.6,
-      "p90_high": 31.5,
+      "predicted_ships": 26.9,
+      "p10_low": 23.0,
+      "p90_high": 30.8,
       "forecast_rain_mm": 7.7,
       "forecast_temp_c": 26.7
     },
     {
       "date": "2026-12-05",
       "horizon_day": 6,
-      "predicted_ships": 27.6,
+      "predicted_ships": 27.1,
       "p10_low": 23.1,
-      "p90_high": 31.1,
+      "p90_high": 31.0,
       "forecast_rain_mm": 7.9,
       "forecast_temp_c": 25.8
     },
     {
       "date": "2026-12-06",
       "horizon_day": 7,
-      "predicted_ships": 27.0,
-      "p10_low": 23.0,
-      "p90_high": 31.1,
+      "predicted_ships": 26.3,
+      "p10_low": 22.3,
+      "p90_high": 30.2,
       "forecast_rain_mm": 4.5,
       "forecast_temp_c": 26.3
     },
     {
       "date": "2026-12-07",
       "horizon_day": 8,
-      "predicted_ships": 26.7,
-      "p10_low": 22.9,
-      "p90_high": 30.9,
+      "predicted_ships": 26.1,
+      "p10_low": 22.0,
+      "p90_high": 30.1,
       "forecast_rain_mm": 5.9,
       "forecast_temp_c": 26.1
     },
     {
       "date": "2026-12-08",
       "horizon_day": 9,
-      "predicted_ships": 26.3,
-      "p10_low": 23.0,
-      "p90_high": 30.5,
+      "predicted_ships": 25.4,
+      "p10_low": 21.4,
+      "p90_high": 29.5,
       "forecast_rain_mm": 4.7,
       "forecast_temp_c": 26.3
     },
     {
       "date": "2026-12-09",
       "horizon_day": 10,
-      "predicted_ships": 27.1,
-      "p10_low": 23.5,
-      "p90_high": 31.2,
+      "predicted_ships": 26.0,
+      "p10_low": 21.9,
+      "p90_high": 30.0,
       "forecast_rain_mm": 5.9,
       "forecast_temp_c": 26.1
     },
     {
       "date": "2026-12-10",
       "horizon_day": 11,
-      "predicted_ships": 27.0,
-      "p10_low": 23.3,
-      "p90_high": 31.0,
+      "predicted_ships": 25.9,
+      "p10_low": 21.8,
+      "p90_high": 29.9,
       "forecast_rain_mm": 5.6,
       "forecast_temp_c": 26.0
     },
     {
       "date": "2026-12-11",
       "horizon_day": 12,
-      "predicted_ships": 27.3,
-      "p10_low": 22.8,
-      "p90_high": 30.6,
+      "predicted_ships": 26.2,
+      "p10_low": 22.1,
+      "p90_high": 30.3,
       "forecast_rain_mm": 2.4,
       "forecast_temp_c": 26.4
     },
     {
       "date": "2026-12-12",
       "horizon_day": 13,
-      "predicted_ships": 27.3,
-      "p10_low": 22.9,
-      "p90_high": 30.9,
+      "predicted_ships": 26.2,
+      "p10_low": 22.0,
+      "p90_high": 30.3,
       "forecast_rain_mm": 3.0,
       "forecast_temp_c": 26.7
     },
     {
       "date": "2026-12-13",
       "horizon_day": 14,
-      "predicted_ships": 27.0,
-      "p10_low": 22.7,
-      "p90_high": 30.7,
+      "predicted_ships": 25.9,
+      "p10_low": 21.7,
+      "p90_high": 30.1,
       "forecast_rain_mm": 3.2,
       "forecast_temp_c": 26.7
     }
