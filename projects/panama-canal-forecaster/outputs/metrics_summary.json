@@ -44,19 +44,19 @@
     },
     {
       "model": "HistGradientBoosting (Residual)",
-      "daily_mae": 2.297,
-      "daily_rmse": 2.899,
-      "daily_mape_pct": 7.86,
-      "weekly_avg_mae": 1.052,
-      "weekly_avg_rmse": 1.355
+      "daily_mae": 2.3,
+      "daily_rmse": 2.905,
+      "daily_mape_pct": 7.87,
+      "weekly_avg_mae": 1.047,
+      "weekly_avg_rmse": 1.352
     },
     {
       "model": "Ensemble: Ridge + HistGBM",
-      "daily_mae": 2.248,
-      "daily_rmse": 2.833,
-      "daily_mape_pct": 7.7,
-      "weekly_avg_mae": 0.911,
-      "weekly_avg_rmse": 1.189
+      "daily_mae": 2.251,
+      "daily_rmse": 2.836,
+      "daily_mape_pct": 7.71,
+      "weekly_avg_mae": 0.91,
+      "weekly_avg_rmse": 1.188
     }
   ],
   "fold_breakdown": [
@@ -89,16 +89,16 @@
         "mape_pct": 6.43
       },
       "HistGradientBoosting (Residual)": {
-        "mae": 2.19,
-        "rmse": 2.713,
+        "mae": 2.192,
+        "rmse": 2.728,
         "mape_pct": 6.58
       },
       "Ensemble: Ridge + HistGBM": {
-        "mae": 2.127,
-        "rmse": 2.635,
+        "mae": 2.129,
+        "rmse": 2.639,
         "mape_pct": 6.43
       },
-      "pi80_coverage_pct": 89.0
+      "pi80_coverage_pct": 89.9
     },
     {
       "fold": "2023 (Drought Onset)",
@@ -129,16 +129,16 @@
         "mape_pct": 6.96
       },
       "HistGradientBoosting (Residual)": {
-        "mae": 2.053,
-        "rmse": 2.62,
-        "mape_pct": 7.23
+        "mae": 2.055,
+        "rmse": 2.615,
+        "mape_pct": 7.26
       },
       "Ensemble: Ridge + HistGBM": {
-        "mae": 2.023,
-        "rmse": 2.57,
-        "mape_pct": 7.11
+        "mae": 2.025,
+        "rmse": 2.567,
+        "mape_pct": 7.13
       },
-      "pi80_coverage_pct": 80.0
+      "pi80_coverage_pct": 81.1
     },
     {
       "fold": "2024 (Crisis & Recovery)",
@@ -169,16 +169,16 @@
         "mape_pct": 9.07
       },
       "HistGradientBoosting (Residual)": {
-        "mae": 2.37,
-        "rmse": 2.973,
-        "mape_pct": 9.13
+        "mae": 2.361,
+        "rmse": 2.962,
+        "mape_pct": 9.11
       },
       "Ensemble: Ridge + HistGBM": {
-        "mae": 2.303,
-        "rmse": 2.891,
-        "mape_pct": 8.89
+        "mae": 2.304,
+        "rmse": 2.889,
+        "mape_pct": 8.91
       },
-      "pi80_coverage_pct": 66.4
+      "pi80_coverage_pct": 67.5
     },
     {
       "fold": "2025 (Post-Recovery)",
@@ -205,20 +205,20 @@
       },
       "Random Forest (Residual)": {
         "mae": 2.523,
-        "rmse": 3.174,
+        "rmse": 3.173,
         "mape_pct": 8.48
       },
       "HistGradientBoosting (Residual)": {
-        "mae": 2.504,
-        "rmse": 3.164,
-        "mape_pct": 8.42
+        "mae": 2.515,
+        "rmse": 3.182,
+        "mape_pct": 8.45
       },
       "Ensemble: Ridge + HistGBM": {
-        "mae": 2.487,
-        "rmse": 3.121,
-        "mape_pct": 8.31
+        "mae": 2.491,
+        "rmse": 3.13,
+        "mape_pct": 8.32
       },
-      "pi80_coverage_pct": 77.5
+      "pi80_coverage_pct": 78.4
     },
     {
       "fold": "2026 (Current Year)",
@@ -249,30 +249,30 @@
         "mape_pct": 7.97
       },
       "HistGradientBoosting (Residual)": {
-        "mae": 2.376,
-        "rmse": 3.001,
-        "mape_pct": 7.95
+        "mae": 2.385,
+        "rmse": 3.014,
+        "mape_pct": 7.98
       },
       "Ensemble: Ridge + HistGBM": {
-        "mae": 2.307,
-        "rmse": 2.921,
-        "mape_pct": 7.74
+        "mae": 2.313,
+        "rmse": 2.928,
+        "mape_pct": 7.75
       },
-      "pi80_coverage_pct": 81.3
+      "pi80_coverage_pct": 84.0
     }
   ],
   "quantile_interval_80pct": {
     "method": "Conformalized Quantile Regression (CQR, residual-anchored HistGBM)",
-    "empirical_coverage_pct": 78.8,
-    "avg_interval_width_ships": 7.13
+    "empirical_coverage_pct": 80.1,
+    "avg_interval_width_ships": 7.27
   },
   "production_model": {
     "selected_production_model": "Ensemble: Ridge + Residual HistGBM",
-    "cqr_margin_ships": 0.21,
-    "blend_oof_daily_mae": 2.248,
-    "blend_oof_daily_rmse": 2.833,
-    "blend_oof_daily_mape_pct": 7.7,
-    "blend_oof_weekly_avg_mae": 0.911,
+    "cqr_margin_ships": 0.22,
+    "blend_oof_daily_mae": 2.251,
+    "blend_oof_daily_rmse": 2.836,
+    "blend_oof_daily_mape_pct": 7.71,
+    "blend_oof_weekly_avg_mae": 0.91,
     "horizon_days": 14
   },
   "anomaly_detection": {
