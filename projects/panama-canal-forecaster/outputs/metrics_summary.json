@@ -1,20 +1,20 @@
 {
   "validation_strategy": "5-fold expanding-window walk-forward CV (2022\u20132026, leakage-free)",
-  "total_oof_days": 1786,
+  "total_oof_days": 1793,
   "model_comparison": [
     {
       "model": "Baseline: Naive (t-1)",
-      "daily_mae": 2.809,
-      "daily_rmse": 3.607,
-      "daily_mape_pct": 9.49,
-      "weekly_avg_mae": 0.441,
+      "daily_mae": 2.808,
+      "daily_rmse": 3.605,
+      "daily_mape_pct": 9.48,
+      "weekly_avg_mae": 0.442,
       "weekly_avg_rmse": 0.556
     },
     {
       "model": "Baseline: 7-Day Moving Avg",
-      "daily_mae": 2.297,
+      "daily_mae": 2.298,
       "daily_rmse": 2.899,
-      "daily_mape_pct": 7.79,
+      "daily_mape_pct": 7.8,
       "weekly_avg_mae": 0.884,
       "weekly_avg_rmse": 1.153
     },
@@ -23,40 +23,40 @@
       "daily_mae": 2.344,
       "daily_rmse": 2.957,
       "daily_mape_pct": 8.03,
-      "weekly_avg_mae": 1.255,
-      "weekly_avg_rmse": 1.628
+      "weekly_avg_mae": 1.254,
+      "weekly_avg_rmse": 1.626
     },
     {
       "model": "Ridge Regression",
       "daily_mae": 2.247,
       "daily_rmse": 2.833,
-      "daily_mape_pct": 7.69,
-      "weekly_avg_mae": 0.85,
-      "weekly_avg_rmse": 1.115
+      "daily_mape_pct": 7.7,
+      "weekly_avg_mae": 0.848,
+      "weekly_avg_rmse": 1.114
     },
     {
       "model": "Random Forest (Residual)",
-      "daily_mae": 2.269,
+      "daily_mae": 2.268,
       "daily_rmse": 2.867,
       "daily_mape_pct": 7.78,
-      "weekly_avg_mae": 1.035,
+      "weekly_avg_mae": 1.036,
       "weekly_avg_rmse": 1.329
     },
     {
       "model": "HistGradientBoosting (Residual)",
-      "daily_mae": 2.3,
-      "daily_rmse": 2.905,
-      "daily_mape_pct": 7.87,
-      "weekly_avg_mae": 1.045,
-      "weekly_avg_rmse": 1.35
+      "daily_mae": 2.297,
+      "daily_rmse": 2.899,
+      "daily_mape_pct": 7.86,
+      "weekly_avg_mae": 1.052,
+      "weekly_avg_rmse": 1.355
     },
     {
       "model": "Ensemble: Ridge + HistGBM",
-      "daily_mae": 2.252,
-      "daily_rmse": 2.837,
-      "daily_mape_pct": 7.71,
-      "weekly_avg_mae": 0.909,
-      "weekly_avg_rmse": 1.188
+      "daily_mae": 2.248,
+      "daily_rmse": 2.833,
+      "daily_mape_pct": 7.7,
+      "weekly_avg_mae": 0.911,
+      "weekly_avg_rmse": 1.189
     }
   ],
   "fold_breakdown": [
@@ -89,16 +89,16 @@
         "mape_pct": 6.43
       },
       "HistGradientBoosting (Residual)": {
-        "mae": 2.192,
-        "rmse": 2.728,
+        "mae": 2.19,
+        "rmse": 2.713,
         "mape_pct": 6.58
       },
       "Ensemble: Ridge + HistGBM": {
-        "mae": 2.129,
-        "rmse": 2.639,
+        "mae": 2.127,
+        "rmse": 2.635,
         "mape_pct": 6.43
       },
-      "pi80_coverage_pct": 89.9
+      "pi80_coverage_pct": 89.0
     },
     {
       "fold": "2023 (Drought Onset)",
@@ -129,16 +129,16 @@
         "mape_pct": 6.96
       },
       "HistGradientBoosting (Residual)": {
-        "mae": 2.055,
-        "rmse": 2.615,
-        "mape_pct": 7.26
+        "mae": 2.053,
+        "rmse": 2.62,
+        "mape_pct": 7.23
       },
       "Ensemble: Ridge + HistGBM": {
-        "mae": 2.025,
-        "rmse": 2.567,
-        "mape_pct": 7.13
+        "mae": 2.023,
+        "rmse": 2.57,
+        "mape_pct": 7.11
       },
-      "pi80_coverage_pct": 81.1
+      "pi80_coverage_pct": 80.0
     },
     {
       "fold": "2024 (Crisis & Recovery)",
@@ -169,16 +169,16 @@
         "mape_pct": 9.07
       },
       "HistGradientBoosting (Residual)": {
-        "mae": 2.361,
-        "rmse": 2.962,
-        "mape_pct": 9.11
+        "mae": 2.37,
+        "rmse": 2.973,
+        "mape_pct": 9.13
       },
       "Ensemble: Ridge + HistGBM": {
-        "mae": 2.304,
-        "rmse": 2.889,
-        "mape_pct": 8.91
+        "mae": 2.303,
+        "rmse": 2.891,
+        "mape_pct": 8.89
       },
-      "pi80_coverage_pct": 67.5
+      "pi80_coverage_pct": 66.4
     },
     {
       "fold": "2025 (Post-Recovery)",
@@ -205,86 +205,86 @@
       },
       "Random Forest (Residual)": {
         "mae": 2.523,
-        "rmse": 3.173,
+        "rmse": 3.174,
         "mape_pct": 8.48
       },
       "HistGradientBoosting (Residual)": {
-        "mae": 2.515,
-        "rmse": 3.182,
-        "mape_pct": 8.45
+        "mae": 2.504,
+        "rmse": 3.164,
+        "mape_pct": 8.42
       },
       "Ensemble: Ridge + HistGBM": {
-        "mae": 2.491,
-        "rmse": 3.13,
-        "mape_pct": 8.32
+        "mae": 2.487,
+        "rmse": 3.121,
+        "mape_pct": 8.31
       },
-      "pi80_coverage_pct": 78.4
+      "pi80_coverage_pct": 77.5
     },
     {
       "fold": "2026 (Current Year)",
-      "n_test": 325,
+      "n_test": 332,
       "Baseline: Naive (t-1)": {
-        "mae": 2.823,
-        "rmse": 3.649,
-        "mape_pct": 9.38
+        "mae": 2.815,
+        "rmse": 3.64,
+        "mape_pct": 9.36
       },
       "Baseline: 7-Day Moving Avg": {
-        "mae": 2.372,
-        "rmse": 3.06,
-        "mape_pct": 7.89
+        "mae": 2.376,
+        "rmse": 3.059,
+        "mape_pct": 7.93
       },
       "Baseline: 30-Day Moving Avg": {
-        "mae": 2.548,
-        "rmse": 3.239,
-        "mape_pct": 8.58
+        "mae": 2.543,
+        "rmse": 3.232,
+        "mape_pct": 8.6
       },
       "Ridge Regression": {
         "mae": 2.28,
-        "rmse": 2.901,
-        "mape_pct": 7.63
+        "rmse": 2.899,
+        "mape_pct": 7.65
       },
       "Random Forest (Residual)": {
-        "mae": 2.379,
-        "rmse": 3.002,
-        "mape_pct": 7.95
+        "mae": 2.375,
+        "rmse": 2.998,
+        "mape_pct": 7.97
       },
       "HistGradientBoosting (Residual)": {
-        "mae": 2.385,
-        "rmse": 3.016,
+        "mae": 2.376,
+        "rmse": 3.001,
         "mape_pct": 7.95
       },
       "Ensemble: Ridge + HistGBM": {
-        "mae": 2.318,
-        "rmse": 2.932,
+        "mae": 2.307,
+        "rmse": 2.921,
         "mape_pct": 7.74
       },
-      "pi80_coverage_pct": 84.3
+      "pi80_coverage_pct": 81.3
     }
   ],
   "quantile_interval_80pct": {
     "method": "Conformalized Quantile Regression (CQR, residual-anchored HistGBM)",
-    "empirical_coverage_pct": 80.1,
-    "avg_interval_width_ships": 7.27
+    "empirical_coverage_pct": 78.8,
+    "avg_interval_width_ships": 7.13
   },
   "production_model": {
     "selected_production_model": "Ensemble: Ridge + Residual HistGBM",
-    "cqr_margin_ships": 0.26,
-    "blend_oof_daily_mae": 2.252,
-    "blend_oof_daily_rmse": 2.837,
-    "blend_oof_daily_mape_pct": 7.71,
-    "blend_oof_weekly_avg_mae": 0.909,
+    "cqr_margin_ships": 0.21,
+    "blend_oof_daily_mae": 2.248,
+    "blend_oof_daily_rmse": 2.833,
+    "blend_oof_daily_mape_pct": 7.7,
+    "blend_oof_weekly_avg_mae": 0.911,
     "horizon_days": 14
   },
   "anomaly_detection": {
     "status_day_counts": {
       "Normal": 2286,
       "Bottleneck Alert": 321,
-      "Elevated Stress": 276
+      "Elevated Stress": 283
     },
     "drought_crisis_window_alert_rate_pct": 95.8,
-    "latest_date": "2026-11-22",
-    "latest_stress_index": 45.2,
+    "latest_date": "2026-11-29",
+    "latest_stress_index": 49.4,
     "latest_status": "Elevated Stress",
-    "latest_traffic_zscore": -1.86
+    "latest_traffic_zscore": -2.11
   }
 }
