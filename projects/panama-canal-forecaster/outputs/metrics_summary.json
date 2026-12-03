@@ -277,14 +277,14 @@
   },
   "anomaly_detection": {
     "status_day_counts": {
-      "Normal": 2286,
-      "Bottleneck Alert": 321,
-      "Elevated Stress": 283
+      "Normal": 2468,
+      "Below Average": 214,
+      "Bottleneck Alert": 208
     },
-    "drought_crisis_window_alert_rate_pct": 95.8,
+    "drought_crisis_window_alert_rate_pct": 92.0,
     "latest_date": "2026-11-29",
     "latest_stress_index": 49.4,
-    "latest_status": "Elevated Stress",
+    "latest_status": "Below Average",
     "latest_traffic_zscore": -2.11
   }
 }

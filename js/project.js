@@ -356,7 +356,8 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         sources: "Fuentes: IMF PortWatch y Open-Meteo",
         statusMap: {
           Normal: "Normal",
-          "Elevated Stress": "Estrés Elevado",
+          "Below Average": "Bajo el promedio",
+          "Elevated Stress": "Bajo el promedio",
           "Bottleneck Alert": "Alerta de Cuello de Botella",
         },
         errMsg:
@@ -387,7 +388,8 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         sources: "Sources: IMF PortWatch & Open-Meteo",
         statusMap: {
           Normal: "Normal",
-          "Elevated Stress": "Elevated Stress",
+          "Below Average": "Below Average",
+          "Elevated Stress": "Below Average",
           "Bottleneck Alert": "Bottleneck Alert",
         },
         errMsg:
@@ -402,7 +404,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
     const statusClasses =
       k.stress_status === "Bottleneck Alert"
         ? "bg-rose-50 text-rose-700 border-rose-300"
-        : k.stress_status === "Elevated Stress"
+        : k.stress_status === "Below Average" || k.stress_status === "Elevated Stress"
         ? "bg-amber-50 text-amber-800 border-amber-300"
         : "bg-emerald-50 text-emerald-700 border-emerald-300";
 

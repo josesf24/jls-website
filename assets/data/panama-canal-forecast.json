@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-03 21:49 UTC",
+  "updated_at_utc": "2026-12-03 22:00 UTC",
   "sources": {
     "transits": "IMF PortWatch (chokepoint2, Satellite AIS)",
     "weather": "Open-Meteo Archive & Forecast (Gatun Lake 9.15N, 79.92W)"
@@ -15,7 +15,7 @@
     "gatun_rain_30d_mm": 128.4,
     "gatun_water_bal_270d_mm": 1023.9,
     "stress_index": 49.4,
-    "stress_status": "Elevated Stress",
+    "stress_status": "Below Average",
     "traffic_zscore": -2.11
   },
   "model_summary": {
@@ -37,7 +37,7 @@
       "container": 9,
       "tanker": 11,
       "dry_bulk": 8,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-02",
@@ -47,7 +47,7 @@
       "container": 7,
       "tanker": 16,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-03",
@@ -57,7 +57,7 @@
       "container": 10,
       "tanker": 10,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-04",
@@ -67,7 +67,7 @@
       "container": 5,
       "tanker": 19,
       "dry_bulk": 5,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-05",
@@ -97,7 +97,7 @@
       "container": 4,
       "tanker": 12,
       "dry_bulk": 9,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-08",
@@ -177,7 +177,7 @@
       "container": 6,
       "tanker": 11,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-16",
@@ -187,7 +187,7 @@
       "container": 5,
       "tanker": 12,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-17",
@@ -197,7 +197,7 @@
       "container": 8,
       "tanker": 7,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-18",
@@ -207,7 +207,7 @@
       "container": 7,
       "tanker": 12,
       "dry_bulk": 7,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-19",
@@ -217,7 +217,7 @@
       "container": 6,
       "tanker": 17,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-20",
@@ -227,7 +227,7 @@
       "container": 8,
       "tanker": 10,
       "dry_bulk": 5,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-21",
@@ -237,7 +237,7 @@
       "container": 7,
       "tanker": 10,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-22",
@@ -247,7 +247,7 @@
       "container": 8,
       "tanker": 14,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-23",
@@ -257,7 +257,7 @@
       "container": 9,
       "tanker": 12,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-24",
@@ -267,7 +267,7 @@
       "container": 7,
       "tanker": 10,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-25",
@@ -277,7 +277,7 @@
       "container": 8,
       "tanker": 10,
       "dry_bulk": 5,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-26",
@@ -287,7 +287,7 @@
       "container": 11,
       "tanker": 10,
       "dry_bulk": 1,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-27",
@@ -297,7 +297,7 @@
       "container": 7,
       "tanker": 16,
       "dry_bulk": 3,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-28",
@@ -307,7 +307,7 @@
       "container": 7,
       "tanker": 16,
       "dry_bulk": 3,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-29",
@@ -317,7 +317,7 @@
       "container": 10,
       "tanker": 11,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-30",
@@ -327,7 +327,7 @@
       "container": 9,
       "tanker": 8,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-01",
@@ -337,7 +337,7 @@
       "container": 9,
       "tanker": 9,
       "dry_bulk": 5,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-02",
@@ -347,7 +347,7 @@
       "container": 9,
       "tanker": 13,
       "dry_bulk": 5,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-03",
@@ -357,7 +357,7 @@
       "container": 7,
       "tanker": 13,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-04",
@@ -367,7 +367,7 @@
       "container": 7,
       "tanker": 17,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-05",
@@ -377,7 +377,7 @@
       "container": 10,
       "tanker": 6,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-06",
@@ -387,7 +387,7 @@
       "container": 7,
       "tanker": 10,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-07",
@@ -397,7 +397,7 @@
       "container": 7,
       "tanker": 10,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-08",
@@ -407,7 +407,7 @@
       "container": 6,
       "tanker": 8,
       "dry_bulk": 3,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-09",
@@ -417,7 +417,7 @@
       "container": 6,
       "tanker": 8,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-10",
@@ -427,7 +427,7 @@
       "container": 8,
       "tanker": 9,
       "dry_bulk": 2,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-11",
@@ -437,7 +437,7 @@
       "container": 10,
       "tanker": 15,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-12",
@@ -447,7 +447,7 @@
       "container": 8,
       "tanker": 7,
       "dry_bulk": 1,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-13",
@@ -457,7 +457,7 @@
       "container": 7,
       "tanker": 13,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-14",
@@ -467,7 +467,7 @@
       "container": 8,
       "tanker": 13,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-15",
@@ -477,7 +477,7 @@
       "container": 7,
       "tanker": 10,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-16",
@@ -487,7 +487,7 @@
       "container": 4,
       "tanker": 20,
       "dry_bulk": 2,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-17",
@@ -497,7 +497,7 @@
       "container": 6,
       "tanker": 15,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-18",
@@ -507,7 +507,7 @@
       "container": 9,
       "tanker": 13,
       "dry_bulk": 5,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-19",
@@ -517,7 +517,7 @@
       "container": 9,
       "tanker": 11,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-20",
@@ -527,7 +527,7 @@
       "container": 10,
       "tanker": 9,
       "dry_bulk": 2,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-21",
@@ -537,7 +537,7 @@
       "container": 6,
       "tanker": 14,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-22",
@@ -547,7 +547,7 @@
       "container": 9,
       "tanker": 12,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-23",
@@ -557,7 +557,7 @@
       "container": 8,
       "tanker": 10,
       "dry_bulk": 5,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-24",
@@ -567,7 +567,7 @@
       "container": 8,
       "tanker": 19,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-25",
@@ -577,7 +577,7 @@
       "container": 9,
       "tanker": 11,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-26",
@@ -587,7 +587,7 @@
       "container": 9,
       "tanker": 13,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-27",
@@ -597,7 +597,7 @@
       "container": 6,
       "tanker": 14,
       "dry_bulk": 1,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-28",
@@ -607,7 +607,7 @@
       "container": 9,
       "tanker": 11,
       "dry_bulk": 10,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-29",
@@ -617,7 +617,7 @@
       "container": 7,
       "tanker": 12,
       "dry_bulk": 0,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-30",
@@ -627,7 +627,7 @@
       "container": 6,
       "tanker": 11,
       "dry_bulk": 7,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-31",
@@ -637,7 +637,7 @@
       "container": 11,
       "tanker": 9,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-11-01",
@@ -647,7 +647,7 @@
       "container": 9,
       "tanker": 9,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-02",
@@ -657,7 +657,7 @@
       "container": 5,
       "tanker": 16,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-11-03",
@@ -667,7 +667,7 @@
       "container": 10,
       "tanker": 10,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-04",
@@ -677,7 +677,7 @@
       "container": 7,
       "tanker": 16,
       "dry_bulk": 1,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-11-05",
@@ -687,7 +687,7 @@
       "container": 9,
       "tanker": 11,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-11-06",
@@ -697,7 +697,7 @@
       "container": 7,
       "tanker": 8,
       "dry_bulk": 7,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-07",
@@ -707,7 +707,7 @@
       "container": 11,
       "tanker": 13,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-08",
@@ -717,7 +717,7 @@
       "container": 8,
       "tanker": 11,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-09",
@@ -727,7 +727,7 @@
       "container": 9,
       "tanker": 10,
       "dry_bulk": 3,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-10",
@@ -737,7 +737,7 @@
       "container": 9,
       "tanker": 10,
       "dry_bulk": 5,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-11",
@@ -747,7 +747,7 @@
       "container": 7,
       "tanker": 13,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-12",
@@ -757,7 +757,7 @@
       "container": 7,
       "tanker": 13,
       "dry_bulk": 2,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-13",
@@ -767,7 +767,7 @@
       "container": 7,
       "tanker": 18,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-14",
@@ -777,7 +777,7 @@
       "container": 8,
       "tanker": 13,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-15",
@@ -787,7 +787,7 @@
       "container": 9,
       "tanker": 16,
       "dry_bulk": 0,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-16",
@@ -797,7 +797,7 @@
       "container": 9,
       "tanker": 14,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-17",
@@ -807,7 +807,7 @@
       "container": 7,
       "tanker": 11,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-18",
@@ -817,7 +817,7 @@
       "container": 6,
       "tanker": 12,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-19",
@@ -827,7 +827,7 @@
       "container": 9,
       "tanker": 10,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-20",
@@ -837,7 +837,7 @@
       "container": 6,
       "tanker": 16,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-21",
@@ -847,7 +847,7 @@
       "container": 11,
       "tanker": 14,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-22",
@@ -857,7 +857,7 @@
       "container": 5,
       "tanker": 12,
       "dry_bulk": 5,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-23",
@@ -867,7 +867,7 @@
       "container": 7,
       "tanker": 9,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-24",
@@ -877,7 +877,7 @@
       "container": 7,
       "tanker": 9,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-25",
@@ -887,7 +887,7 @@
       "container": 7,
       "tanker": 13,
       "dry_bulk": 5,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-26",
@@ -897,7 +897,7 @@
       "container": 8,
       "tanker": 9,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-27",
@@ -907,7 +907,7 @@
       "container": 9,
       "tanker": 13,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-28",
@@ -917,7 +917,7 @@
       "container": 9,
       "tanker": 12,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-29",
@@ -927,7 +927,7 @@
       "container": 8,
       "tanker": 14,
       "dry_bulk": 1,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     }
   ],
   "forecast_14d": [

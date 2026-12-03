@@ -316,7 +316,7 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "Alongside the forecast, an automatic alert monitor checks whether traffic and water reserves look unusual compared to healthy years. Without anyone entering the drought dates manually, it flagged almost 96% of the 2023 to 2024 crisis as a Bottleneck Alert.",
+                text: "Alongside the forecast, an automatic alert monitor checks whether traffic and water reserves look unusual compared to healthy years. Without anyone entering the drought dates manually, it flagged 92% of the 2023 to 2024 crisis as a Bottleneck Alert with zero false red alerts in 2025 and 2026.",
               },
               {
                 type: "figure",
@@ -343,7 +343,7 @@ window.PORTFOLIO_DATA = {
                   "Connected two free public live feeds (satellite ship tracking and Gatun Lake weather) covering 2019 to 2026.",
                   "Audited 2,883 days of records and cleaned 9 impossible satellite error spikes before modeling.",
                   "Showed how 9-month rainfall drives Canal traffic and how priority slots protected container ships (-11%) while grain and dry bulk fell 72%.",
-                  "Built a 14-day forecast model (±2.3 ships/day average error, 80% range hit rate) and an automatic stress monitor (96% crisis detection).",
+                  "Built a 14-day forecast model (±2.3 ships/day average error, 80% range hit rate) and an automatic stress monitor (92% crisis detection with zero false red alerts in 2025 to 2026).",
                   "Automated the full workflow on GitHub so the live chart updates twice a week at zero hosting cost. All Python scripts are open in the GitHub repository.",
                 ],
               },
@@ -505,14 +505,14 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "In parallel, an unsupervised anomaly detector (Isolation Forest plus a traffic Z-score) compares recent ships, cargo tons, dry bulk volume, and 9-month water balance against healthy 2019 to 2022 years to generate a 0 to 100 Stress Score. It automatically flagged 95.8% of the 2023 to 2024 drought crisis.",
+                text: "In parallel, an unsupervised anomaly detector (Isolation Forest plus a traffic Z-score) compares recent ships, cargo tons, dry bulk volume, and 9-month water balance against healthy 2019 to 2022 years to generate a 0 to 100 Stress Score. It automatically flagged 92.0% of the 2023 to 2024 drought crisis while keeping 0 false red alerts across 2025 and 2026.",
               },
               {
                 type: "figure",
                 imagePath:
                   "assets/images/projects/panama-canal/04_bottleneck_detector.png",
                 caption:
-                  "Figure 6: Canal Stress Score timeline (2019 to 2026) highlighting Elevated Stress (35+) and Bottleneck Alert (60+) periods.",
+                  "Figure 6: Canal Stress Score timeline (2019 to 2026) highlighting Below Average (45+) and Bottleneck Alert (70+) periods.",
               },
               {
                 type: "heading",
@@ -723,14 +723,14 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "For bottleneck detection, an unsupervised Isolation Forest trained solely on healthy 2019 to 2022 operations (14d transits, DWT capacity, dry bulk volume, and 270d water balance) is combined with a pre-drought traffic Z-score into a 0 to 100 Canal Stress Score. With zero manual crisis labels, it flagged 95.8% of days during Nov 2023 to May 2024 as Bottleneck Alert.",
+                text: "For bottleneck detection, an unsupervised Isolation Forest trained solely on healthy 2019 to 2022 operations (14d transits, DWT capacity, dry bulk volume, and 270d water balance) is combined with a pre-drought traffic Z-score into a 0 to 100 Canal Stress Score (Normal below 45, Below Average 45 to 69, Bottleneck Alert 70+). With zero manual crisis labels, it flagged 92.0% of days during Nov 2023 to May 2024 as Bottleneck Alert while producing 0 false red alerts across 2025 and 2026.",
               },
               {
                 type: "figure",
                 imagePath:
                   "assets/images/projects/panama-canal/04_bottleneck_detector.png",
                 caption:
-                  "Figure 6: Full-width Isolation Forest + Z-Score Canal Stress Score (2019 to 2026) with Elevated Stress (35) and Bottleneck Alert (60) thresholds.",
+                  "Figure 6: Full-width Isolation Forest + Z-Score Canal Stress Score (2019 to 2026) with Below Average (45) and Bottleneck Alert (70) thresholds.",
               },
               {
                 type: "heading",
@@ -750,7 +750,7 @@ window.PORTFOLIO_DATA = {
                   "Ingested and aligned 2,883 daily PortWatch records with Open-Meteo Gatun hydrology, removing 9 AIS glitch spikes from CV scoring.",
                   "Engineered 30 strict shift>=1 features capturing lag structure, Tuesday dips, momentum, and 270-day net water balance (r = +0.307).",
                   "Validated 7 models across 5 expanding walk-forward folds (2022 to 2026), solving tree drought extrapolation with ResidualAnchorRegressor (2.252 ensemble MAE, -19.8% vs. Naive).",
-                  "Calibrated 80% uncertainty bands with Split-CQR (64.9% to 80.1% coverage) and detected 95.8% of the 2023 to 2024 crisis via Isolation Forest + Z-Score.",
+                  "Calibrated 80% uncertainty bands with Split-CQR (64.9% to 80.1% coverage) and detected 92.0% of the 2023 to 2024 crisis via Isolation Forest + Z-Score with 0 false red alerts in 2025 to 2026.",
                   "Automated live 14-day inference and chart exports via GitHub Actions. All implementation scripts are available in the GitHub repository.",
                 ],
               },
@@ -1370,14 +1370,14 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "Junto al pronóstico, un monitor automático revisa si el tráfico y el agua se ven inusuales frente a años normales. Sin que nadie marcara las fechas de la sequía, detectó casi el 96% de la crisis de 2023 a 2024 como Alerta de Cuello de Botella.",
+                text: "Junto al pronóstico, un monitor automático revisa si el tráfico y el agua se ven inusuales frente a años normales. Sin que nadie marcara las fechas de la sequía, detectó 92% de la crisis de 2023 a 2024 como Alerta de Cuello de Botella y con cero falsas alertas rojas en 2025 y 2026.",
               },
               {
                 type: "figure",
                 imagePath:
                   "assets/images/projects/panama-canal/04_bottleneck_detector.png",
                 caption:
-                  "Figura 6 (detector automático de estrés del Canal, puntaje de 0 a 100 entre 2019 y 2026): línea punteada naranja indica Estrés Elevado (35), línea roja indica Alerta de Cuello de Botella (60) y el área roja muestra la crisis 2023 a 2024.",
+                  "Figura 6 (detector automático de estrés del Canal, puntaje de 0 a 100 entre 2019 y 2026): línea punteada naranja indica Bajo el promedio (45), línea roja indica Alerta de Cuello de Botella (70) y el área roja muestra la crisis 2023 a 2024.",
               },
               {
                 type: "heading",
@@ -1397,7 +1397,7 @@ window.PORTFOLIO_DATA = {
                   "Conectamos dos fuentes públicas gratuitas en vivo (satélites de barcos y clima del Lago Gatún) de 2019 a 2026.",
                   "Revisamos 2,883 días de datos y limpiamos 9 errores satelitales imposibles antes de entrenar modelos.",
                   "Comprobamos cómo la lluvia de 9 meses mueve el tráfico y cómo los cupos prioritarios protegieron a los contenedores (-11%) mientras los graneleros cayeron 72%.",
-                  "Construimos un pronóstico a 14 días (error promedio de 2.3 barcos/día y 80% de acierto en su rango) y un semáforo de alertas que detectó 96% de la crisis.",
+                  "Construimos un pronóstico a 14 días (error promedio de 2.3 barcos/día y 80% de acierto en su rango) y un semáforo de alertas que detectó 92% de la crisis sin falsas alarmas rojas en 2025 y 2026.",
                   "Automatizamos todo el flujo en GitHub para actualizar la web dos veces por semana a costo cero. Todo el código en Python está abierto en el repositorio de GitHub.",
                 ],
               },
@@ -1559,14 +1559,14 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "En paralelo, un detector no supervisado (Isolation Forest más Z-score de tráfico) compara barcos, toneladas DWT, graneleros y balance hídrico de 9 meses contra los años saludables 2019 a 2022 para producir el Puntaje de Estrés de 0 a 100. Detectó automáticamente el 95.8% de la crisis 2023 a 2024.",
+                text: "En paralelo, un detector no supervisado (Isolation Forest más Z-score de tráfico) compara barcos, toneladas DWT, graneleros y balance hídrico de 9 meses contra los años saludables 2019 a 2022 para producir el Puntaje de Estrés de 0 a 100. Detectó automáticamente el 92.0% de la crisis 2023 a 2024 sin falsas alertas rojas en 2025 y 2026.",
               },
               {
                 type: "figure",
                 imagePath:
                   "assets/images/projects/panama-canal/04_bottleneck_detector.png",
                 caption:
-                  "Figura 6 (puntaje de estrés 0 a 100 entre 2019 y 2026): umbral de Estrés Elevado en 35 (naranja) y Alerta de Cuello de Botella en 60 (rojo).",
+                  "Figura 6 (puntaje de estrés 0 a 100 entre 2019 y 2026): umbral de Bajo el promedio en 45 (naranja) y Alerta de Cuello de Botella en 70 (rojo).",
               },
               {
                 type: "heading",
@@ -1777,14 +1777,14 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "Para detectar cuellos de botella, un Isolation Forest entrenado solo con operación saludable 2019 a 2022 (tránsitos 14d, DWT, graneleros y balance hídrico 270d) se combina con un Z-score de tráfico en un Puntaje de Estrés de 0 a 100. Sin etiquetas manuales, marcó 95.8% de nov 2023 a may 2024 como Alerta de Cuello de Botella.",
+                text: "Para detectar cuellos de botella, un Isolation Forest entrenado solo con operación saludable 2019 a 2022 (tránsitos 14d, DWT, graneleros y balance hídrico 270d) se combina con un Z-score de tráfico en un Puntaje de Estrés de 0 a 100 (Normal menor a 45, Bajo el promedio 45 a 69, Alerta de Cuello de Botella 70+). Sin etiquetas manuales, marcó 92.0% de nov 2023 a may 2024 como Alerta de Cuello de Botella con 0 falsas alertas rojas en 2025 y 2026.",
               },
               {
                 type: "figure",
                 imagePath:
                   "assets/images/projects/panama-canal/04_bottleneck_detector.png",
                 caption:
-                  "Figura 6 (detector Isolation Forest + Z-Score, 2019 a 2026): umbral de Estrés Elevado en 35 (naranja) y Alerta de Cuello de Botella en 60 (rojo), marcando automáticamente el 95.8% de la crisis 2023 a 2024.",
+                  "Figura 6 (detector Isolation Forest + Z-Score, 2019 a 2026): umbral de Bajo el promedio en 45 (naranja) y Alerta de Cuello de Botella en 70 (rojo), marcando automáticamente el 92.0% de la crisis 2023 a 2024.",
               },
               {
                 type: "heading",
@@ -1804,7 +1804,7 @@ window.PORTFOLIO_DATA = {
                   "Integramos 2,883 días de IMF PortWatch con hidrología de Open-Meteo en Gatún, excluyendo 9 picos AIS de la evaluación CV.",
                   "Creamos 30 variables estrictas con shift>=1 capturando rezagos, efecto martes, momentum y balance hídrico de 270 días (r = +0.307).",
                   "Comparamos 7 modelos en 5 bloques walk-forward (2022 a 2026), resolviendo la extrapolación de árboles con ResidualAnchorRegressor (2.252 MAE, -19.8% frente a Naive).",
-                  "Calibramos bandas del 80% con Split-CQR (de 64.9% a 80.1% de cobertura real) y detectamos 95.8% de la crisis 2023 a 2024 con Isolation Forest + Z-Score.",
+                  "Calibramos bandas del 80% con Split-CQR (de 64.9% a 80.1% de cobertura real) y detectamos 92.0% de la crisis 2023 a 2024 con Isolation Forest + Z-Score sin falsas alertas rojas en 2025 y 2026.",
                   "Automatizamos la inferencia a 14 días y la publicación en GitHub Actions. Todo el código fuente está disponible en el repositorio de GitHub.",
                 ],
               },

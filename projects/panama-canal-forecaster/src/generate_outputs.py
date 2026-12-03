@@ -398,15 +398,15 @@ def plot_bottleneck_detector_standalone(df_stress: pd.DataFrame, metrics_summary
     style_ax(ax)
 
     s = df_stress.dropna(subset=["stress_index"]).copy()
-    ax.axhline(60, color=CORAL, linestyle="--", linewidth=1.4, label="Bottleneck Alert Line (60)")
-    ax.axhline(35, color=AMBER, linestyle=":", linewidth=1.4, label="Elevated Stress Line (35)")
+    ax.axhline(70, color=CORAL, linestyle="--", linewidth=1.4, label="Bottleneck Alert Line (70)")
+    ax.axhline(45, color=AMBER, linestyle=":", linewidth=1.4, label="Below Average Line (45)")
     ax.plot(s["date"], s["stress_index"], color=BLUE, linewidth=1.8, label="Canal Stress Score (0 to 100)")
-    ax.fill_between(s["date"], s["stress_index"], 60, where=(s["stress_index"] >= 60), color=CORAL, alpha=0.28)
+    ax.fill_between(s["date"], s["stress_index"], 70, where=(s["stress_index"] >= 70), color=CORAL, alpha=0.28)
     ax.fill_between(
         s["date"],
         s["stress_index"],
-        35,
-        where=((s["stress_index"] >= 35) & (s["stress_index"] < 60)),
+        45,
+        where=((s["stress_index"] >= 45) & (s["stress_index"] < 70)),
         color=AMBER,
         alpha=0.18,
     )

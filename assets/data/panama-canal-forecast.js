@@ -1,6 +1,6 @@
 // Auto-generated live forecast fallback for local file:// previews
 window.PANAMA_FORECAST_DATA = {
-  "updated_at_utc": "2026-12-03 21:49 UTC",
+  "updated_at_utc": "2026-12-03 22:00 UTC",
   "sources": {
     "transits": "IMF PortWatch (chokepoint2, Satellite AIS)",
     "weather": "Open-Meteo Archive & Forecast (Gatun Lake 9.15N, 79.92W)"
@@ -16,7 +16,7 @@ window.PANAMA_FORECAST_DATA = {
     "gatun_rain_30d_mm": 128.4,
     "gatun_water_bal_270d_mm": 1023.9,
     "stress_index": 49.4,
-    "stress_status": "Elevated Stress",
+    "stress_status": "Below Average",
     "traffic_zscore": -2.11
   },
   "model_summary": {
@@ -38,7 +38,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 11,
       "dry_bulk": 8,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-02",
@@ -48,7 +48,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 16,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-03",
@@ -58,7 +58,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 10,
       "tanker": 10,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-04",
@@ -68,7 +68,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 5,
       "tanker": 19,
       "dry_bulk": 5,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-05",
@@ -98,7 +98,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 4,
       "tanker": 12,
       "dry_bulk": 9,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-08",
@@ -178,7 +178,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 6,
       "tanker": 11,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-16",
@@ -188,7 +188,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 5,
       "tanker": 12,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-17",
@@ -198,7 +198,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 7,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-18",
@@ -208,7 +208,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 12,
       "dry_bulk": 7,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-09-19",
@@ -218,7 +218,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 6,
       "tanker": 17,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-20",
@@ -228,7 +228,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 10,
       "dry_bulk": 5,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-21",
@@ -238,7 +238,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 10,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-22",
@@ -248,7 +248,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 14,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-23",
@@ -258,7 +258,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 12,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-24",
@@ -268,7 +268,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 10,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-25",
@@ -278,7 +278,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 10,
       "dry_bulk": 5,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-26",
@@ -288,7 +288,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 11,
       "tanker": 10,
       "dry_bulk": 1,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-27",
@@ -298,7 +298,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 16,
       "dry_bulk": 3,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-28",
@@ -308,7 +308,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 16,
       "dry_bulk": 3,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-29",
@@ -318,7 +318,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 10,
       "tanker": 11,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-09-30",
@@ -328,7 +328,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 8,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-01",
@@ -338,7 +338,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 9,
       "dry_bulk": 5,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-02",
@@ -348,7 +348,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 13,
       "dry_bulk": 5,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-03",
@@ -358,7 +358,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 13,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-04",
@@ -368,7 +368,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 17,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-05",
@@ -378,7 +378,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 10,
       "tanker": 6,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-06",
@@ -388,7 +388,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 10,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-07",
@@ -398,7 +398,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 10,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-08",
@@ -408,7 +408,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 6,
       "tanker": 8,
       "dry_bulk": 3,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-09",
@@ -418,7 +418,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 6,
       "tanker": 8,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-10",
@@ -428,7 +428,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 9,
       "dry_bulk": 2,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-11",
@@ -438,7 +438,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 10,
       "tanker": 15,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-12",
@@ -448,7 +448,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 7,
       "dry_bulk": 1,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-13",
@@ -458,7 +458,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 13,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-14",
@@ -468,7 +468,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 13,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-15",
@@ -478,7 +478,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 10,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-16",
@@ -488,7 +488,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 4,
       "tanker": 20,
       "dry_bulk": 2,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-17",
@@ -498,7 +498,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 6,
       "tanker": 15,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-18",
@@ -508,7 +508,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 13,
       "dry_bulk": 5,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-19",
@@ -518,7 +518,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 11,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-20",
@@ -528,7 +528,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 10,
       "tanker": 9,
       "dry_bulk": 2,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-21",
@@ -538,7 +538,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 6,
       "tanker": 14,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-22",
@@ -548,7 +548,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 12,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-23",
@@ -558,7 +558,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 10,
       "dry_bulk": 5,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-10-24",
@@ -568,7 +568,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 19,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-25",
@@ -578,7 +578,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 11,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-26",
@@ -588,7 +588,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 13,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-27",
@@ -598,7 +598,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 6,
       "tanker": 14,
       "dry_bulk": 1,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-28",
@@ -608,7 +608,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 11,
       "dry_bulk": 10,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-29",
@@ -618,7 +618,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 12,
       "dry_bulk": 0,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-30",
@@ -628,7 +628,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 6,
       "tanker": 11,
       "dry_bulk": 7,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-10-31",
@@ -638,7 +638,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 11,
       "tanker": 9,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-11-01",
@@ -648,7 +648,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 9,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-02",
@@ -658,7 +658,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 5,
       "tanker": 16,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-11-03",
@@ -668,7 +668,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 10,
       "tanker": 10,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-04",
@@ -678,7 +678,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 16,
       "dry_bulk": 1,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-11-05",
@@ -688,7 +688,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 11,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Normal"
     },
     {
       "date": "2026-11-06",
@@ -698,7 +698,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 8,
       "dry_bulk": 7,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-07",
@@ -708,7 +708,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 11,
       "tanker": 13,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-08",
@@ -718,7 +718,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 11,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-09",
@@ -728,7 +728,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 10,
       "dry_bulk": 3,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-10",
@@ -738,7 +738,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 10,
       "dry_bulk": 5,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-11",
@@ -748,7 +748,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 13,
       "dry_bulk": 4,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-12",
@@ -758,7 +758,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 13,
       "dry_bulk": 2,
-      "stress_status": "Bottleneck Alert"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-13",
@@ -768,7 +768,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 18,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-14",
@@ -778,7 +778,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 13,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-15",
@@ -788,7 +788,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 16,
       "dry_bulk": 0,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-16",
@@ -798,7 +798,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 14,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-17",
@@ -808,7 +808,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 11,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-18",
@@ -818,7 +818,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 6,
       "tanker": 12,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-19",
@@ -828,7 +828,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 10,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-20",
@@ -838,7 +838,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 6,
       "tanker": 16,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-21",
@@ -848,7 +848,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 11,
       "tanker": 14,
       "dry_bulk": 4,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-22",
@@ -858,7 +858,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 5,
       "tanker": 12,
       "dry_bulk": 5,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-23",
@@ -868,7 +868,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 9,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-24",
@@ -878,7 +878,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 9,
       "dry_bulk": 2,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-25",
@@ -888,7 +888,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 7,
       "tanker": 13,
       "dry_bulk": 5,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-26",
@@ -898,7 +898,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 9,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-27",
@@ -908,7 +908,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 13,
       "dry_bulk": 3,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-28",
@@ -918,7 +918,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 9,
       "tanker": 12,
       "dry_bulk": 6,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     },
     {
       "date": "2026-11-29",
@@ -928,7 +928,7 @@ window.PANAMA_FORECAST_DATA = {
       "container": 8,
       "tanker": 14,
       "dry_bulk": 1,
-      "stress_status": "Elevated Stress"
+      "stress_status": "Below Average"
     }
   ],
   "forecast_14d": [

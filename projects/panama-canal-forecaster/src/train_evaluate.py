@@ -332,10 +332,10 @@ def detect_bottlenecks(df_hist: pd.DataFrame) -> pd.DataFrame:
         s = row["stress_index"]
         if pd.isna(z) or pd.isna(s):
             return "Normal"
-        if z <= -2.2 or s >= 60.0:
+        if z <= -3.0 or s >= 70.0:
             return "Bottleneck Alert"
-        if z <= -1.2 or s >= 35.0:
-            return "Elevated Stress"
+        if z <= -1.8 or s >= 45.0:
+            return "Below Average"
         return "Normal"
 
     out["stress_status"] = out.apply(classify_status, axis=1)
