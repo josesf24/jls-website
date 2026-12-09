@@ -85,7 +85,7 @@ window.PORTFOLIO_DATA = {
       projectLiveBtn: "Open Live Demo",
       projectMoreEyebrow: "More Projects",
       projectMoreTitle: "Other Project Slots",
-      projectContactBtn: "Contact José",
+      projectContactBtn: "Contact me",
       projectFooterTag: "Project Article View",
     },
 
@@ -227,8 +227,8 @@ window.PORTFOLIO_DATA = {
                   },
                   {
                     station: "Station 4",
-                    title: "Automated Schedule",
-                    desc: "Runs on its own every Wed and Sun for $0/month",
+                    title: "GitHub Schedule",
+                    desc: "Runs automatically on GitHub every Wed and Sun for $0/month",
                     tech: "GitHub Actions",
                     accent: "amber",
                   },
@@ -245,24 +245,11 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "heading",
-                text: "2. Data Collection and Project Structure",
+                text: "2. Data Collection and Sources",
               },
               {
                 type: "paragraph",
-                text: 'All the numbers in this project come from two free public data sources: satellite ship counts from the International Monetary Fund (<a href="https://portwatch.imf.org/" target="_blank" rel="noopener noreferrer">IMF PortWatch</a>) and daily weather over Gatun Lake (<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>). Everything is organized cleanly inside one GitHub folder so anyone can follow each step from raw data to the live web chart:',
-              },
-              {
-                type: "table",
-                title: "GitHub Repository File Structure (projects/panama-canal-forecaster/)",
-                headers: ["File or Folder", "What It Does"],
-                rows: [
-                  ["<code>.github/workflows/update-panama-canal.yml</code>", "Automatic GitHub Actions schedule that runs the full process every Wednesday and Sunday."],
-                  ["<code>src/fetch_data.py</code>", "Downloads live daily ship counts from IMF PortWatch and Gatun Lake rain from Open-Meteo."],
-                  ["<code>src/clean_data.py</code>", "Aligns both datasets by date, checks ship totals, and cleans the 9 impossible satellite error days."],
-                  ["<code>src/features.py</code>", "Prepares 7 simple past-only inputs (recent ship averages, Gatun Lake rainfall, and calendar)."],
-                  ["<code>src/train_evaluate.py</code>", "Trains on 2019 to 2023, tests on 2024 to 2026, calculates 14-day average alerts, and predicts the next 14 days."],
-                  ["<code>src/generate_outputs.py</code> &amp; <code>run_pipeline.py</code>", "Creates all 6 white-background charts, exports the live JSON file, and runs all steps in one command."],
-                ],
+                text: 'All the numbers in this project come from two free public data sources: satellite ship counts from the International Monetary Fund (<a href="https://portwatch.imf.org/" target="_blank" rel="noopener noreferrer">IMF PortWatch</a>) and daily weather over Gatun Lake (<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>). Everything is organized cleanly inside one GitHub folder so anyone can follow each step (you can inspect the project file guide in Section 7 below).',
               },
               {
                 type: "heading",
@@ -348,7 +335,28 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "heading",
-                text: "7. Summary of the Steps Completed",
+                text: "7. Project Files on GitHub",
+              },
+              {
+                type: "paragraph",
+                text: "If you want to explore how the project is organized behind the scenes, all scripts live inside one folder in the GitHub repository (open it anytime using the GitHub button at the top of this page):",
+              },
+              {
+                type: "table",
+                title: "GitHub Repository File Structure (projects/panama-canal-forecaster/)",
+                headers: ["File or Folder", "What It Does"],
+                rows: [
+                  ["<code>.github/workflows/update-panama-canal.yml</code>", "Automatic GitHub Actions schedule that runs the full process every Wednesday and Sunday."],
+                  ["<code>src/fetch_data.py</code>", "Downloads live daily ship counts from IMF PortWatch and Gatun Lake rain from Open-Meteo."],
+                  ["<code>src/clean_data.py</code>", "Aligns both datasets by date, checks ship totals, and cleans the 9 impossible satellite error days."],
+                  ["<code>src/features.py</code>", "Prepares 7 simple past-only inputs (recent ship averages, Gatun Lake rainfall, and calendar)."],
+                  ["<code>src/train_evaluate.py</code>", "Trains on 2019 to 2023, tests on 2024 to 2026, calculates 14-day average alerts, and predicts the next 14 days."],
+                  ["<code>src/generate_outputs.py</code> &amp; <code>src/run_pipeline.py</code>", "Creates all 6 white-background charts, exports the live JSON file, and runs all steps in one command."],
+                ],
+              },
+              {
+                type: "heading",
+                text: "8. Summary of the Steps Completed",
               },
               {
                 type: "bullets",
@@ -745,7 +753,7 @@ window.PORTFOLIO_DATA = {
       projectLiveBtn: "Abrir demo en vivo",
       projectMoreEyebrow: "Más proyectos",
       projectMoreTitle: "Otros espacios de proyecto",
-      projectContactBtn: "Contactar a José",
+      projectContactBtn: "Contáctame",
       projectFooterTag: "Vista de artículo de proyecto",
     },
 
@@ -887,8 +895,8 @@ window.PORTFOLIO_DATA = {
                   },
                   {
                     station: "Estación 4",
-                    title: "Programación Automática",
-                    desc: "Corre solo miércoles y domingos a $0 al mes",
+                    title: "GitHub Automático",
+                    desc: "Programación automática en GitHub miércoles y domingos ($0/mes)",
                     tech: "GitHub Actions",
                     accent: "amber",
                   },
@@ -905,24 +913,11 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "heading",
-                text: "2. Recolección de datos y estructura del proyecto",
+                text: "2. Recolección y fuentes de datos",
               },
               {
                 type: "paragraph",
-                text: 'Todos los números vienen de dos fuentes públicas y gratuitas: conteo de barcos por satélite del Fondo Monetario Internacional (<a href="https://portwatch.imf.org/" target="_blank" rel="noopener noreferrer">IMF PortWatch</a>) y clima diario sobre el Lago Gatún (<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>). Todo el proyecto está organizado en una sola carpeta en GitHub para que cualquiera pueda seguir cada archivo desde los datos crudos hasta el gráfico en vivo:',
-              },
-              {
-                type: "table",
-                title: "Estructura de archivos en GitHub (projects/panama-canal-forecaster/)",
-                headers: ["Archivo o carpeta", "Qué hace"],
-                rows: [
-                  ["<code>.github/workflows/update-panama-canal.yml</code>", "Programación automática en GitHub Actions que ejecuta todo el flujo cada miércoles y domingo."],
-                  ["<code>src/fetch_data.py</code>", "Descarga en vivo los conteos diarios de barcos desde IMF PortWatch y la lluvia en Gatún desde Open-Meteo."],
-                  ["<code>src/clean_data.py</code>", "Une ambas tablas por fecha, verifica sumas y limpia los 9 días con errores satelitales imposibles."],
-                  ["<code>src/features.py</code>", "Prepara 7 variables simples usando solo datos pasados (promedios de barcos, lluvia en Gatún y calendario)."],
-                  ["<code>src/train_evaluate.py</code>", "Entrena con 2019 a 2023, prueba en 2024 a 2026, calcula las alertas sobre el promedio de 14 días y pronostica los próximos 14 días."],
-                  ["<code>src/generate_outputs.py</code> y <code>run_pipeline.py</code>", "Genera los 6 gráficos con fondo blanco, exporta el JSON en vivo y corre todo el proceso en un solo comando."],
-                ],
+                text: 'Todos los números vienen de dos fuentes públicas y gratuitas: conteo de barcos por satélite del Fondo Monetario Internacional (<a href="https://portwatch.imf.org/" target="_blank" rel="noopener noreferrer">IMF PortWatch</a>) y clima diario sobre el Lago Gatún (<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>). Todo el proyecto está organizado en una sola carpeta en GitHub para que cualquiera pueda seguir cada paso (puedes revisar la guía de archivos en la sección 7 más abajo).',
               },
               {
                 type: "heading",
@@ -1008,7 +1003,28 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "heading",
-                text: "7. Resumen de los pasos efectuados",
+                text: "7. Estructura de archivos en GitHub",
+              },
+              {
+                type: "paragraph",
+                text: "Si quieres revisar cómo está organizado el proyecto por dentro, todos los scripts viven en una sola carpeta del repositorio (puedes abrirlo con el botón de GitHub al inicio de la página):",
+              },
+              {
+                type: "table",
+                title: "Estructura de archivos en GitHub (projects/panama-canal-forecaster/)",
+                headers: ["Archivo o carpeta", "Qué hace"],
+                rows: [
+                  ["<code>.github/workflows/update-panama-canal.yml</code>", "Programación automática en GitHub Actions que ejecuta todo el flujo cada miércoles y domingo."],
+                  ["<code>src/fetch_data.py</code>", "Descarga en vivo los conteos diarios de barcos desde IMF PortWatch y la lluvia en Gatún desde Open-Meteo."],
+                  ["<code>src/clean_data.py</code>", "Une ambas tablas por fecha, verifica sumas y limpia los 9 días con errores satelitales imposibles."],
+                  ["<code>src/features.py</code>", "Prepara 7 variables simples usando solo datos pasados (promedios de barcos, lluvia en Gatún y calendario)."],
+                  ["<code>src/train_evaluate.py</code>", "Entrena con 2019 a 2023, prueba en 2024 a 2026, calcula las alertas sobre el promedio de 14 días y pronostica los próximos 14 días."],
+                  ["<code>src/generate_outputs.py</code> &nbsp;y&nbsp; <code>src/run_pipeline.py</code>", "Genera los 6 gráficos con fondo blanco, exporta el JSON en vivo y corre todo el proceso en un solo comando."],
+                ],
+              },
+              {
+                type: "heading",
+                text: "8. Resumen de los pasos efectuados",
               },
               {
                 type: "bullets",

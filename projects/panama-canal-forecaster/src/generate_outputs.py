@@ -96,9 +96,17 @@ def plot_water_vs_ships(df_stress: pd.DataFrame) -> None:
     ax1.legend(loc="upper right", facecolor="#ffffff", edgecolor=SPINE_COL, framealpha=0.96, fontsize=9.2)
 
     style_ax(ax2)
-    # Require a full 270-day window so the chart never shows a fake warm-up drop in 2019
-    rain9m = df_stress["precipitation_sum"].fillna(0.0).rolling(270, min_periods=270).sum()
-    rain_normal = float(rain9m[df_stress["date"] < "2023-01-01"].dropna().mean())
+    rain9m = df_stress["rain_270d_mm"]
+    rain_normal = float(
+        df_stress[(df_stress["date"] >= "2019-10-01") & (df_stress["date"] < "2023-01-01")]["rain_270d_mm"].mean()
+    )
+    ax2.axvspan(
+        pd.Timestamp("2023-03-15"),
+        pd.Timestamp("2023-11-30"),
+        color=CORAL,
+        alpha=0.14,
+        label="2023 Gatun Water Drop (Months Earlier)",
+    )
     ax2.axhline(
         rain_normal,
         color=SLATE,
@@ -107,14 +115,12 @@ def plot_water_vs_ships(df_stress: pd.DataFrame) -> None:
         label=f"Normal 9-month rain (~{rain_normal:,.0f} mm)",
     )
     ax2.plot(dates, rain9m, color=BLUE, linewidth=2.0, label="Gatun Lake 9-Month Total Rain (mm)")
-    ax2.fill_between(dates, rain9m, rain_normal, where=(rain9m >= rain_normal), color=BLUE, alpha=0.14)
-    ax2.fill_between(dates, rain9m, rain_normal, where=(rain9m < rain_normal), color=AMBER, alpha=0.25)
-    ax2.axvspan(pd.Timestamp("2023-10-15"), pd.Timestamp("2024-06-15"), color=CORAL, alpha=0.08)
-    ax2.set_ylim(750, 2750)
+    ax2.fill_between(dates, rain9m, 0, color=BLUE, alpha=0.14)
+    ax2.set_ylim(0, 2850)
     ax2.set_ylabel("9-Month Rain (mm)", color=TEXT_MAIN, fontsize=10.5, fontweight="bold")
     ax2.xaxis.set_major_locator(mdates.YearLocator())
     ax2.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax2.legend(loc="lower left", facecolor="#ffffff", edgecolor=SPINE_COL, framealpha=0.96, fontsize=9.2)
+    ax2.legend(loc="lower left", facecolor="#ffffff", edgecolor=SPINE_COL, framealpha=0.96, fontsize=9.0)
 
     fig.suptitle(
         "Panama Canal Ship Traffic vs. Gatun Lake 9-Month Rainfall (2019 to 2026)",
@@ -376,22 +382,7 @@ def plot_test_set_backtest(test_df: pd.DataFrame, metrics_summary: dict) -> None
         label="Linear Regression Forecast (7-Day Avg, Unseen Test Data)",
     )
 
-    mae_all = metrics_summary["production_model"]["test_daily_mae"]
-    hit_all = metrics_summary["error_band"]["test_hit_rate_pct"]
-    test_days = metrics_summary["test_days"]
-
-    ax.text(
-        0.018,
-        0.055,
-        f"Full Unseen Test (2024 to 2026, {test_days:,} days): Linear Regression Avg Error {mae_all:.2f} ships/day  |  Range Hit Rate: {hit_all:.1f}%",
-        transform=ax.transAxes,
-        fontsize=9.2,
-        fontweight="bold",
-        color=TEXT_MAIN,
-        bbox=dict(boxstyle="round,pad=0.42", facecolor="#f0fdfa", edgecolor=TEAL, lw=1.2),
-    )
-
-    ax.set_ylim(11.5, 41.0)
+    ax.set_ylim(13.5, 39.5)
     ax.set_ylabel("Ships Crossing per Day", color=TEXT_MAIN, fontsize=10.8, fontweight="bold")
     ax.xaxis.set_major_locator(mdates.MonthLocator(interval=1))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
@@ -431,10 +422,10 @@ def plot_simple_bottleneck_monitor(df_stress: pd.DataFrame, metrics_summary: dic
     alert_line = bm["bottleneck_alert_threshold_ships"]
     alert_rate = bm["drought_crisis_window_alert_rate_pct"]
 
-    ax.axhline(normal_mean, color=SLATE, linestyle=":", linewidth=1.3, label=f"Normal Baseline (14-Day Avg: {normal_mean:.1f} ships/day)")
-    ax.axhline(below_line, color=AMBER, linestyle="--", linewidth=1.4, label=f"Below Average Line (14-Day Avg <= {below_line:.1f}, -1.8 SD)")
-    ax.axhline(alert_line, color=CORAL, linestyle="--", linewidth=1.5, label=f"Bottleneck Alert Line (14-Day Avg <= {alert_line:.1f}, -3.0 SD)")
     ax.plot(s["date"], s["transits_14d"], color=BLUE, linewidth=2.0, label="14-Day Average Ships per Day")
+    ax.axhline(normal_mean, color=SLATE, linestyle=":", linewidth=1.3, label=f"Normal Baseline Average ({normal_mean:.1f} ships/day)")
+    ax.axhline(below_line, color=AMBER, linestyle="--", linewidth=1.4, label=f"Below Average Line ({below_line:.1f} ships/day)")
+    ax.axhline(alert_line, color=CORAL, linestyle="--", linewidth=1.5, label=f"Bottleneck Alert Line ({alert_line:.1f} ships/day)")
 
     ax.fill_between(
         s["date"],
