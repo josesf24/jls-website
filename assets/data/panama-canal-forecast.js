@@ -1,6 +1,6 @@
 // Auto-generated live forecast fallback for local file:// previews
 window.PANAMA_FORECAST_DATA = {
-  "updated_at_utc": "2026-12-09 02:36 UTC",
+  "updated_at_utc": "2026-12-09 22:09 UTC",
   "sources": {
     "transits": "IMF PortWatch (chokepoint2, Satellite AIS)",
     "weather": "Open-Meteo Archive & Forecast (Gatun Lake 9.15N, 79.92W)"
@@ -950,7 +950,7 @@ window.PANAMA_FORECAST_DATA = {
       "p10_low": 23.4,
       "p90_high": 31.7,
       "forecast_rain_mm": 2.6,
-      "forecast_temp_c": 27.1
+      "forecast_temp_c": 27.2
     },
     {
       "date": "2026-12-09",
@@ -958,17 +958,17 @@ window.PANAMA_FORECAST_DATA = {
       "predicted_ships": 27.7,
       "p10_low": 23.5,
       "p90_high": 31.9,
-      "forecast_rain_mm": 0.7,
-      "forecast_temp_c": 27.5
+      "forecast_rain_mm": 3.7,
+      "forecast_temp_c": 27.4
     },
     {
       "date": "2026-12-10",
       "horizon_day": 4,
       "predicted_ships": 27.8,
-      "p10_low": 23.6,
+      "p10_low": 23.7,
       "p90_high": 32.0,
-      "forecast_rain_mm": 3.7,
-      "forecast_temp_c": 26.5
+      "forecast_rain_mm": 3.3,
+      "forecast_temp_c": 26.3
     },
     {
       "date": "2026-12-11",
@@ -976,8 +976,8 @@ window.PANAMA_FORECAST_DATA = {
       "predicted_ships": 27.7,
       "p10_low": 23.5,
       "p90_high": 31.8,
-      "forecast_rain_mm": 3.7,
-      "forecast_temp_c": 26.0
+      "forecast_rain_mm": 2.1,
+      "forecast_temp_c": 26.2
     },
     {
       "date": "2026-12-12",
@@ -985,8 +985,8 @@ window.PANAMA_FORECAST_DATA = {
       "predicted_ships": 27.7,
       "p10_low": 23.6,
       "p90_high": 31.9,
-      "forecast_rain_mm": 1.7,
-      "forecast_temp_c": 26.5
+      "forecast_rain_mm": 1.9,
+      "forecast_temp_c": 26.3
     },
     {
       "date": "2026-12-13",
@@ -994,8 +994,8 @@ window.PANAMA_FORECAST_DATA = {
       "predicted_ships": 27.9,
       "p10_low": 23.7,
       "p90_high": 32.0,
-      "forecast_rain_mm": 1.5,
-      "forecast_temp_c": 27.7
+      "forecast_rain_mm": 3.1,
+      "forecast_temp_c": 27.2
     },
     {
       "date": "2026-12-14",
@@ -1003,8 +1003,8 @@ window.PANAMA_FORECAST_DATA = {
       "predicted_ships": 27.6,
       "p10_low": 23.4,
       "p90_high": 31.7,
-      "forecast_rain_mm": 1.9,
-      "forecast_temp_c": 27.8
+      "forecast_rain_mm": 2.9,
+      "forecast_temp_c": 27.5
     },
     {
       "date": "2026-12-15",
@@ -1012,7 +1012,7 @@ window.PANAMA_FORECAST_DATA = {
       "predicted_ships": 27.6,
       "p10_low": 23.5,
       "p90_high": 31.8,
-      "forecast_rain_mm": 0.8,
+      "forecast_rain_mm": 2.2,
       "forecast_temp_c": 27.7
     },
     {
@@ -1021,16 +1021,16 @@ window.PANAMA_FORECAST_DATA = {
       "predicted_ships": 27.7,
       "p10_low": 23.5,
       "p90_high": 31.8,
-      "forecast_rain_mm": 2.6,
-      "forecast_temp_c": 27.5
+      "forecast_rain_mm": 0.2,
+      "forecast_temp_c": 27.7
     },
     {
       "date": "2026-12-17",
       "horizon_day": 11,
-      "predicted_ships": 27.7,
+      "predicted_ships": 27.8,
       "p10_low": 23.6,
       "p90_high": 31.9,
-      "forecast_rain_mm": 1.0,
+      "forecast_rain_mm": 0.0,
       "forecast_temp_c": 27.3
     },
     {
@@ -1039,8 +1039,8 @@ window.PANAMA_FORECAST_DATA = {
       "predicted_ships": 27.8,
       "p10_low": 23.7,
       "p90_high": 32.0,
-      "forecast_rain_mm": 3.0,
-      "forecast_temp_c": 27.3
+      "forecast_rain_mm": 0.4,
+      "forecast_temp_c": 27.2
     },
     {
       "date": "2026-12-19",
@@ -1048,17 +1048,17 @@ window.PANAMA_FORECAST_DATA = {
       "predicted_ships": 28.0,
       "p10_low": 23.8,
       "p90_high": 32.1,
-      "forecast_rain_mm": 0.0,
-      "forecast_temp_c": 27.2
+      "forecast_rain_mm": 0.8,
+      "forecast_temp_c": 27.0
     },
     {
       "date": "2026-12-20",
       "horizon_day": 14,
       "predicted_ships": 28.1,
-      "p10_low": 23.9,
+      "p10_low": 24.0,
       "p90_high": 32.3,
       "forecast_rain_mm": 0.0,
-      "forecast_temp_c": 27.0
+      "forecast_temp_c": 27.2
     }
   ]
 };
