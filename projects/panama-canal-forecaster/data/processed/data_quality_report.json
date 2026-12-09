@@ -1,8 +1,8 @@
 {
   "historical_start": "2019-01-01",
-  "historical_end": "2026-11-29",
-  "weather_forecast_end": "2026-12-16",
-  "observed_days": 2890,
+  "historical_end": "2026-12-06",
+  "weather_forecast_end": "2026-12-21",
+  "observed_days": 2897,
   "missing_transit_days_imputed": 0,
   "cargo_identity_mismatches": 0,
   "total_identity_mismatches": 0,
@@ -19,17 +19,17 @@
     "2020-02-02",
     "2026-07-13"
   ],
-  "roro_days_with_zero_capacity_recorded": 333,
-  "roro_total_active_days": 2581,
+  "roro_days_with_zero_capacity_recorded": 334,
+  "roro_total_active_days": 2588,
   "raw_n_total_summary": {
-    "mean": 31.06,
+    "mean": 31.05,
     "std": 5.32,
     "min": 15,
     "median": 31.0,
     "max": 126
   },
   "clean_n_total_summary": {
-    "mean": 30.89,
+    "mean": 30.88,
     "std": 4.15,
     "min": 15.0,
     "median": 31.0,

@@ -333,7 +333,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
   const t = isEs
     ? {
         eyebrow: "PIPELINE AUTOMATIZADO EN VIVO · GITHUB ACTIONS",
-        title: "Pronóstico del Canal de Panamá (14 Días) y Monitor de Estrés",
+        title: "Pronóstico del Canal de Panamá (14 Días) y Monitor de Tráfico",
         latestData: "Último dato PortWatch",
         updated: "Actualizado",
         kpiLatest: "Último día observado",
@@ -342,18 +342,19 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         kpiRain: "Lluvia Gatún (30d)",
         kpiStatus: "Estado del Canal",
         shipsUnit: "barcos/día",
-        rangePrefix: "Banda 80%",
+        rangePrefix: "Rango esperado",
         toWord: "a",
-        stressIdx: "Índice de estrés",
+        rain9mPrefix: "Lluvia 9m",
+        vsNormalPrefix: "vs. normal",
         rainToggle: "Mostrar lluvia diaria en Gatún (mm)",
         actualLabel: "Tránsitos diarios (real)",
         rollLabel: "Tendencia 7 días",
-        fcLabel: "Pronóstico ML (14d)",
-        p90Label: "Rango esperado 80% (P10 a P90)",
-        p10Label: "Banda inferior 80% (P10)",
+        fcLabel: "Pronóstico Linear Regression (14d)",
+        p90Label: "Rango esperado (+/- 1.5 SD)",
+        p10Label: "Límite inferior del rango",
         rainLabel: "Lluvia Lago Gatún (mm)",
-        footerPrefix: "CV Walk-Forward MAE",
-        coverage: "Cobertura banda 80%",
+        footerPrefix: "MAE Prueba (2024 a 2026)",
+        coverage: "Acierto del rango",
         sources: "Fuentes: IMF PortWatch y Open-Meteo",
         statusMap: {
           Normal: "Normal",
@@ -366,7 +367,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
       }
     : {
         eyebrow: "LIVE AUTOMATED PIPELINE · GITHUB ACTIONS",
-        title: "Panama Canal 14-Day Forecast & Bottleneck Monitor",
+        title: "Panama Canal 14-Day Forecast & Traffic Monitor",
         latestData: "Latest PortWatch data",
         updated: "Refreshed",
         kpiLatest: "Latest Daily Transits",
@@ -375,18 +376,19 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         kpiRain: "Gatun Rain (30d)",
         kpiStatus: "Canal Status",
         shipsUnit: "ships/day",
-        rangePrefix: "80% band",
+        rangePrefix: "Expected range",
         toWord: "to",
-        stressIdx: "Stress index",
+        rain9mPrefix: "9-month rain",
+        vsNormalPrefix: "vs. normal",
         rainToggle: "Show Gatun daily rainfall (mm)",
         actualLabel: "Actual Daily Transits",
         rollLabel: "7-Day Rolling Trend",
-        fcLabel: "ML 14-Day Forecast",
-        p90Label: "80% Expected Range (P10 to P90)",
-        p10Label: "80% Lower Band (P10)",
+        fcLabel: "Linear Regression 14-Day Forecast",
+        p90Label: "Expected Range (+/- 1.5 SD)",
+        p10Label: "Lower Range Band",
         rainLabel: "Gatun Lake Rain (mm)",
-        footerPrefix: "Walk-Forward CV MAE",
-        coverage: "80% PI Coverage",
+        footerPrefix: "Test MAE (2024 to 2026)",
+        coverage: "Range Hit Rate",
         sources: "Sources: IMF PortWatch & Open-Meteo",
         statusMap: {
           Normal: "Normal",
@@ -447,14 +449,14 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
           <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpiRain}</div>
           <div class="mt-1.5 text-xl font-extrabold text-blue-600">${k.gatun_rain_30d_mm} <span class="text-xs font-normal text-slate-500">mm</span></div>
-          <div class="text-[11px] text-slate-500">270d bal: ${k.gatun_water_bal_270d_mm > 0 ? "+" : ""}${Math.round(k.gatun_water_bal_270d_mm)} mm</div>
+          <div class="text-[11px] text-slate-500">${t.rain9mPrefix}: ${Math.round(k.gatun_rain_270d_mm ?? k.gatun_water_bal_270d_mm ?? 0).toLocaleString()} mm</div>
         </div>
         <div class="col-span-2 lg:col-span-1 rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex flex-col justify-between">
           <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${t.kpiStatus}</div>
           <div class="mt-1.5">
             <span class="inline-block font-mono text-xs font-semibold px-2.5 py-1 rounded-full border ${statusClasses}">${statusText}</span>
           </div>
-          <div class="mt-1 text-[11px] text-slate-500">${t.stressIdx}: ${k.stress_index}/100</div>
+          <div class="mt-1 text-[11px] text-slate-500">${k.pct_vs_normal !== undefined ? `${k.pct_vs_normal > 0 ? "+" : ""}${k.pct_vs_normal}% ${t.vsNormalPrefix} (z = ${k.traffic_zscore})` : `z = ${k.traffic_zscore}`}</div>
         </div>
       </div>
 
@@ -470,7 +472,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
       </div>
 
       <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500">
-        <span>${m.model_name ? `<strong class="text-slate-800">${m.model_name}</strong> · ` : ""}${t.footerPrefix}: <strong class="text-slate-900">${m.oof_daily_mae}</strong> ${t.shipsUnit} · ${t.coverage}: <strong class="text-teal-700">${m.pi80_empirical_coverage_pct}%</strong></span>
+        <span>${m.model_name ? `<strong class="text-slate-800">${m.model_name}</strong> · ` : ""}${t.footerPrefix}: <strong class="text-slate-900">${m.test_daily_mae ?? m.oof_daily_mae}</strong> ${t.shipsUnit} · ${t.coverage}: <strong class="text-teal-700">${m.band_hit_rate_pct ?? m.pi80_empirical_coverage_pct}%</strong></span>
         <span>${t.sources}</span>
       </div>
     `;

@@ -1,0 +1,8 @@
+feature,linear_coefficient
+ships_yesterday,0.08142
+avg_ships_7d,0.65425
+avg_ships_30d,0.19415
+rain_30d_mm,0.00074
+rain_270d_mm,0.0002
+day_of_week,-0.00777
+is_dry_season,0.07371

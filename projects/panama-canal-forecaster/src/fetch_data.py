@@ -72,7 +72,7 @@ def fetch_portwatch_panama(timeout: int = 30) -> pd.DataFrame:
     return df
 
 
-def fetch_open_meteo_gatun(start_date: str = "2019-01-01", timeout: int = 30) -> pd.DataFrame:
+def fetch_open_meteo_gatun(start_date: str = "2019-01-01", timeout: int = 60) -> pd.DataFrame:
     """
     Pull full historical daily weather for Gatun Lake plus recent days and
     a 14-day forecast (Open-Meteo supports up to 16 forecast days).
@@ -92,8 +92,15 @@ def fetch_open_meteo_gatun(start_date: str = "2019-01-01", timeout: int = 30) ->
         ),
         "timezone": TIMEZONE,
     }
-    resp_arch = requests.get(OPEN_METEO_ARCHIVE_URL, params=archive_params, timeout=timeout)
-    resp_arch.raise_for_status()
+    resp_arch = None
+    for attempt in range(2):
+        try:
+            resp_arch = requests.get(OPEN_METEO_ARCHIVE_URL, params=archive_params, timeout=timeout)
+            resp_arch.raise_for_status()
+            break
+        except requests.RequestException:
+            if attempt == 1:
+                raise
     arch_daily = resp_arch.json()["daily"]
     df_arch = pd.DataFrame(arch_daily).rename(columns={"time": "date"})
     df_arch["weather_source"] = "archive"

@@ -1,14 +1,14 @@
 # Panama Canal Transit & Bottleneck Forecaster
 
-An automated, zero-API-key Data Science pipeline that forecasts daily ship transits through the **Panama Canal** and detects drought-driven bottlenecks using live satellite ship tracking (**IMF PortWatch**) and **Gatun Lake** watershed hydrology (**Open-Meteo**).
+An automated, zero-API-key Data Science pipeline that forecasts daily ship transits through the **Panama Canal** and monitors drought-driven bottlenecks using live satellite ship tracking (**IMF PortWatch**) and **Gatun Lake** rainfall (**Open-Meteo**).
 
 ## Pipeline Architecture
 
 1. **`src/fetch_data.py`**: Pulls full daily Panama Canal ship counts and carrying capacity (DWT) from the IMF PortWatch ArcGIS REST API (`chokepoint2`, 2019 to present) plus historical and 14-day forecasted Gatun Lake weather (`9.15N, 79.92W`) from Open-Meteo.
 2. **`src/clean_data.py`**: Enforces a continuous daily calendar, verifies accounting identities (`n_cargo + n_tanker == n_total`), and flags AIS satellite batch-reprocessing glitches (`> 48` ships/day).
-3. **`src/features.py`**: Engineers 30 leakage-free features (`shift >= 1`) covering lag/rolling traffic signals, cyclical calendar features, Panama wet/dry seasonality, and multi-month Gatun watershed hydrology (`precipitation - ET0` net water balance over 90, 180, and 270 days).
-4. **`src/train_evaluate.py`**: Runs 5-fold expanding-window walk-forward time-series cross-validation (2022 to 2026) comparing 5 classic models (`Baseline: 7-Day Moving Avg`, `Decision Tree`, `Random Forest`, `Linear Regression`, and `Ridge Regression`), selects **Ridge Regression** as the production model, builds transparent 80% error bands from the 10th and 90th percentiles of Ridge residuals, and runs an Isolation Forest + Z-Score bottleneck stress detector (Normal `< 45`, Below Average `45 to 69`, Bottleneck Alert `70+`).
-5. **`src/generate_outputs.py`**: Saves clean white-background figures to `assets/images/projects/panama-canal/` and exports `assets/data/panama-canal-forecast.json` (plus `panama-canal-forecast.js` for local preview) for the live portfolio chart.
+3. **`src/features.py`**: Builds 7 simple, leak-free features (`ships_yesterday`, `avg_ships_7d`, `avg_ships_30d`, `rain_30d_mm`, `rain_270d_mm`, `day_of_week`, `is_dry_season`) using only past ship counts, Gatun Lake rainfall, and the calendar.
+4. **`src/train_evaluate.py`**: Splits data chronologically (`Train: 2019 to 2023`, `Test: 2024 to present`), compares 4 classic models (`Baseline: 7-Day Moving Avg`, `Decision Tree`, `Random Forest`, and `Linear Regression`), selects **Linear Regression** as the production model, draws a transparent `+/- 1.5 SD` expected error band, and monitors bottlenecks using the 14-day traffic Z-score against the healthy 2019 to 2022 baseline (`Normal > 28.1`, `Below Average 25.4 to 28.1`, `Bottleneck Alert <= 25.4` ships/day).
+5. **`src/generate_outputs.py`**: Saves clean white-background charts to `assets/images/projects/panama-canal/` and exports `assets/data/panama-canal-forecast.json` (plus `panama-canal-forecast.js` for local preview) for the live portfolio dashboard.
 
 ## Quickstart
 
