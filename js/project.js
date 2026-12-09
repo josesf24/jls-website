@@ -55,8 +55,19 @@ function renderProjectLocale(lang) {
 
   renderProjectHeader(project, data.ui);
   renderTopLiveWidget(project, lang);
+
+  const levelKeys = project.levels ? Object.keys(project.levels) : [];
+  const isSingleLevel = levelKeys.length <= 1;
+  const levelSectionEl = document.getElementById("level-switcher-section");
+  if (levelSectionEl) {
+    levelSectionEl.classList.toggle("hidden", isSingleLevel);
+  }
+  if (!project.levels || !project.levels[currentLevel]) {
+    currentLevel = levelKeys[0] || "level1";
+  }
+
   setActiveTab(currentLevel);
-  renderArticle(project, currentLevel);
+  renderArticle(project, currentLevel, isSingleLevel);
   renderOtherProjects(data.projects, project.id);
 }
 
@@ -133,7 +144,7 @@ function setActiveTab(levelKey) {
   });
 }
 
-function renderArticle(project, levelKey) {
+function renderArticle(project, levelKey, isSingleLevel = false) {
   const levelData = project.levels && project.levels[levelKey];
   if (!levelData) return;
 
@@ -147,7 +158,10 @@ function renderArticle(project, levelKey) {
 
   if (noteEl) {
     noteEl.innerHTML = `
-      <span class="font-mono text-xs uppercase tracking-wider text-teal-300">${levelData.audience}</span>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-mono text-xs uppercase tracking-wider text-teal-300">${levelData.audience}</span>
+        ${isSingleLevel && levelData.readTime ? `<span class="font-mono text-xs text-zinc-400">${levelData.readTime}</span>` : ""}
+      </div>
       <p class="mt-2 text-base text-zinc-200 leading-relaxed">${levelData.intro}</p>
     `;
   }
@@ -340,11 +354,12 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         kpi7d: "Promedio 7 días",
         kpiForecast: "Pronóstico 14 días",
         kpiRain: "Lluvia Gatún (30d)",
-        kpiStatus: "Estado del Canal",
+        kpiStatus: "Estado del Canal (Prom. 14d)",
         shipsUnit: "barcos/día",
         rangePrefix: "Rango esperado",
         toWord: "a",
         rain9mPrefix: "Lluvia 9m",
+        statusAvgPrefix: "Prom. 14d",
         vsNormalPrefix: "vs. normal",
         rainToggle: "Mostrar lluvia diaria en Gatún (mm)",
         actualLabel: "Tránsitos diarios (real)",
@@ -355,7 +370,8 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         rainLabel: "Lluvia Lago Gatún (mm)",
         footerPrefix: "MAE Prueba (2024 a 2026)",
         coverage: "Acierto del rango",
-        sources: "Fuentes: IMF PortWatch y Open-Meteo",
+        sourcesHtml:
+          'Fuentes: <a href="https://portwatch.imf.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-700">IMF PortWatch</a> y <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-700">Open-Meteo</a>',
         statusMap: {
           Normal: "Normal",
           "Below Average": "Bajo el promedio",
@@ -374,11 +390,12 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         kpi7d: "7-Day Rolling Avg",
         kpiForecast: "14-Day ML Forecast",
         kpiRain: "Gatun Rain (30d)",
-        kpiStatus: "Canal Status",
+        kpiStatus: "Canal Status (14d Avg)",
         shipsUnit: "ships/day",
         rangePrefix: "Expected range",
         toWord: "to",
         rain9mPrefix: "9-month rain",
+        statusAvgPrefix: "14d avg",
         vsNormalPrefix: "vs. normal",
         rainToggle: "Show Gatun daily rainfall (mm)",
         actualLabel: "Actual Daily Transits",
@@ -389,7 +406,8 @@ async function renderPanamaCanalLiveWidget(container, lang) {
         rainLabel: "Gatun Lake Rain (mm)",
         footerPrefix: "Test MAE (2024 to 2026)",
         coverage: "Range Hit Rate",
-        sources: "Sources: IMF PortWatch & Open-Meteo",
+        sourcesHtml:
+          'Sources: <a href="https://portwatch.imf.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-700">IMF PortWatch</a> &amp; <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-700">Open-Meteo</a>',
         statusMap: {
           Normal: "Normal",
           "Below Average": "Below Average",
@@ -456,7 +474,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
           <div class="mt-1.5">
             <span class="inline-block font-mono text-xs font-semibold px-2.5 py-1 rounded-full border ${statusClasses}">${statusText}</span>
           </div>
-          <div class="mt-1 text-[11px] text-slate-500">${k.pct_vs_normal !== undefined ? `${k.pct_vs_normal > 0 ? "+" : ""}${k.pct_vs_normal}% ${t.vsNormalPrefix} (z = ${k.traffic_zscore})` : `z = ${k.traffic_zscore}`}</div>
+          <div class="mt-1 text-[11px] text-slate-500">${k.pct_vs_normal !== undefined ? `${t.statusAvgPrefix}: ${k.pct_vs_normal > 0 ? "+" : ""}${k.pct_vs_normal}% ${t.vsNormalPrefix} (z = ${k.traffic_zscore})` : `z = ${k.traffic_zscore}`}</div>
         </div>
       </div>
 
@@ -473,7 +491,7 @@ async function renderPanamaCanalLiveWidget(container, lang) {
 
       <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500">
         <span>${m.model_name ? `<strong class="text-slate-800">${m.model_name}</strong> · ` : ""}${t.footerPrefix}: <strong class="text-slate-900">${m.test_daily_mae ?? m.oof_daily_mae}</strong> ${t.shipsUnit} · ${t.coverage}: <strong class="text-teal-700">${m.band_hit_rate_pct ?? m.pi80_empirical_coverage_pct}%</strong></span>
-        <span>${t.sources}</span>
+        <span>${t.sourcesHtml}</span>
       </div>
     `;
 

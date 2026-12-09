@@ -1,6 +1,6 @@
 // Auto-generated live forecast fallback for local file:// previews
 window.PANAMA_FORECAST_DATA = {
-  "updated_at_utc": "2026-12-09 00:44 UTC",
+  "updated_at_utc": "2026-12-09 01:41 UTC",
   "sources": {
     "transits": "IMF PortWatch (chokepoint2, Satellite AIS)",
     "weather": "Open-Meteo Archive & Forecast (Gatun Lake 9.15N, 79.92W)"

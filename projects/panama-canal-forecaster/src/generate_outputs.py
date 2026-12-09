@@ -431,9 +431,9 @@ def plot_simple_bottleneck_monitor(df_stress: pd.DataFrame, metrics_summary: dic
     alert_line = bm["bottleneck_alert_threshold_ships"]
     alert_rate = bm["drought_crisis_window_alert_rate_pct"]
 
-    ax.axhline(normal_mean, color=SLATE, linestyle=":", linewidth=1.3, label=f"Normal Baseline Average ({normal_mean:.1f} ships/day)")
-    ax.axhline(below_line, color=AMBER, linestyle="--", linewidth=1.4, label=f"Below Average Line ({below_line:.1f} ships/day, -1.8 SD)")
-    ax.axhline(alert_line, color=CORAL, linestyle="--", linewidth=1.5, label=f"Bottleneck Alert Line ({alert_line:.1f} ships/day, -3.0 SD)")
+    ax.axhline(normal_mean, color=SLATE, linestyle=":", linewidth=1.3, label=f"Normal Baseline (14-Day Avg: {normal_mean:.1f} ships/day)")
+    ax.axhline(below_line, color=AMBER, linestyle="--", linewidth=1.4, label=f"Below Average Line (14-Day Avg <= {below_line:.1f}, -1.8 SD)")
+    ax.axhline(alert_line, color=CORAL, linestyle="--", linewidth=1.5, label=f"Bottleneck Alert Line (14-Day Avg <= {alert_line:.1f}, -3.0 SD)")
     ax.plot(s["date"], s["transits_14d"], color=BLUE, linewidth=2.0, label="14-Day Average Ships per Day")
 
     ax.fill_between(

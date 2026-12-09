@@ -183,7 +183,7 @@ window.PORTFOLIO_DATA = {
         levels: {
           level1: {
             audience: "Level 1: No Tech Needed",
-            readTime: "4 min read",
+            readTime: "5 min read",
             intro:
               "Everything you need to understand this project from start to finish in simple, clear English. No technical background is required.",
             blocks: [
@@ -221,13 +221,13 @@ window.PORTFOLIO_DATA = {
                   {
                     station: "Station 3",
                     title: "Forecast & Alerts",
-                    desc: "14-day ship forecast, expected range, and traffic alert status",
+                    desc: "14-day ship forecast, expected range, and 14-day average alert status",
                     tech: "train_evaluate.py",
                     accent: "teal",
                   },
                   {
                     station: "Station 4",
-                    title: "Auto Schedule",
+                    title: "Automated Schedule",
                     desc: "Runs on its own every Wed and Sun for $0/month",
                     tech: "GitHub Actions",
                     accent: "amber",
@@ -249,7 +249,20 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "All the numbers in this project come from two free public data sources: satellite ship counts from the International Monetary Fund (IMF PortWatch) and daily weather over Gatun Lake (Open-Meteo). Everything is organized in one GitHub folder so anyone can inspect the scripts and repeat the exact same steps. You can explore the full code using the GitHub button at the top of this page.",
+                text: 'All the numbers in this project come from two free public data sources: satellite ship counts from the International Monetary Fund (<a href="https://portwatch.imf.org/" target="_blank" rel="noopener noreferrer">IMF PortWatch</a>) and daily weather over Gatun Lake (<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>). Everything is organized cleanly inside one GitHub folder so anyone can follow each step from raw data to the live web chart:',
+              },
+              {
+                type: "table",
+                title: "GitHub Repository File Structure (projects/panama-canal-forecaster/)",
+                headers: ["File or Folder", "What It Does"],
+                rows: [
+                  ["<code>.github/workflows/update-panama-canal.yml</code>", "Automatic GitHub Actions schedule that runs the full process every Wednesday and Sunday."],
+                  ["<code>src/fetch_data.py</code>", "Downloads live daily ship counts from IMF PortWatch and Gatun Lake rain from Open-Meteo."],
+                  ["<code>src/clean_data.py</code>", "Aligns both datasets by date, checks ship totals, and cleans the 9 impossible satellite error days."],
+                  ["<code>src/features.py</code>", "Prepares 7 simple past-only inputs (recent ship averages, Gatun Lake rainfall, and calendar)."],
+                  ["<code>src/train_evaluate.py</code>", "Trains on 2019 to 2023, tests on 2024 to 2026, calculates 14-day average alerts, and predicts the next 14 days."],
+                  ["<code>src/generate_outputs.py</code> &amp; <code>run_pipeline.py</code>", "Creates all 6 white-background charts, exports the live JSON file, and runs all steps in one command."],
+                ],
               },
               {
                 type: "heading",
@@ -316,14 +329,14 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "Alongside the forecast, a simple alert rule compares the 14-day traffic average against normal healthy years (~32 ships per day). Whenever traffic falls far below normal (under 25.4 ships per day), it triggers a Bottleneck Alert. Without anyone entering drought dates manually, it caught 92% of the 2023 to 2024 crisis with zero false red alerts in 2025 and 2026.",
+                text: "Alongside the forecast, a simple alert rule compares the 14-day average of ship crossings (not a single slow day) against healthy pre-drought years (~32.1 ships per day). When the 14-day average drops to 28.1 ships/day or less, the Canal is marked Below Average; when it drops to 25.4 ships/day or less, it triggers a Bottleneck Alert. Without anyone entering drought dates manually, this rule caught 92% of the 2023 to 2024 crisis with zero false red alerts in 2025 and 2026.",
               },
               {
                 type: "figure",
                 imagePath:
                   "assets/images/projects/panama-canal/04_bottleneck_detector.png",
                 caption:
-                  "Figure 6: The 14-day average ship crossings from 2019 to 2026 compared against normal traffic (~32 ships/day), clearly flagging the 2023 to 2024 drought crisis in red.",
+                  "Figure 6: 14-day average ship crossings from 2019 to 2026 compared against normal traffic (32.1 ships/day). Alerts trigger only on the 14-day average (Below Average <= 28.1 in orange, Bottleneck Alert <= 25.4 in red).",
               },
               {
                 type: "heading",
@@ -340,410 +353,11 @@ window.PORTFOLIO_DATA = {
               {
                 type: "bullets",
                 items: [
-                  "Connected two free public live feeds (satellite ship tracking and Gatun Lake weather) covering 2019 to 2026.",
-                  "Audited 2,897 days of records and cleaned 9 impossible satellite error spikes before modeling.",
+                  "Connected two free public live feeds (IMF PortWatch satellite ship tracking and Open-Meteo Gatun Lake weather) covering 2019 to 2026.",
+                  "Organized the full Python workflow in GitHub and audited 2,897 days of records, cleaning 9 impossible satellite error spikes before modeling.",
                   "Showed how 9-month rainfall drives Canal traffic and how priority slots protected container ships (-11%) while grain and dry bulk fell 72%.",
-                  "Trained and tested simple models on unseen 2024 to 2026 data, choosing Linear Regression (2.41 ships/day average error, 82.1% range hit rate) plus a basic-statistics alert monitor (92% crisis detection with zero false red alerts in 2025 to 2026).",
+                  "Trained and tested simple models on unseen 2024 to 2026 data, choosing Linear Regression (2.41 ships/day average error, 82.1% range hit rate) plus a 14-day average alert monitor (92% crisis detection with zero false red alerts in 2025 to 2026).",
                   "Automated the full workflow on GitHub so the live chart updates twice a week at zero hosting cost. All Python scripts are open in the GitHub repository.",
-                ],
-              },
-            ],
-          },
-          level2: {
-            audience: "Level 2: General Tech",
-            readTime: "6 min read",
-            intro:
-              "The exact same 7 steps with more technical context on APIs, folder architecture, data cleaning checks, modeling workflow, and GitHub Actions automation. All source code is available on GitHub.",
-            blocks: [
-              {
-                type: "heading",
-                text: "1. The Problem and Live Overview",
-              },
-              {
-                type: "paragraph",
-                text: "Because every Panama Canal crossing depends on fresh water from Gatun Lake, dry seasons directly limit daily ship volume. This project runs a clean, automated Python pipeline that downloads live satellite ship counts and rainfall, checks data quality, forecasts 14 days ahead with an expected range, checks whether traffic is unusually low, and sends the updated results directly to this web page.",
-              },
-              {
-                type: "callout",
-                title: "Why This Architecture Works Well",
-                text: "The Python pipeline lives inside the same GitHub Pages repository as this website. That removes paid backend servers and cross-origin errors: GitHub Actions runs Python on a schedule, writes one small JSON file and updated charts into the assets folder, and the browser reads them directly.",
-              },
-              {
-                type: "pipelineDiagram",
-                title: "System Architecture: 5 Automated Stages",
-                steps: [
-                  {
-                    station: "Stage 1",
-                    title: "REST API Ingestion",
-                    desc: "Paginated ArcGIS REST (PortWatch) + Open-Meteo archive and 14d forecast",
-                    tech: "src/fetch_data.py",
-                    accent: "teal",
-                  },
-                  {
-                    station: "Stage 2",
-                    title: "Audit & Features",
-                    desc: "Calendar checks, AIS error filter, and 7 simple past-only features",
-                    tech: "clean + features.py",
-                    accent: "blue",
-                  },
-                  {
-                    station: "Stage 3",
-                    title: "ML & Alert Check",
-                    desc: "Train/Test split, Linear Regression forecast, +/- 1.5 SD band, and Z-score alerts",
-                    tech: "train_evaluate.py",
-                    accent: "teal",
-                  },
-                  {
-                    station: "Stage 4",
-                    title: "Scheduled CI Job",
-                    desc: "Runs every Wed & Sun at 07:00 UTC and commits fresh files",
-                    tech: "GitHub Actions",
-                    accent: "amber",
-                  },
-                  {
-                    station: "Stage 5",
-                    title: "Static Frontend",
-                    desc: "Chart.js reads panama-canal-forecast.json for live KPIs and plots",
-                    tech: "project.js + data.js",
-                    accent: "teal",
-                  },
-                ],
-                caption:
-                  "Every stage is modular and runs in one command via src/run_pipeline.py, feeding the live chart at the top of this page.",
-              },
-              {
-                type: "heading",
-                text: "2. Data Collection and Project Structure",
-              },
-              {
-                type: "paragraph",
-                text: "Both APIs are public REST endpoints that need no API keys. In src/fetch_data.py (available on GitHub), IMF PortWatch limits how many rows return per request, so the script uses pagination in blocks of 2,000 rows until all 2,897 daily records from January 2019 onward are saved. Open-Meteo is queried for Gatun Lake (9.15N, 79.92W) across both the historical archive and the live 14-day weather forecast.",
-              },
-              {
-                type: "table",
-                title: "GitHub Repository File Structure (projects/panama-canal-forecaster/)",
-                headers: ["File or Folder", "Role in the Pipeline"],
-                rows: [
-                  ["<code>.github/workflows/update-panama-canal.yml</code>", "GitHub Actions schedule running twice a week (Wed and Sun at 07:00 UTC)."],
-                  ["<code>src/fetch_data.py</code>", "Paginated downloads from IMF PortWatch (chokepoint2) and Open-Meteo weather APIs."],
-                  ["<code>src/clean_data.py</code>", "Merges dates, verifies ship totals, and flags 9 impossible AIS error spikes."],
-                  ["<code>src/features.py</code>", "Builds 7 simple past-only inputs (recent ship averages, Gatun rain, and calendar)."],
-                  ["<code>src/train_evaluate.py</code>", "Runs chronological Train/Test comparison, +/- 1.5 SD range, Z-score alerts, and 14-day forecasts."],
-                  ["<code>src/generate_outputs.py</code> &amp; <code>run_pipeline.py</code>", "Creates all 6 white-background charts and exports assets/data/panama-canal-forecast.json."],
-                ],
-              },
-              {
-                type: "heading",
-                text: "3. Data Cleaning and Quality Checks",
-              },
-              {
-                type: "paragraph",
-                text: "Instead of trusting live API responses blindly, src/clean_data.py runs automated validation rules and writes a JSON quality report on every run:",
-              },
-              {
-                type: "bullets",
-                items: [
-                  "AIS satellite error filter: 9 out of 2,897 days (8 days in Jan to Feb 2020 plus July 13, 2026) reported 65 to 126 ships/day, above the Canal's physical lock limit (real max: 43 ships/day). Flagging them and smoothing a clean column reduced daily standard deviation from 5.32 to 4.15 while keeping the raw numbers for auditing.",
-                  "Accounting and completeness checks: 0 missing calendar days and 0 mismatches where cargo ships plus tankers equal total ships across all 2,897 rows.",
-                  "Car carrier (Ro-Ro) capacity note: 332 active days with Ro-Ro ships record 0 cargo tons because car carriers are usually counted by number of vehicles rather than weight.",
-                ],
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_03_data_glitches.png",
-                caption:
-                  "Figure 1: Automated quality check flagging the 9 physically impossible AIS satellite error spikes (over 48 ships/day) before feature creation.",
-              },
-              {
-                type: "heading",
-                text: "4. Key Patterns Found in the Data",
-              },
-              {
-                type: "paragraph",
-                text: "Aligning cleaned ship counts with Gatun Lake's 9-month cumulative rainfall shows that long dry periods drive major traffic slowdowns months later. In 2023, 9-month rainfall fell well below the normal ~1,898 mm average, pushing daily traffic from around 32 ships/day down to 19.4 ships/day in January 2024.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
-                caption:
-                  "Figure 2: Cleaned 30-day average ship crossings (top) compared with Gatun Lake's 9-month total rainfall in mm (bottom).",
-              },
-              {
-                type: "paragraph",
-                text: "Segmenting the data by ship class also shows how auctioned priority slots shaped the crisis: container ships held steady from 7.8 to 6.9 ships/day (-11.0%), while grain and dry bulk ships dropped from 7.3 to 2.0 ships/day (-72.0%) and general cargo fell 54.7%.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_02b_vessel_counts.png",
-                caption:
-                  "Figure 3: Average daily ship counts by vessel class across pre-drought (2022), drought peak (Jan to Apr 2024), and recovery (2025 to 2026).",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
-                caption:
-                  "Figure 4: Percentage drop per ship class during the Jan to Apr 2024 drought peak compared to 2022.",
-              },
-              {
-                type: "heading",
-                text: "5. Forecasting Models and Bottleneck Alerts",
-              },
-              {
-                type: "paragraph",
-                text: "Using Scikit-learn in src/train_evaluate.py (open on GitHub), the pipeline builds 7 clear past-only features and splits the data strictly by date (Train: 2019 to 2023, Test: 2024 to 2026). Comparing 4 classic models (7-day moving average, Decision Tree, Random Forest, and Linear Regression), plain Linear Regression wins with 2.41 ships/day average error (2.6% better than the 7-day average and 3.6% better than Random Forest), while its simple +/- 3.9 ships/day error band covers 82.1% of unseen test days.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/03_model_backtest.png",
-                caption:
-                  "Figure 5: Unseen 2024 test window (Jan to Aug 2024) showing actual daily crossings, Linear Regression's 7-day forecast trend, and the +/- 3.9 ships/day expected range.",
-              },
-              {
-                type: "paragraph",
-                text: "In parallel, a simple statistical monitor compares the 14-day average of ship crossings against the healthy 2019 to 2022 mean (32.1 ships/day) and standard deviation (2.24 ships/day) using a plain Z-score. Traffic below 28.1 ships/day (-1.8 SD) is marked Below Average, and traffic below 25.4 ships/day (-3.0 SD) triggers a Bottleneck Alert. It caught 92.0% of the 2023 to 2024 drought crisis with 0 false red alerts in 2025 and 2026.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/04_bottleneck_detector.png",
-                caption:
-                  "Figure 6: 14-day average ship traffic (2019 to 2026) plotted against the Normal average (32.1), Below Average line (28.1), and Bottleneck Alert line (25.4).",
-              },
-              {
-                type: "heading",
-                text: "6. Automatic Updates on the Web",
-              },
-              {
-                type: "paragraph",
-                text: "We configured a GitHub Actions workflow (.github/workflows/update-panama-canal.yml on GitHub) to run every Wednesday and Sunday at 07:00 UTC, right after PortWatch publishes its Tuesday update. On each run, it installs the Python packages, executes src/run_pipeline.py, and commits the refreshed panama-canal-forecast.json file and charts back to GitHub Pages so js/project.js can render the live Chart.js dashboard at the top of this page.",
-              },
-              {
-                type: "heading",
-                text: "7. Summary of the Steps Completed",
-              },
-              {
-                type: "bullets",
-                items: [
-                  "Built modular Python ingestion (src/fetch_data.py) with API pagination for IMF PortWatch and Open-Meteo.",
-                  "Automated data validation (src/clean_data.py) catching 9 AIS sensor spikes and verifying 100% accounting consistency across 2,897 days.",
-                  "Turned exploratory patterns (9-month rainfall lag and vessel priority shifts) into clean white-background charts and 7 simple past-only features.",
-                  "Compared 4 classic models on a chronological Train/Test split and selected Linear Regression (2.41 MAE, 82.1% range hit rate) alongside a Z-score traffic alert monitor.",
-                  "Connected GitHub Actions to GitHub Pages and Chart.js for zero-cost automatic updates. Inspect all source scripts in the GitHub repository.",
-                ],
-              },
-            ],
-          },
-          level3: {
-            audience: "Level 3: Data Scientists",
-            readTime: "6 min read",
-            intro:
-              "The same 7-step flow zoomed into the core Data Science decisions: rainfall lag correlation, 7 leak-free features, chronological Train/Test validation across 4 classic models, standard-deviation error bands, and Z-score anomaly thresholds. Full Python scripts are linked on GitHub.",
-            blocks: [
-              {
-                type: "heading",
-                text: "1. The Problem and Live Overview",
-              },
-              {
-                type: "paragraph",
-                text: "This project intentionally focuses on clean, explainable fundamentals rather than black-box complexity: recursive 14-day daily transit forecasting with Linear Regression, transparent +/- 1.5 SD prediction bands, and a Z-score bottleneck monitor. The full production pipeline runs twice weekly via GitHub Actions and feeds the live Chart.js dashboard at the top of this page.",
-              },
-              {
-                type: "callout",
-                title: "Key Modeling Insight",
-                text: "Keeping the feature set compact (7 clear, non-redundant inputs) lets plain Linear Regression outperform tree models on unseen 2024 to 2026 data without needing regularization tricks or black-box ensembles, because linear weights handle the 2024 drought trough and recovery smoothly.",
-              },
-              {
-                type: "pipelineDiagram",
-                title: "End-to-End Modeling & Deployment Pipeline",
-                steps: [
-                  {
-                    station: "Step 1",
-                    title: "Ingest",
-                    desc: "2,897 PortWatch days + Open-Meteo archive & 14d forecast",
-                    tech: "fetch_data.py",
-                    accent: "teal",
-                  },
-                  {
-                    station: "Step 2",
-                    title: "Clean & Engineer",
-                    desc: "Filter 9 AIS artifacts; build 7 strict shift>=1 features",
-                    tech: "clean + features.py",
-                    accent: "blue",
-                  },
-                  {
-                    station: "Step 3",
-                    title: "Train, Test & Alert",
-                    desc: "Chronological split (2019 to 2023 vs. 2024 to 2026), +/- 1.5 SD band & Z-score",
-                    tech: "train_evaluate.py",
-                    accent: "teal",
-                  },
-                  {
-                    station: "Step 4",
-                    title: "Automate",
-                    desc: "Wed & Sun GitHub Actions CI run committing artifacts",
-                    tech: "update-panama-canal.yml",
-                    accent: "amber",
-                  },
-                  {
-                    station: "Step 5",
-                    title: "Serve",
-                    desc: "Static JSON + Chart.js live visualization on GitHub Pages",
-                    tech: "project.js",
-                    accent: "teal",
-                  },
-                ],
-                caption:
-                  "All modeling, validation, and export scripts are short, readable, and open for inspection in the GitHub repository via the top button.",
-              },
-              {
-                type: "heading",
-                text: "2. Data Collection and Project Structure",
-              },
-              {
-                type: "paragraph",
-                text: "We pull 2,897 continuous daily records (January 1, 2019 to present) from the IMF PortWatch ArcGIS FeatureServer (portid='chokepoint2') containing vessel counts and DWT cargo capacity across five ship classes, joined with Open-Meteo daily precipitation and temperature over Gatun Lake (9.15N, 79.92W). See src/fetch_data.py on GitHub for the exact pagination and date-alignment logic.",
-              },
-              {
-                type: "heading",
-                text: "3. Data Cleaning and Quality Checks",
-              },
-              {
-                type: "paragraph",
-                text: "In src/clean_data.py (on GitHub), auditing raw daily counts exposed 9 AIS satellite reprocessing spikes reporting 65 to 126 ships/day (8 consecutive days in Jan to Feb 2020 plus July 13, 2026), far above physical lock limits (real max: 43 ships/day). We flag these rows via is_ais_artifact, linearly interpolate n_total_clean strictly to keep rolling averages continuous, and exclude all 9 artifact rows from training and test scoring. Accounting identities (n_cargo + n_tanker == n_total) hold with 0 errors across 2,897 rows, and 332 active Ro-Ro days with 0 recorded DWT are documented transparently.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_03_data_glitches.png",
-                caption:
-                  "Figure 1: Raw PortWatch daily transits showing the 9 flagged AIS artifact spikes (>48 ships/day) excluded from training and test scoring.",
-              },
-              {
-                type: "heading",
-                text: "4. Key Patterns Found in the Data",
-              },
-              {
-                type: "paragraph",
-                text: "Simple correlation checks showed why short-term rain is a weak direct predictor: 30-day Gatun rainfall has almost zero correlation with 14-day average transits (r = +0.025). Expanding the rolling sum to 9 months (270 days) raises correlation more than 8 times to r = +0.21, matching Gatun Lake's slow multi-month storage response.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
-                caption:
-                  "Figure 2: Daily cleaned transits (top) vs. 9-month cumulative Gatun Lake rainfall (bottom), showing how the 2023 deficit preceded the Jan 2024 trough (19.4 ships/day).",
-              },
-              {
-                type: "paragraph",
-                text: "Vessel-mix analysis during Jan to Apr 2024 vs. 2022 also showed clear operational priorities: container ships dropped only 11.0% (7.8 to 6.9/day) due to paid booking slots, whereas dry bulk fell 72.0% (7.3 to 2.0/day) and general cargo fell 54.7%.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_02b_vessel_counts.png",
-                caption:
-                  "Figure 3: Mean daily transits per vessel class across pre-drought (2022), drought peak (Jan to Apr 2024), and recovery (2025 to 2026).",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
-                caption:
-                  "Figure 4: Relative contraction by vessel class during Jan to Apr 2024 vs. 2022 baseline.",
-              },
-              {
-                type: "heading",
-                text: "5. Forecasting Models and Bottleneck Alerts",
-              },
-              {
-                type: "paragraph",
-                text: "In src/features.py (available on GitHub), we kept feature engineering minimal and leak-free with 7 intuitive columns (every traffic column is shifted by 1 day so today's target is never leaked):",
-              },
-              {
-                type: "table",
-                title: "Simple Leak-Free Features (src/features.py, 7 Inputs)",
-                headers: ["Feature Group", "Columns", "Purpose"],
-                rows: [
-                  [
-                    "<strong>1. Past Ship Counts (3)</strong>",
-                    "<code>ships_yesterday</code>, <code>avg_ships_7d</code>, <code>avg_ships_30d</code>",
-                    "Yesterday's crossings plus 7-day and 30-day rolling averages (shifted by 1 day).",
-                  ],
-                  [
-                    "<strong>2. Gatun Lake Rainfall (2)</strong>",
-                    "<code>rain_30d_mm</code>, <code>rain_270d_mm</code>",
-                    "Short-term (30-day) and long-term (9-month) cumulative rainfall over Gatun Lake.",
-                  ],
-                  [
-                    "<strong>3. Calendar (2)</strong>",
-                    "<code>day_of_week</code>, <code>is_dry_season</code>",
-                    "Day of week (0 to 6) and a binary flag for Panama's dry season (January to April).",
-                  ],
-                ],
-              },
-              {
-                type: "paragraph",
-                text: "To avoid time-series leakage, we used a single chronological Train / Test split (never shuffling dates): Train on 2019 to 2023 (1,699 clean days) and Test on unseen 2024 to 2026 data (1,070 days covering the drought low and recovery). We compared 4 classic models. Random Forest improves clearly over a single Decision Tree (2.501 vs. 2.639 MAE) by averaging 100 trees, and plain Linear Regression beats all three alternatives on every metric (2.412 MAE, -2.6% vs. the 7-day average) because linear weights smoothly follow both low-traffic and recovery periods:",
-              },
-              {
-                type: "table",
-                title: "Unseen Test Set Results (Train: 2019 to 2023, Test: 2024 to 2026, 1,070 Days)",
-                headers: ["Model", "Daily MAE", "Daily RMSE", "Daily MAPE", "Weekly Avg MAE", "vs. 7-Day Avg"],
-                highlightRows: [3],
-                rows: [
-                  ["Baseline: 7-Day Moving Avg", "2.476", "3.119", "8.65%", "0.983", "Baseline"],
-                  ["Decision Tree", "2.639", "3.364", "9.49%", "1.395", "+6.6%"],
-                  ["Random Forest", "2.501", "3.169", "8.93%", "1.198", "+1.0%"],
-                  ["Linear Regression (Selected)", "2.412", "3.028", "8.53%", "0.944", "-2.6%"],
-                ],
-              },
-              {
-                type: "paragraph",
-                text: "For the expected daily range, we compute the standard deviation of Linear Regression's training errors (2.62 ships/day on 2019 to 2023) and draw a simple +/- 1.5 SD margin (+/- 3.93 ships/day) around each prediction. On the 1,070 unseen test days from 2024 to 2026, real traffic landed inside this simple band 82.1% of the time.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/03_model_backtest.png",
-                caption:
-                  "Figure 5: Unseen test window (Jan to Aug 2024) showing Linear Regression and its simple +/- 3.9 ships/day band tracking the drought low and recovery.",
-              },
-              {
-                type: "paragraph",
-                text: "For bottleneck monitoring, we replaced black-box anomaly models with basic statistics: using the healthy 2019 to 2022 baseline of 14-day average crossings (mean = 32.1 ships/day, SD = 2.24 ships/day), we compute each day's Z-score (how many standard deviations below normal). Days above 28.1 ships/day (z > -1.8) are Normal, 25.4 to 28.1 ships/day (-3.0 < z <= -1.8) are Below Average, and 25.4 ships/day or lower (z <= -3.0) trigger a Bottleneck Alert. With zero manual crisis labels, this transparent rule flagged 92.0% of Nov 2023 to May 2024 as Bottleneck Alert and produced 0 false red alerts across 2025 and 2026.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/04_bottleneck_detector.png",
-                caption:
-                  "Figure 6: 14-day average ship crossings (2019 to 2026) with transparent Z-score alert lines at 28.1 (-1.8 SD) and 25.4 (-3.0 SD) ships/day.",
-              },
-              {
-                type: "heading",
-                text: "6. Automatic Updates on the Web",
-              },
-              {
-                type: "paragraph",
-                text: "We automated the full production cycle through src/run_pipeline.py and GitHub Actions (.github/workflows/update-panama-canal.yml on GitHub). Every Wednesday and Sunday, the workflow refits Linear Regression on the complete clean history, generates a 14-day forecast using live Open-Meteo weather predictions (feeding each predicted day forward as the next day's past traffic), and commits the updated JSON and PNG files to GitHub Pages. For a future version, we also identified three clear improvements: adding official ACP Gatun Lake elevation data (ft PLD), adjusting for PortWatch's weekly Tuesday reporting lag (about 5 to 6 days), and including global freight indices for non-weather shocks like Red Sea diversions.",
-              },
-              {
-                type: "heading",
-                text: "7. Summary of the Steps Completed",
-              },
-              {
-                type: "bullets",
-                items: [
-                  "Ingested and aligned 2,897 daily PortWatch records with Open-Meteo Gatun rainfall, excluding 9 AIS glitch spikes from training and testing.",
-                  "Built 7 clear, leak-free features (past ship averages, 30-day and 9-month rain, and calendar signals), confirming 9-month rain correlates over 8x stronger than 30-day rain (r = +0.21 vs. +0.025).",
-                  "Compared 4 classic models on a chronological Train/Test split (2019 to 2023 vs. 2024 to 2026, 1,070 test days), selecting Linear Regression (2.412 MAE, -2.6% vs. 7-Day Moving Avg).",
-                  "Built a transparent +/- 1.5 SD error band (82.1% unseen hit rate) and a Z-score bottleneck monitor (92.0% crisis detection, 0 false red alerts in 2025 to 2026).",
-                  "Automated live 14-day forecasting and chart exports via GitHub Actions. All implementation scripts are short, readable, and available in the GitHub repository.",
                 ],
               },
             ],
@@ -1229,7 +843,7 @@ window.PORTFOLIO_DATA = {
         levels: {
           level1: {
             audience: "Nivel 1: Sin nivel técnico",
-            readTime: "4 min de lectura",
+            readTime: "5 min de lectura",
             intro:
               "Todo lo que necesitas saber sobre este proyecto de principio a fin, en español claro y sin conocimientos técnicos previos.",
             blocks: [
@@ -1267,13 +881,13 @@ window.PORTFOLIO_DATA = {
                   {
                     station: "Estación 3",
                     title: "Pronóstico y Alertas",
-                    desc: "Pronóstico a 14 días, rango esperado y estado de alerta del tráfico",
+                    desc: "Pronóstico a 14 días, rango esperado y alerta por promedio de 14 días",
                     tech: "train_evaluate.py",
                     accent: "teal",
                   },
                   {
                     station: "Estación 4",
-                    title: "Horario Automático",
+                    title: "Programación Automática",
                     desc: "Corre solo miércoles y domingos a $0 al mes",
                     tech: "GitHub Actions",
                     accent: "amber",
@@ -1295,7 +909,20 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "Todos los números vienen de dos fuentes públicas y gratuitas: conteo de barcos por satélite del Fondo Monetario Internacional (IMF PortWatch) y clima diario sobre el Lago Gatún (Open-Meteo). Todo el trabajo está ordenado en una sola carpeta en GitHub para que cualquiera pueda revisar los archivos. Puedes ver el código completo con el botón de GitHub arriba de esta página.",
+                text: 'Todos los números vienen de dos fuentes públicas y gratuitas: conteo de barcos por satélite del Fondo Monetario Internacional (<a href="https://portwatch.imf.org/" target="_blank" rel="noopener noreferrer">IMF PortWatch</a>) y clima diario sobre el Lago Gatún (<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>). Todo el proyecto está organizado en una sola carpeta en GitHub para que cualquiera pueda seguir cada archivo desde los datos crudos hasta el gráfico en vivo:',
+              },
+              {
+                type: "table",
+                title: "Estructura de archivos en GitHub (projects/panama-canal-forecaster/)",
+                headers: ["Archivo o carpeta", "Qué hace"],
+                rows: [
+                  ["<code>.github/workflows/update-panama-canal.yml</code>", "Programación automática en GitHub Actions que ejecuta todo el flujo cada miércoles y domingo."],
+                  ["<code>src/fetch_data.py</code>", "Descarga en vivo los conteos diarios de barcos desde IMF PortWatch y la lluvia en Gatún desde Open-Meteo."],
+                  ["<code>src/clean_data.py</code>", "Une ambas tablas por fecha, verifica sumas y limpia los 9 días con errores satelitales imposibles."],
+                  ["<code>src/features.py</code>", "Prepara 7 variables simples usando solo datos pasados (promedios de barcos, lluvia en Gatún y calendario)."],
+                  ["<code>src/train_evaluate.py</code>", "Entrena con 2019 a 2023, prueba en 2024 a 2026, calcula las alertas sobre el promedio de 14 días y pronostica los próximos 14 días."],
+                  ["<code>src/generate_outputs.py</code> y <code>run_pipeline.py</code>", "Genera los 6 gráficos con fondo blanco, exporta el JSON en vivo y corre todo el proceso en un solo comando."],
+                ],
               },
               {
                 type: "heading",
@@ -1362,14 +989,14 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "Junto al pronóstico, una regla simple compara el promedio de los últimos 14 días contra un año normal (~32 barcos diarios). Cuando el tráfico cae muy por debajo de lo normal (menos de 25.4 barcos al día), enciende la Alerta de Cuello de Botella. Sin marcar fechas a mano, detectó el 92% de la crisis 2023 a 2024 sin falsas alertas rojas en 2025 y 2026.",
+                text: "Junto al pronóstico, una regla simple compara el promedio de los últimos 14 días (y no un solo día bajo suelto) contra años normales antes de la sequía (~32.1 barcos diarios). Si el promedio de 14 días cae a 28.1 barcos/día o menos, marca Bajo el promedio; si cae a 25.4 barcos/día o menos, enciende la Alerta de Cuello de Botella. Sin marcar fechas a mano, detectó el 92% de la crisis 2023 a 2024 con cero falsas alertas rojas en 2025 y 2026.",
               },
               {
                 type: "figure",
                 imagePath:
                   "assets/images/projects/panama-canal/04_bottleneck_detector.png",
                 caption:
-                  "Figura 6 (promedio de barcos en 14 días entre 2019 y 2026 frente a un año normal): línea gris marca el promedio normal (32.1 barcos/día), línea naranja indica Bajo el promedio (28.1) y línea roja marca Alerta de Cuello de Botella (25.4).",
+                  "Figura 6 (promedio de barcos en 14 días entre 2019 y 2026 frente a un año normal): la línea gris marca el promedio normal (32.1 barcos/día) y las alertas se activan solo sobre el promedio de 14 días (Bajo el promedio <= 28.1 en naranja y Alerta de Cuello de Botella <= 25.4 en rojo).",
               },
               {
                 type: "heading",
@@ -1377,7 +1004,7 @@ window.PORTFOLIO_DATA = {
               },
               {
                 type: "paragraph",
-                text: "Para evitar hojas manuales, configuramos un calendario gratuito en GitHub que corre todo el sistema cada miércoles y domingo. En cada corrida descarga los nuevos datos de barcos y lluvias, recalcula el pronóstico de 14 días y refresca automáticamente el gráfico interactivo al inicio de esta página.",
+                text: "Para evitar hojas manuales, configuramos una programación automática gratuita en GitHub que corre todo el sistema cada miércoles y domingo. En cada corrida descarga los nuevos datos de barcos y lluvias, recalcula el pronóstico de 14 días y refresca automáticamente el gráfico interactivo al inicio de esta página.",
               },
               {
                 type: "heading",
@@ -1386,410 +1013,11 @@ window.PORTFOLIO_DATA = {
               {
                 type: "bullets",
                 items: [
-                  "Conectamos dos fuentes públicas gratuitas en vivo (satélites de barcos y clima del Lago Gatún) de 2019 a 2026.",
-                  "Revisamos 2,897 días de datos y limpiamos 9 errores satelitales imposibles antes de entrenar modelos.",
+                  "Conectamos dos fuentes públicas gratuitas en vivo (satélites de barcos en IMF PortWatch y clima del Lago Gatún en Open-Meteo) de 2019 a 2026.",
+                  "Organizamos todo el flujo en Python en GitHub, revisamos 2,897 días de datos y limpiamos 9 errores satelitales imposibles antes de entrenar modelos.",
                   "Comprobamos cómo la lluvia de 9 meses mueve el tráfico y cómo los cupos prioritarios protegieron a los contenedores (-11%) mientras los graneleros cayeron 72%.",
-                  "Entrenamos y probamos modelos simples en datos nuevos de 2024 a 2026, eligiendo Linear Regression (2.41 barcos/día de error promedio y 82.1% de acierto en su rango) junto con alertas estadísticas claras (92% de detección de la crisis sin falsas alarmas rojas en 2025 y 2026).",
+                  "Entrenamos y probamos modelos simples en datos nuevos de 2024 a 2026, eligiendo Linear Regression (2.41 barcos/día de error promedio y 82.1% de acierto en su rango) junto con alertas sobre el promedio de 14 días (92% de detección de la crisis sin falsas alarmas rojas en 2025 y 2026).",
                   "Automatizamos todo el flujo en GitHub para actualizar la web dos veces por semana a costo cero. Todo el código en Python está abierto en el repositorio de GitHub.",
-                ],
-              },
-            ],
-          },
-          level2: {
-            audience: "Nivel 2: Conocimiento general",
-            readTime: "6 min de lectura",
-            intro:
-              "Los mismos 7 pasos con mayor contexto técnico sobre APIs, estructura de carpetas, auditoría de datos, flujo de modelado y automatización con GitHub Actions. Todo el código fuente está disponible en GitHub.",
-            blocks: [
-              {
-                type: "heading",
-                text: "1. El problema y vista en vivo",
-              },
-              {
-                type: "paragraph",
-                text: "Como cada tránsito del Canal de Panamá depende del agua dulce del Lago Gatún, las sequías prolongadas reducen directamente el volumen diario de barcos. Este proyecto automatiza un pipeline limpio en Python que descarga conteos satelitales y lluvias, valida los datos, pronostica 14 días con un rango esperado, revisa si el tráfico está inusualmente bajo y publica los resultados en esta página.",
-              },
-              {
-                type: "callout",
-                title: "Por qué funciona bien esta arquitectura",
-                text: "El pipeline en Python vive dentro del mismo repositorio de GitHub Pages del portafolio. Así evitamos servidores pagos y errores de permisos: GitHub Actions corre Python en horario programado, guarda un archivo JSON liviano y las gráficas en assets/, y el navegador los lee directamente.",
-              },
-              {
-                type: "pipelineDiagram",
-                title: "Arquitectura del sistema: 5 etapas automatizadas",
-                steps: [
-                  {
-                    station: "Etapa 1",
-                    title: "Ingesta API REST",
-                    desc: "ArcGIS REST paginado (PortWatch) + archivo y pronóstico Open-Meteo",
-                    tech: "src/fetch_data.py",
-                    accent: "teal",
-                  },
-                  {
-                    station: "Etapa 2",
-                    title: "Auditoría y Variables",
-                    desc: "Calendario continuo, filtro AIS y 7 variables simples solo del pasado",
-                    tech: "clean + features.py",
-                    accent: "blue",
-                  },
-                  {
-                    station: "Etapa 3",
-                    title: "ML y Alertas",
-                    desc: "Corte Train/Test, Linear Regression, banda +/- 1.5 SD y alertas Z-score",
-                    tech: "train_evaluate.py",
-                    accent: "teal",
-                  },
-                  {
-                    station: "Etapa 4",
-                    title: "Robot CI en la Nube",
-                    desc: "Corre miércoles y domingos a las 07:00 UTC y guarda cambios",
-                    tech: "GitHub Actions",
-                    accent: "amber",
-                  },
-                  {
-                    station: "Etapa 5",
-                    title: "Web Estática",
-                    desc: "Chart.js lee panama-canal-forecast.json y muestra KPIs vivos",
-                    tech: "project.js + data.js",
-                    accent: "teal",
-                  },
-                ],
-                caption:
-                  "Cada etapa es modular y corre con un solo comando mediante src/run_pipeline.py, alimentando el gráfico en vivo al inicio de esta página.",
-              },
-              {
-                type: "heading",
-                text: "2. Recolección de datos y estructura del proyecto",
-              },
-              {
-                type: "paragraph",
-                text: "Ambas APIs son públicas y no requieren clave. En src/fetch_data.py (disponible en GitHub), IMF PortWatch limita las filas por consulta, así que el script usa paginación en bloques de 2,000 filas hasta descargar los 2,897 días completos desde enero de 2019. Open-Meteo se consulta para el Lago Gatún (9.15N, 79.92W) combinando el archivo histórico y el pronóstico de 14 días.",
-              },
-              {
-                type: "table",
-                title: "Estructura de archivos en GitHub (projects/panama-canal-forecaster/)",
-                headers: ["Archivo o carpeta", "Función dentro del pipeline"],
-                rows: [
-                  ["<code>.github/workflows/update-panama-canal.yml</code>", "Flujo de GitHub Actions programado miércoles y domingos a las 07:00 UTC."],
-                  ["<code>src/fetch_data.py</code>", "Descarga paginada desde IMF PortWatch (chokepoint2) y clima desde Open-Meteo."],
-                  ["<code>src/clean_data.py</code>", "Une fechas, verifica sumas de barcos y marca 9 fallos satelitales imposibles."],
-                  ["<code>src/features.py</code>", "Crea 7 variables simples del pasado (promedios de barcos, lluvia en Gatún y calendario)."],
-                  ["<code>src/train_evaluate.py</code>", "Ejecuta corte Train/Test cronológico, banda +/- 1.5 SD, alertas Z-score y pronóstico a 14 días."],
-                  ["<code>src/generate_outputs.py</code> y <code>run_pipeline.py</code>", "Crea los 6 gráficos con fondo blanco y exporta assets/data/panama-canal-forecast.json."],
-                ],
-              },
-              {
-                type: "heading",
-                text: "3. Limpieza y control de calidad de los datos",
-              },
-              {
-                type: "paragraph",
-                text: "En vez de confiar ciegamente en las APIs, src/clean_data.py ejecuta reglas automáticas de auditoría y guarda un reporte JSON en cada corrida:",
-              },
-              {
-                type: "bullets",
-                items: [
-                  "Filtro de fallos satelitales AIS: 9 de 2,897 días (8 días en ene a feb 2020 y el 13 de julio de 2026) marcaron entre 65 y 126 barcos/día, por encima del límite físico del Canal (máximo real: 43 barcos/día). Marcarlos y suavizar una columna limpia redujo la desviación estándar de 5.32 a 4.15 sin perder los datos crudos.",
-                  "Sumas y calendario completos: 0 días faltantes y 0 errores donde barcos de carga más tanqueros igualan el total de barcos en las 2,897 filas.",
-                  "Nota sobre barcos portavehículos (Ro-Ro): 332 días activos con barcos Ro-Ro registran 0 toneladas DWT porque suelen medirse por número de autos y no por peso.",
-                ],
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_03_data_glitches.png",
-                caption:
-                  "Figura 1 (barcos reportados por día vs. límite físico): auditoría automática marcando los 9 picos satelitales imposibles (puntos rojos por encima de 48 barcos/día).",
-              },
-              {
-                type: "heading",
-                text: "4. Patrones clave encontrados en los datos",
-              },
-              {
-                type: "paragraph",
-                text: "Al cruzar los tránsitos limpios con la lluvia acumulada de 9 meses en el Lago Gatún, se ve que las sequías largas provocan caídas fuertes meses después. En 2023 la lluvia de 9 meses cayó muy por debajo del promedio normal (~1,898 mm) y llevó el tráfico de ~32 barcos diarios a 19.4 en enero de 2024.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
-                caption:
-                  "Figura 2 (promedio móvil de 30 días de barcos arriba vs. lluvia acumulada de 9 meses en Gatún abajo): muestra el rezago entre la caída de lluvias en 2023 y el mínimo de barcos en enero de 2024.",
-              },
-              {
-                type: "paragraph",
-                text: "Separando por tipo de barco se observa el impacto de las subastas de cupos prioritarios: los contenedores pasaron de 7.8 a 6.9 barcos/día (-11.0%), mientras los graneleros (Dry Bulk) bajaron de 7.3 a 2.0 barcos/día (-72.0%) y carga general cayó 54.7%.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_02b_vessel_counts.png",
-                caption:
-                  "Figura 3 (promedio diario por clase de buque): comparación entre 2022 (gris), pico de sequía ene a abr 2024 (rojo) y recuperación 2025 a 2026 (verde).",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
-                caption:
-                  "Figura 4 (cambio porcentual por clase de buque en ene a abr 2024 vs. 2022): graneleros -72.0%, carga general -54.7%, tanqueros -30.5%, contenedores -11.0% y portavehículos -6.2%.",
-              },
-              {
-                type: "heading",
-                text: "5. Modelos de pronóstico y alertas de cuello de botella",
-              },
-              {
-                type: "paragraph",
-                text: "Con Scikit-learn en src/train_evaluate.py (disponible en GitHub), el pipeline usa 7 variables simples del pasado y separa los datos por fecha (Entrenamiento: 2019 a 2023, Prueba: 2024 a 2026). Comparando 4 modelos clásicos (promedio móvil de 7 días, Decision Tree, Random Forest y Linear Regression), Linear Regression gana con 2.41 barcos/día de error promedio (2.6% mejor que el promedio de 7 días y 3.6% mejor que Random Forest), mientras su banda simple de +/- 3.9 barcos/día cubre el 82.1% de los días de prueba.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/03_model_backtest.png",
-                caption:
-                  "Figura 5 (prueba en datos no vistos de ene a ago 2024): barcos reales diarios (puntos), promedio real de 7 días (negro), pronóstico de Linear Regression (verde punteado) y rango esperado de +/- 3.9 barcos (celeste).",
-              },
-              {
-                type: "paragraph",
-                text: "En paralelo, un monitor estadístico simple compara el promedio de 14 días de barcos frente a la media (32.1 barcos/día) y desviación estándar (2.24 barcos/día) de los años saludables 2019 a 2022 usando un Z-score. Debajo de 28.1 barcos/día (-1.8 SD) marca Bajo el promedio y debajo de 25.4 barcos/día (-3.0 SD) activa Alerta de Cuello de Botella. Detectó el 92.0% de la crisis 2023 a 2024 con 0 falsas alertas rojas en 2025 y 2026.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/04_bottleneck_detector.png",
-                caption:
-                  "Figura 6 (tráfico promedio de 14 días entre 2019 y 2026): línea normal (32.1), umbral de Bajo el promedio (28.1 en naranja) y Alerta de Cuello de Botella (25.4 en rojo).",
-              },
-              {
-                type: "heading",
-                text: "6. Actualización automática en la web",
-              },
-              {
-                type: "paragraph",
-                text: "Configuramos el flujo .github/workflows/update-panama-canal.yml en GitHub para ejecutar src/run_pipeline.py cada miércoles y domingo a las 07:00 UTC, justo después de la publicación semanal de PortWatch los martes. En cada corrida sube el nuevo panama-canal-forecast.json junto con las gráficas a GitHub Pages para que js/project.js muestre el panel interactivo de Chart.js al inicio de esta página.",
-              },
-              {
-                type: "heading",
-                text: "7. Resumen de los pasos efectuados",
-              },
-              {
-                type: "bullets",
-                items: [
-                  "Desarrollamos la ingesta modular en Python (src/fetch_data.py) con paginación para IMF PortWatch y Open-Meteo.",
-                  "Automatizamos la auditoría de datos (src/clean_data.py), detectando 9 fallos AIS y validando 100% de consistencia en 2,897 días.",
-                  "Transformamos los hallazgos exploratorios (rezago de lluvia de 9 meses y cupos prioritarios) en gráficos limpios y 7 variables simples sin fuga temporal.",
-                  "Comparamos 4 modelos clásicos en un corte cronológico Train/Test y elegimos Linear Regression (2.41 MAE y 82.1% de acierto en su banda) junto con alertas por Z-score.",
-                  "Conectamos GitHub Actions con GitHub Pages y Chart.js para actualizar el sitio sin servidores pagos. Todos los scripts están en el repositorio de GitHub.",
-                ],
-              },
-            ],
-          },
-          level3: {
-            audience: "Nivel 3: Científicos de datos",
-            readTime: "6 min de lectura",
-            intro:
-              "Los mismos 7 pasos con foco en decisiones claras de ciencia de datos: correlación de lluvias, 7 variables sin fuga temporal, corte cronológico Train/Test en 4 modelos clásicos, bandas de desviación estándar y alertas por Z-score. Todo el código Python está enlazado en GitHub.",
-            blocks: [
-              {
-                type: "heading",
-                text: "1. El problema y vista en vivo",
-              },
-              {
-                type: "paragraph",
-                text: "Este proyecto prioriza fundamentos limpios y explicables en lugar de cajas negras: pronóstico recursivo diario a 14 días con Linear Regression, bandas transparentes de +/- 1.5 desviaciones estándar y monitoreo de cuellos de botella con Z-score. Todo el pipeline corre dos veces por semana en GitHub Actions y alimenta el panel vivo de Chart.js.",
-              },
-              {
-                type: "callout",
-                title: "Aprendizaje clave de modelado",
-                text: "Mantener un conjunto compacto de solo 7 variables claras y poco redundantes permite que Linear Regression supere a los modelos de árboles en los datos no vistos de 2024 a 2026 sin trucos complejos, siguiendo con suavidad tanto el mínimo de la sequía como la recuperación.",
-              },
-              {
-                type: "pipelineDiagram",
-                title: "Pipeline completo de modelado y despliegue",
-                steps: [
-                  {
-                    station: "Paso 1",
-                    title: "Ingesta",
-                    desc: "2,897 días PortWatch + archivo y pronóstico 14d Open-Meteo",
-                    tech: "fetch_data.py",
-                    accent: "teal",
-                  },
-                  {
-                    station: "Paso 2",
-                    title: "Limpieza y Features",
-                    desc: "Filtra 9 fallos AIS y genera 7 variables con shift>=1",
-                    tech: "clean + features.py",
-                    accent: "blue",
-                  },
-                  {
-                    station: "Paso 3",
-                    title: "Train, Test y Alertas",
-                    desc: "Corte 2019 a 2023 vs. 2024 a 2026, banda +/- 1.5 SD y Z-score",
-                    tech: "train_evaluate.py",
-                    accent: "teal",
-                  },
-                  {
-                    station: "Paso 4",
-                    title: "Automatización",
-                    desc: "CI en GitHub Actions miércoles y domingos",
-                    tech: "update-panama-canal.yml",
-                    accent: "amber",
-                  },
-                  {
-                    station: "Paso 5",
-                    title: "Publicación",
-                    desc: "JSON estático + visualización Chart.js en GitHub Pages",
-                    tech: "project.js",
-                    accent: "teal",
-                  },
-                ],
-                caption:
-                  "Todos los scripts de entrenamiento, validación y exportación son cortos, legibles y están disponibles en el repositorio de GitHub mediante el botón superior.",
-              },
-              {
-                type: "heading",
-                text: "2. Recolección de datos y estructura del proyecto",
-              },
-              {
-                type: "paragraph",
-                text: "Descargamos 2,897 registros diarios continuos (enero 2019 hasta hoy) desde el ArcGIS FeatureServer de IMF PortWatch (portid='chokepoint2') con conteos y capacidad DWT en cinco clases de barcos, unidos a precipitación y temperatura diaria de Open-Meteo sobre el Lago Gatún (9.15N, 79.92W). La lógica exacta de paginación vive en src/fetch_data.py en GitHub.",
-              },
-              {
-                type: "heading",
-                text: "3. Limpieza y control de calidad de los datos",
-              },
-              {
-                type: "paragraph",
-                text: "En src/clean_data.py (en GitHub), la auditoría detectó 9 picos de reprocesamiento AIS entre 65 y 126 barcos/día (8 días seguidos en ene a feb 2020 y el 13 de julio de 2026), muy por encima del límite físico de las esclusas (máximo real: 43 barcos/día). Se marcan con is_ais_artifact, se interpola n_total_clean solo para mantener continuidad de promedios móviles y se excluyen los 9 días del entrenamiento y la evaluación. Las sumas contables (n_cargo + n_tanker == n_total) cumplen con 0 errores y los 332 días activos de Ro-Ro con 0 DWT quedan documentados.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_03_data_glitches.png",
-                caption:
-                  "Figura 1 (tránsitos diarios crudos de PortWatch): los 9 puntos rojos señalan los artefactos AIS (>48 barcos/día) excluidos del entrenamiento y prueba.",
-              },
-              {
-                type: "heading",
-                text: "4. Patrones clave encontrados en los datos",
-              },
-              {
-                type: "paragraph",
-                text: "El análisis de correlación confirmó la lentitud de respuesta del lago: la lluvia de 30 días casi no correlaciona con el promedio de 14 días de barcos (r = +0.025), mientras la lluvia acumulada de 9 meses (270 días) sube más de 8 veces hasta r = +0.21.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_01_water_vs_ships.png",
-                caption:
-                  "Figura 2 (tránsitos diarios limpios arriba vs. lluvia acumulada de 9 meses abajo): el déficit de 2023 precedió directamente el mínimo de 19.4 barcos/día en enero de 2024.",
-              },
-              {
-                type: "paragraph",
-                text: "La mezcla por tipo de buque en ene a abr 2024 vs. 2022 mostró fuerte asimetría: contenedores bajaron solo 11.0% (7.8 a 6.9/día) gracias a cupos subastados, mientras graneleros cayeron 72.0% (7.3 a 2.0/día) y carga general 54.7%.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_02b_vessel_counts.png",
-                caption:
-                  "Figura 3 (promedio diario por clase de buque): 2022 (gris), pico de sequía ene a abr 2024 (rojo) y recuperación 2025 a 2026 (verde).",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/l1_02_ships_hit.png",
-                caption:
-                  "Figura 4 (contracción relativa por clase de buque en ene a abr 2024 frente a 2022).",
-              },
-              {
-                type: "heading",
-                text: "5. Modelos de pronóstico y alertas de cuello de botella",
-              },
-              {
-                type: "paragraph",
-                text: "En src/features.py (disponible en GitHub) diseñamos solo 7 variables claras y sin fuga temporal (todas las columnas de tráfico están desplazadas 1 día para no filtrar el valor del día actual):",
-              },
-              {
-                type: "table",
-                title: "Variables simples sin fuga temporal (src/features.py, 7 variables)",
-                headers: ["Grupo de variables", "Columnas", "Propósito"],
-                rows: [
-                  [
-                    "<strong>1. Barcos pasados (3)</strong>",
-                    "<code>ships_yesterday</code>, <code>avg_ships_7d</code>, <code>avg_ships_30d</code>",
-                    "Tránsitos de ayer y promedios móviles de 7 y 30 días (desplazados 1 día).",
-                  ],
-                  [
-                    "<strong>2. Lluvia en Gatún (2)</strong>",
-                    "<code>rain_30d_mm</code>, <code>rain_270d_mm</code>",
-                    "Lluvia acumulada de corto plazo (30 días) y largo plazo (9 meses) en el Lago Gatún.",
-                  ],
-                  [
-                    "<strong>3. Calendario (2)</strong>",
-                    "<code>day_of_week</code>, <code>is_dry_season</code>",
-                    "Día de la semana (0 a 6) e indicador binario de estación seca en Panamá (enero a abril).",
-                  ],
-                ],
-              },
-              {
-                type: "paragraph",
-                text: "Para respetar el orden del tiempo sin fuga de datos, usamos un corte cronológico único Train / Test (sin mezclar fechas): entrenamiento de 2019 a 2023 (1,699 días limpios) y prueba en datos nunca vistos de 2024 a 2026 (1,070 días, incluyendo sequía y recuperación). Random Forest mejora claramente frente a un solo Decision Tree (2.501 vs. 2.639 MAE) al promediar 100 árboles, y Linear Regression gana en todas las métricas (2.412 MAE, -2.6% frente al promedio de 7 días) porque sus pesos lineales siguen con suavidad caídas y recuperaciones:",
-              },
-              {
-                type: "table",
-                title: "Resultados en prueba no vista (Train: 2019 a 2023, Test: 2024 a 2026, 1,070 días)",
-                headers: ["Modelo", "MAE Diario", "RMSE Diario", "MAPE", "MAE Semanal", "vs. Promedio 7d"],
-                highlightRows: [3],
-                rows: [
-                  ["Baseline: 7-Day Moving Avg", "2.476", "3.119", "8.65%", "0.983", "Base"],
-                  ["Decision Tree", "2.639", "3.364", "9.49%", "1.395", "+6.6%"],
-                  ["Random Forest", "2.501", "3.169", "8.93%", "1.198", "+1.0%"],
-                  ["Linear Regression (Elegido)", "2.412", "3.028", "8.53%", "0.944", "-2.6%"],
-                ],
-              },
-              {
-                type: "paragraph",
-                text: "Para construir el rango diario esperado, calculamos la desviación estándar de los errores de entrenamiento de Linear Regression (2.62 barcos/día en 2019 a 2023) y aplicamos un margen simple de +/- 1.5 SD (+/- 3.93 barcos/día) alrededor de cada predicción. En los 1,070 días no vistos de 2024 a 2026, el tráfico real cayó dentro de esta banda el 82.1% de las veces.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/03_model_backtest.png",
-                caption:
-                  "Figura 5 (ventana de prueba ene a ago 2024): barcos reales diarios (puntos), tendencia real (negro), pronóstico de Linear Regression (verde punteado) y banda simple de +/- 3.9 barcos (celeste).",
-              },
-              {
-                type: "paragraph",
-                text: "Para detectar cuellos de botella usamos estadística clásica en lugar de modelos caja negra: tomando la línea base saludable 2019 a 2022 del promedio de 14 días (media = 32.1 barcos/día, DE = 2.24 barcos/día), calculamos el Z-score diario (cuántas desviaciones estándar está debajo de lo normal). Arriba de 28.1 barcos/día (z > -1.8) es Normal, entre 25.4 y 28.1 (-3.0 < z <= -1.8) es Bajo el promedio y 25.4 o menos (z <= -3.0) activa Alerta de Cuello de Botella. Sin etiquetas manuales, esta regla transparente marcó el 92.0% de nov 2023 a may 2024 como Alerta de Cuello de Botella con 0 falsas alertas rojas en 2025 y 2026.",
-              },
-              {
-                type: "figure",
-                imagePath:
-                  "assets/images/projects/panama-canal/04_bottleneck_detector.png",
-                caption:
-                  "Figura 6 (promedio de 14 días de barcos, 2019 a 2026): línea normal en 32.1, umbral de Bajo el promedio en 28.1 (-1.8 SD) y Alerta de Cuello de Botella en 25.4 (-3.0 SD).",
-              },
-              {
-                type: "heading",
-                text: "6. Actualización automática en la web",
-              },
-              {
-                type: "paragraph",
-                text: "Automatizamos todo el ciclo de producción con src/run_pipeline.py y GitHub Actions (.github/workflows/update-panama-canal.yml en GitHub). Cada miércoles y domingo el flujo reentrena Linear Regression con todo el historial limpio, genera el pronóstico a 14 días usando el clima futuro de Open-Meteo (pasando cada día predicho como dato pasado para el siguiente) y publica el JSON y las gráficas actualizadas en GitHub Pages. Para una segunda versión identificamos tres mejoras concretas: sumar el nivel oficial del Lago Gatún de la ACP (pies PLD), ajustar el rezago semanal de PortWatch (de 5 a 6 días) y añadir índices globales de flete marítimo para choques externos como el Mar Rojo.",
-              },
-              {
-                type: "heading",
-                text: "7. Resumen de los pasos efectuados",
-              },
-              {
-                type: "bullets",
-                items: [
-                  "Integramos 2,897 días de IMF PortWatch con lluvias de Open-Meteo en Gatún, excluyendo 9 picos AIS del entrenamiento y prueba.",
-                  "Creamos 7 variables simples y sin fuga temporal (promedios pasados, lluvia de 30 días y 9 meses y calendario), comprobando que la lluvia de 9 meses correlaciona más de 8 veces más fuerte que la de 30 días (r = +0.21 vs. +0.025).",
-                  "Comparamos 4 modelos clásicos en un corte cronológico Train/Test (2019 a 2023 vs. 2024 a 2026, 1,070 días), eligiendo Linear Regression (2.412 MAE, -2.6% frente al promedio de 7 días).",
-                  "Construimos una banda transparente de +/- 1.5 SD (82.1% de acierto real en prueba) y un monitor de alertas por Z-score (92.0% de detección de crisis, 0 falsas alertas rojas en 2025 y 2026).",
-                  "Automatizamos la inferencia a 14 días y la publicación en GitHub Actions. Todos los scripts son cortos, claros y están disponibles en el repositorio de GitHub.",
                 ],
               },
             ],
