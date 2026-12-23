@@ -2,43 +2,43 @@
   "validation_strategy": "Chronological Train / Test split (Train: 2019 to 2023, Test: 2024 to present)",
   "split_date": "2024-01-01",
   "train_days": 1699,
-  "test_days": 1077,
+  "test_days": 1084,
   "train_start": "2019-04-30",
   "train_end": "2023-12-31",
   "test_start": "2024-01-01",
-  "test_end": "2026-12-13",
+  "test_end": "2026-12-20",
   "model_comparison": [
     {
       "model": "Baseline: 7-Day Moving Avg",
       "daily_mae": 2.47,
-      "daily_rmse": 3.112,
+      "daily_rmse": 3.11,
       "daily_mape_pct": 8.64,
-      "weekly_avg_mae": 0.979,
-      "weekly_avg_rmse": 1.266
+      "weekly_avg_mae": 0.977,
+      "weekly_avg_rmse": 1.263
     },
     {
       "model": "Decision Tree",
-      "daily_mae": 2.634,
-      "daily_rmse": 3.357,
-      "daily_mape_pct": 9.47,
-      "weekly_avg_mae": 1.391,
-      "weekly_avg_rmse": 1.798
+      "daily_mae": 2.631,
+      "daily_rmse": 3.353,
+      "daily_mape_pct": 9.46,
+      "weekly_avg_mae": 1.386,
+      "weekly_avg_rmse": 1.794
     },
     {
       "model": "Random Forest",
-      "daily_mae": 2.497,
+      "daily_mae": 2.499,
       "daily_rmse": 3.163,
-      "daily_mape_pct": 8.91,
-      "weekly_avg_mae": 1.195,
-      "weekly_avg_rmse": 1.521
+      "daily_mape_pct": 8.92,
+      "weekly_avg_mae": 1.194,
+      "weekly_avg_rmse": 1.519
     },
     {
       "model": "Linear Regression",
-      "daily_mae": 2.407,
-      "daily_rmse": 3.021,
+      "daily_mae": 2.406,
+      "daily_rmse": 3.019,
       "daily_mape_pct": 8.51,
-      "weekly_avg_mae": 0.941,
-      "weekly_avg_rmse": 1.201
+      "weekly_avg_mae": 0.938,
+      "weekly_avg_rmse": 1.198
     }
   ],
   "error_band": {
@@ -55,24 +55,24 @@
     "below_average_threshold_ships": 28.1,
     "bottleneck_alert_threshold_ships": 25.4,
     "status_day_counts": {
-      "Normal": 2477,
-      "Below Average": 219,
+      "Normal": 2480,
+      "Below Average": 223,
       "Bottleneck Alert": 208
     },
     "drought_crisis_window_alert_rate_pct": 92.0,
     "red_alerts_2025_2026": 0,
-    "latest_date": "2026-12-13",
-    "latest_14d_avg_ships": 28.1,
-    "latest_pct_vs_normal": -12.6,
-    "latest_traffic_zscore": -1.8,
-    "latest_status": "Normal"
+    "latest_date": "2026-12-20",
+    "latest_14d_avg_ships": 27.9,
+    "latest_pct_vs_normal": -13.0,
+    "latest_traffic_zscore": -1.86,
+    "latest_status": "Below Average"
   },
   "production_model": {
     "selected_production_model": "Linear Regression",
-    "test_daily_mae": 2.407,
-    "test_daily_rmse": 3.021,
+    "test_daily_mae": 2.406,
+    "test_daily_rmse": 3.019,
     "test_daily_mape_pct": 8.51,
-    "test_weekly_avg_mae": 0.941,
+    "test_weekly_avg_mae": 0.938,
     "live_error_margin_ships": 4.15,
     "horizon_days": 14
   }
